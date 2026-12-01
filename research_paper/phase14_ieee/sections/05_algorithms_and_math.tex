@@ -1,0 +1,92 @@
+\section{Algorithms and Mathematical Formulation}
+\label{sec:math}
+
+\subsection{Annular Reference Region and Stratified-Quadrant Sampling}
+Given frame inverse-depth map $D \in \mathbb{R}^{H \times W}$ and detection bounding box $B = [x_1, y_1, x_2, y_2]$ with width $w = \max(1, x_2 - x_1)$ and height $h = \max(1, y_2 - y_1)$, the inner exclusion box expands $B$ by $\rho_{\text{in}} = 0.05$, while outer expansion margins are defined as
+\begin{equation}
+m_x = \operatorname{clip}\!\left(\operatorname{round}(\rho_{\text{out}} w),\, 16,\, 120\right), \quad
+m_y = \operatorname{clip}\!\left(\operatorname{round}(\rho_{\text{out}} h),\, 16,\, 120\right),
+\end{equation}
+with $\rho_{\text{out}} = 0.45$, clamped vertically at horizon cutoff $y_{\text{hor}} = \operatorname{round}(0.15 H)$ when $y_1 \ge y_{\text{hor}}$. Let $\Omega_{\text{ideal}}$ denote the Boolean outer-minus-inner ring mask and $\Omega_{\text{valid}} \subseteq \Omega_{\text{ideal}}$ denote remaining pixels after subtracting neighbor detection boxes (padded by $4$~px) and non-finite entries. Annular retention is $\eta_{\text{ann}} = |\Omega_{\text{valid}}| / \max(1, |\Omega_{\text{ideal}}|)$.
+
+To maintain balanced four-sided conditioning around $B$'s local center $(c_y, c_x)$, each finite ring pixel $(y_j, x_j)$ is assigned to sector $q_j \in \{0,1,2,3\}$ (Top, Bottom, Left, Right) according to the dominant axis of $(y_j - c_y,\, x_j - c_x)$. When $N_{\text{avail}} = |\Omega_{\text{valid}}| > N_{\max}$ ($N_{\max} = 512$), \texttt{stratified\_quadrant} sampling guarantees a floor of $\min(5, \lfloor N_{\max}/|\mathcal{Q}_+| \rfloor)$ samples per populated sector $\mathcal{Q}_+$, allocates the remaining budget proportionally to sector capacity, and selects evenly spaced indices within each sector, yielding $N \le N_{\max}$ reference points $\{(\tilde{y}_j, \tilde{x}_j, z_j)\}_{j=1}^N$ with patch-normalized coordinates $(\tilde{y}_j, \tilde{x}_j) \in [-1, 1]^2$.
+
+\subsection{Vectorized Adaptive MSAC/RANSAC Plane Fitting and Complexity}
+Let $\mathbf{A} \in \mathbb{R}^{N \times 3}$ have rows $\mathbf{a}_j^\top = [\tilde{y}_j,\, \tilde{x}_j,\, 1]$ and $\mathbf{z} \in \mathbb{R}^N$ hold inverse-depth values $z_j$. An initial conditioning check forms the $3\times 3$ normal matrix $\mathbf{G} = \mathbf{A}^\top \mathbf{A}$ and inspects eigenvalues $0 < \lambda_{\min} \le \lambda_{\max}$; if $\lambda_{\min} \le 10^{-12}$ or $\kappa = \sqrt{\lambda_{\max}/\lambda_{\min}} > 10^4$, the plane is marked degenerate and falls back to $\operatorname{median}(\mathbf{z})$.
+
+Next, local surface noise $\hat{\sigma}_{\text{loc}}$ is estimated via median absolute differences across adjacent finite horizontal and vertical pairs in the valid ring, setting consensus scale threshold
+\begin{equation}
+\theta = \max\!\left(10^{-3},\; 3.0\,\hat{\sigma}_{\text{loc}},\; 0.005\,(q_{75}(\mathbf{z}) - q_{25}(\mathbf{z}))\right).
+\end{equation}
+At each iteration batch of size $B = 16$, candidate point triplets $(i_0, i_1, i_2)$ are drawn uniformly, filtered for index distinctness and non-collinearity via 2D determinant $|\det_{2\times 2}| \ge 10^{-4}$, and solved in parallel via batched $3\times 3$ linear systems $\mathbf{M}_k \mathbf{c}_k = \mathbf{z}_k$ for $K \le B$ valid hypotheses. Scoring all $K$ planes simultaneously via $\mathbf{E} = |\mathbf{1}_K \mathbf{z}^\top - \mathbf{C}_{\text{batch}} \mathbf{A}^\top| \in \mathbb{R}^{K \times N}$ yields inlier count $I_k = \sum_{j=1}^N \mathbb{I}(E_{k,j} \le \theta)$ and truncated MSAC loss
+\begin{equation}
+\mathcal{L}_{\text{MSAC}}(\mathbf{c}_k) = \sum_{j=1}^{N} \min\!\left(E_{k,j},\; \theta\right),
+\end{equation}
+maximizing $I_k$ and breaking ties by minimal $\mathcal{L}_{\text{MSAC}}$. When the best inlier ratio $w = I_{\max}/N$ yields $w^3 > 10^{-6}$, the adaptive iteration limit updates dynamically as
+\begin{equation}
+H_{\text{dyn}} = \operatorname{clip}\!\left(\left\lceil \frac{\log(1 - p)}{\log(1 - w^3)} \right\rceil,\; H_{\min},\; H_{\max}\right),
+\end{equation}
+with $p = 0.99$, $H_{\min} = 16$, and $H_{\max} = 128$. Finally, a two-stage $3\times 3$ normal-equation OLS refit over inliers (thresholded at $\max(\theta,\, 2.5\cdot 1.4826\,\text{MAD}_{\text{inl}})$) yields coefficients $\hat{\mathbf{c}} = [\hat{c}_y, \hat{c}_x, \hat{c}_0]^\top$, evaluated over the $h_{\text{box}} \times w_{\text{box}}$ crater region via separable 1D broadcasting: $\hat{d}_{\text{ref}}(y, x) = \hat{c}_y \tilde{y}(y) + \hat{c}_x \tilde{x}(x) + \hat{c}_0$.
+
+\textit{Computational Complexity:} Building the $3\times 3$ normal matrix and checking eigenvalues costs $O(N)$ (solving a $3\times 3$ eigensystem is $O(1)$). Over $H \in [H_{\min}, H_{\max}]$ sampled hypotheses processed in batches of size $B$, solving $K \le B$ $3\times 3$ systems takes $O(H)$ total time while matrix-multiplication scoring $\mathbf{C}_{\text{batch}}\mathbf{A}^\top$ costs $O(H N)$. The two-pass normal-equation OLS refit takes $O(N)$, and separable 1D crater plane evaluation requires $O(h_{\text{box}} + w_{\text{box}})$ plus $O(h_{\text{box}} w_{\text{box}})$ addition. Thus, total plane-fitting cost scales as $O(H N + h_{\text{box}} w_{\text{box}})$ with $N \le 512$ and $H \le 128$, independent of the full outer-patch pixel count $|\Omega_{\text{valid}}|$, explaining the speedup over unbudgeted RANSAC~\cite{Fischler1981RANSAC}.
+
+\subsection{Core-Aware Cavity Residuals and Quality Gates}
+Inside bounding box $B$, signed depression residuals are $r(y,x) = \hat{d}_{\text{ref}}(y,x) - D(y,x)$. Under \texttt{elliptical\_core} extraction, the core mask $\mathcal{C}$ retains pixels inside the inscribed ellipse $((y - c_y)/r_y)^2 + ((x - c_x)/r_x)^2 \le 1$ with semi-axes $r_y = \max(1, 0.45 h)$ and $r_x = \max(1, 0.45 w)$. From finite core residuals $\{r_m\}_{m=1}^M$, let $p_{75}$ and $\text{IQR} = p_{75} - p_{25}$ denote sample quartiles, and let the reference noise scale be
+\begin{equation}
+\sigma_{\text{ref}} = \max\!\left(10^{-5},\; 1.4826\,\text{MAD}(\mathbf{z} - \mathbf{A}\hat{\mathbf{c}})\right), \quad \epsilon = 0.5\,\sigma_{\text{ref}}.
+\end{equation}
+The raw and scale-normalized relative cavity scores are
+\begin{equation}
+S_{\text{raw}} = p_{75}, \qquad S_{\text{norm}} = \frac{p_{75}}{\sigma_{\text{ref}}}.
+\end{equation}
+An observation passes geometric polarity and dispersion checks only if $p_{75} > \epsilon$, strong positive depression fraction $f_{+,\epsilon} = \frac{1}{M}\sum_m \mathbb{I}(r_m > \epsilon) \ge 0.22$, no dominance by negative protrusions when $p_{75} \le 2\epsilon$, and when
+\begin{equation}
+\text{IQR} \le \max\!\left(3.0\,\max(p_{75}, 10^{-5}),\; 4.0\,\sigma_{\text{ref}},\; 10^{-4}\right) \;\lor\; f_+ \ge 0.50,
+\end{equation}
+preventing division-by-zero instabilities when $\text{IQR} = 0$ or $p_{75}$ approaches zero, alongside checks on finite core support, quadrant support, annular retention, inlier ratio ($\ge 0.45$), and specular water glare.
+
+\subsection{Causal Scheduling and Validity-Aware Temporal EMA}
+Let frame latency follow an exponential moving average $\bar{\ell}_t = 0.25\,\ell_{t-1} + 0.75\,\bar{\ell}_{t-1}$ (initialized at $15.0$~ms). At frame $t$, \texttt{AdaptiveDepthScheduler} evaluates per-track causal states (\texttt{NEW\_TRACK}, \texttt{MEASUREMENT\_EXPIRED}, geometric drift $\Delta A / A_e \ge 0.30$ or $\text{IoU} < 0.48$ or normalized centroid shift $\ge 0.35$, \texttt{INVALID\_RETRY}, or \texttt{PERIODIC\_REFRESH}) and computes frame-level execution boolean $u_t \in \{0, 1\}$:
+\begin{equation}
+u_t = \mathbb{I}(\text{want}_t) \cdot \mathbb{I}\!\left(\text{crit}_t \lor \text{starv}_t \lor \left(\bar{\ell}_t \le \ell_{\text{target}} \land \Delta \tau_{\text{depth}} \ge \Delta \tau_{\min}\right)\right),
+\end{equation}
+where $\ell_{\text{target}} = 38.0$~ms, $\Delta\tau_{\min} = 0.08$~s, and starvation override triggers if any track exceeds $0.40$~s without fresh evaluation. Crucially, while triggers are evaluated \emph{per track}, depth network execution $u_t$ occurs at the \emph{frame level} and shares one forward pass across all active tracks on frame $t$.
+
+\begin{algorithm}[t]
+\caption{RoadVision AI 2.0 Frame Step (\texttt{E\_budget\_aware})}
+\label{alg:frame_step}
+\begin{algorithmic}[1]
+\REQUIRE Frame $I_t$, timestamp $\tau_t$, detector+ByteTrack, cache $\mathcal{M}$
+\STATE Detect potholes and associate track IDs $\mathcal{T}_t = \{(k, B_{t,k})\}$.
+\STATE Purge expired tracks; register $(k, B_{t,k})$ in $\mathcal{M}$ (reset generation if gap $>0.60$~s or zero-IoU jump $>1.75\times\text{diag}$).
+\STATE Decide $u_t \in \{0,1\}$ causally from per-track triggers and EMA budget $\bar{\ell}_t$.
+\IF{$u_t = 1$}
+    \STATE Run full-frame monocular depth $D_t = f_{\text{depth}}(I_t)$ once.
+    \FORALL{$(k, B_{t,k}) \in \mathcal{T}_t$}
+        \STATE Fit stratified MSAC plane, extract elliptical core, run 11 gates.
+        \IF{valid}
+            \STATE Update continuous-time EMA $\tilde{S}_k$ (\texttt{FRESH\_VALID}).
+        \ELSE
+            \STATE Emit \texttt{FRESH\_INVALID}, return \texttt{None} without altering $\tilde{S}_k$.
+        \ENDIF
+    \ENDFOR
+\ELSE
+    \FORALL{$(k, B_{t,k}) \in \mathcal{T}_t$}
+        \STATE Read $\mathcal{M}[k]$: emit \texttt{CACHED\_VALID} if non-expired, else \texttt{EXPIRED} or \texttt{NOT\_EVALUATED} with \texttt{None}.
+    \ENDFOR
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+On \texttt{FRESH\_VALID} updates separated by $\Delta\tau = \max(10^{-3}, \tau_t - \tau^{\text{ema}}_k)$, the continuous-time smoothed relative score updates as
+\begin{equation}
+\alpha_{\text{eff}} = 1 - \exp\!\left(-\frac{\Delta\tau}{\tau_{\text{sec}}}\right), \qquad \tilde{S}_{t,k} = \alpha_{\text{eff}} S_{\text{raw},t,k} + (1 - \alpha_{\text{eff}})\,\tilde{S}_{t-1,k},
+\end{equation}
+with $\tau_{\text{sec}} = 0.16$~s. Non-keyframe reads never invoke (9); instead, if track age $\tau_t - \tau^{\text{valid}}_k > 0.45$~s (or $>0.25$~s when last attempt was invalid), state transitions to \texttt{EXPIRED} and score outputs become \texttt{None}.
+
+\subsection{Phase 9 Explainable Quality Index Formulation}
+For valid or cached observations satisfying evidence coverage $\sum_{c \in \mathcal{K}_{\text{avail}}} w_c / \sum_{c} w_c \ge 0.50$ with non-missing geometric reference component $q_{\text{geom}}$, the heuristic quality index is
+\begin{equation}
+Q = \operatorname{clip}\!\left(\frac{\sum_{c \in \mathcal{K}_{\text{avail}}} w_c\, q_c}{\sum_{c \in \mathcal{K}_{\text{avail}}} w_c},\; 0,\; 1\right),
+\end{equation}
+with weights $(w_{\text{det}}, w_{\text{geom}}, w_{\text{cav}}, w_{\text{temp}}, w_{\text{fresh}}, w_{\text{env}}) = (0.15, 0.30, 0.20, 0.15, 0.10, 0.10)$. For \texttt{CACHED\_VALID} reads, $Q$ is strictly capped by $Q \le Q_{\text{src\_fresh}} \cdot \max(0.5,\, q_{\text{freshness}})$ so reused predictions never outrank their fresh parent observation.

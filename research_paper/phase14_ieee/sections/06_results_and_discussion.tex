@@ -1,0 +1,144 @@
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+\subsection{Experimental Setup, Hardware, and Throughput Taxonomy}
+All Phase~13B evaluations (\texttt{run\_id: phase13b\_full\_20261127\_141045\_379088}) were executed on Windows~11, Python~3.12.10, PyTorch~2.6.0+cu124, Ultralytics~8.4.211, and an NVIDIA GeForce RTX~2050 Laptop GPU (4~GB VRAM) with fixed deterministic seed 42 and CUDA synchronization after 3-frame warmups. To avoid misleading runtime comparisons, we report three explicitly distinct throughput regimes:
+\begin{enumerate}
+    \item \textbf{Detector-Only Inference Throughput ($\text{FPS}_{\text{det}}$):} Standalone YOLOv8 forward-pass latency at $640\times 640$ without tracking, depth, or I/O.
+    \item \textbf{Simulated Frozen-Stream Throughput ($\text{FPS}_{\text{sim}}$):} Causal scheduling replay combining measured frozen per-frame detection/depth/cache latencies across 150 frames.
+    \item \textbf{Measured End-to-End Pipeline Throughput ($\text{FPS}_{\text{E2E}}$):} Full video decode, detection, ByteTrack, depth, MSAC geometry, annotation, and MP4 output.
+\end{enumerate}
+
+\subsection{Exploratory Detection Benchmark (YOLOv8n vs.\ YOLOv8s)}
+Table~\ref{tab:detection} summarizes controlled YOLOv8n vs.\ YOLOv8s evaluation across \texttt{dataset\_unified}. Under standard PR-curve integration (\texttt{conf=0.001}), YOLOv8n achieves 0.5002 mAP@50 on \texttt{dataset\_unified/test} (0.3643 when truncated at operating confidence 0.25) while running at 13.487~ms mean (74.14 $\text{FPS}_{\text{det}}$) and allocating only 92.21~MB peak VRAM---compared to 20.459~ms (48.88 $\text{FPS}_{\text{det}}$) and 352.98~MB peak VRAM for YOLOv8s. Notably, legacy V1 files (\texttt{server.py} / \texttt{BenchmarkComparison.jsx}) previously claimed 84.7\% mAP@50 for \texttt{pothole\_rdd1666\_50e}; direct inspection of training logs (\texttt{results.csv}) verifies 0.45765 best validation mAP@50, and we strictly reject the unverified legacy figure.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory Detection Evaluation on \texttt{dataset\_unified} (RTX~2050, $640\times 640$; Not Independent Test Generalization)}
+\label{tab:detection}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Split} & \textbf{mAP@50} & \textbf{mAP@50} & \textbf{mAP@50--95} & \textbf{Mean} & $\text{FPS}_{\text{det}}$ & \textbf{VRAM} \\
+ & & {\scriptsize(\texttt{c=0.001})} & {\scriptsize(\texttt{c=0.25})} & {\scriptsize(\texttt{c=0.001})} & \textbf{(ms)} & & \textbf{(MB)} \\
+\midrule
+YOLOv8n & \texttt{val} & 0.3933 & 0.2533 & 0.1256 & 13.487 & 74.14 & 92.21 \\
+YOLOv8n & \texttt{test} & 0.5002 & 0.3643 & 0.1882 & 13.487 & 74.14 & 92.21 \\
+YOLOv8n & \texttt{ext\_rang} & 0.2573 & 0.1560 & 0.0767 & 13.487 & 74.14 & 92.21 \\
+\midrule
+YOLOv8s & \texttt{val} & 0.3692 & 0.2885 & 0.1294 & 20.459 & 48.88 & 352.98 \\
+YOLOv8s & \texttt{test} & 0.4662 & 0.3581 & 0.1747 & 20.459 & 48.88 & 352.98 \\
+YOLOv8s & \texttt{ext\_rang} & 0.3038 & 0.1728 & 0.0844 & 20.459 & 48.88 & 352.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_detection_comparison.png}
+\caption{Exploratory detection mAP@50 vs.\ detector-only latency and peak VRAM for YOLOv8n (\texttt{3.14M} params) and YOLOv8s (\texttt{11.14M} params) on \texttt{dataset\_unified} (subject to cross-split \texttt{dHash} near-duplicates).}
+\label{fig:det_comp}
+\end{figure}
+
+Figure~\ref{fig:det_comp} highlights why YOLOv8n is selected for V2 balanced operation: it consumes $3.83\times$ less peak VRAM (92.21 vs.\ 352.98~MB) and runs $1.52\times$ faster, preserving critical GPU memory headroom for Depth Anything~V2. We note an implementation caveat observed in Phase~13B: the auxiliary per-image greedy matching loop in \texttt{detection\_evaluation.py} returned zero counts in \texttt{detection\_comparison.csv} because \texttt{dataset\_unified/data.yaml} specifies \texttt{path: dataset\_unified}, causing double-path resolution relative to the YAML folder, whereas Ultralytics \texttt{model.val()} reported complete library PR metrics (\texttt{library\_f1 = 0.5222} on test at \texttt{conf=0.25}).
+
+\subsection{Synthetic Reference-Plane Estimation Ablation}
+Across 45 analytic synthetic pavement cases (flat, sloped, structured noise, 10--40\% ring outliers, raised protrusions, low support, boundary truncation) evaluated over 135 timed trials after removing the earlier duplicate-call bug, Table~\ref{tab:plane_ablation} compares four plane-estimation methods.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic Road Reference-Plane Estimation Ablation (45 Cases, 135 Timed Trials)}
+\label{tab:plane_ablation}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Gate} & \textbf{Invalid} & \textbf{Outlier} & \textbf{Mean} & \textbf{Median} \\
+ & \textbf{Conc.\ (\%)} & \textbf{Rej.\ (\%)} & \textbf{RMSE} & \textbf{(ms)} & \textbf{(ms)} \\
+\midrule
+A: Legacy Annular & 77.78 & 0.0 & --- & 0.500 & 0.422 \\
+B: OLS Plane & 100.0 & 100.0 & 0.001065 & 2.279 & 2.078 \\
+C: Baseline RANSAC & 100.0 & 100.0 & 0.000029 & 8.397 & 7.448 \\
+D: Opt.\ MSAC/RANSAC & 100.0 & 100.0 & 0.000131 & 2.407 & 2.077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_ref_plane_ablation.png}
+\caption{Phase~13B reference-plane ablation comparing synthetic gate concordance, outlier RMSE, and single-call processing latency across scalar annular, OLS, baseline RANSAC, and vectorized adaptive MSAC/RANSAC.}
+\label{fig:ref_plane}
+\end{figure}
+
+Legacy scalar annular extraction fails to reject all 10 invalid cases (0.0\% invalid rejection, 77.78\% concordance). Plain OLS improves concordance to 100.0\% but suffers elevated outlier plane error (0.001065 RMSE). Vectorized adaptive MSAC/RANSAC (\texttt{D\_optimized\_msac\_ransac}) preserves 100.0\% gate concordance and 0.9961 mean inlier ratio while reducing outlier RMSE $8.13\times$ vs.\ OLS (0.000131 vs.\ 0.001065) and running **$3.49\times$ faster in mean latency** (2.407 vs.\ 8.397~ms; $3.59\times$ faster in median 2.077 vs.\ 7.448~ms). Within Method~D's 2.407~ms budget, substage profiling attributes 0.437~ms to annular region construction, 0.994~ms to batched MSAC plane fitting, and 0.977~ms to cavity extraction. Importantly, subsampling to $N \le 512$ trades a modest synthetic RMSE increase (0.000396 overall / 0.000131 outlier vs.\ baseline RANSAC's 0.000285 / 0.000029) in exchange for real-time speed---an explicit speed--precision trade-off rather than lossless equivalence.
+
+\subsection{Monocular Depth Backbone, Resolution Scaling, and Cavity Extraction}
+Evaluating 7 model/resolution arms across 17 correlated road frames (42 candidate pothole boxes, Table~\ref{tab:depth_scaling} and Fig.~\ref{fig:depth_res}) demonstrates strong relative gains for Depth Anything~V2~Small over MiDaS~Small. At $256\times 256$ FP16, \texttt{midas\_small} averages 20.661~ms inference but achieves only 28.57\% (12/42) fresh valid coverage due to frequent \texttt{unexpected\_residual\_polarity} (23) and \texttt{low\_inlier\_ratio} (10) rejections. By contrast, \texttt{dav2\_336\_fp16} doubles valid box coverage to 59.52\% (25/42) at 47.954~ms mean inference (68.768~ms total including plane/cavity extraction) and 274.69~MB peak allocated VRAM, while maintaining 0.9992 Spearman rank correlation against \texttt{dav2\_518\_fp16} (147.015~ms inference). We emphasize that \texttt{Spearman = 0.9992} measures internal cross-resolution consistency relative to DAv2~518, not metric physical depth accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Depth Backbone & Resolution Scaling (17 Frames, 42 Candidate Boxes)}
+\label{tab:depth_scaling}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Valid} & \textbf{Inlier} & \textbf{Spearman} & \textbf{Inf.\ Mean} & \textbf{Tot.\ Mean} & \textbf{VRAM} \\
+ & \textbf{(\%)} & \textbf{Ratio} & \textbf{vs.\ 518} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(MB)} \\
+\midrule
+\texttt{midas\_256\_fp32} & 28.57 & 0.6357 & 0.9794 & 26.946 & 37.524 & 127.43 \\
+\texttt{midas\_256\_fp16} & 28.57 & 0.6430 & 0.9795 & 20.661 & 28.860 & 163.49 \\
+\texttt{dav2\_266\_fp16} & 50.00 & 0.7919 & 0.9987 & 25.642 & 40.156 & 243.42 \\
+\texttt{dav2\_336\_fp16} & 59.52 & 0.7993 & 0.9992 & 47.954 & 68.768 & 274.69 \\
+\texttt{dav2\_336\_fp32} & 61.90 & 0.8111 & 0.9992 & 60.181 & 79.192 & 218.41 \\
+\texttt{dav2\_392\_fp16} & 66.67 & 0.8146 & 0.9995 & 68.457 & 88.986 & 313.59 \\
+\texttt{dav2\_518\_fp16} & 66.67 & 0.8398 & 1.0000 & 147.015 & 190.230 & 408.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_depth_resolution_ablation.png}
+\caption{Inference latency, fresh-valid coverage, and Spearman rank consistency with \texttt{dav2\_518\_fp16} across MiDaS and Depth Anything~V2 Small input scales.}
+\label{fig:depth_res}
+\end{figure}
+
+Comparing interior cavity strategies on the same 42 boxes under \texttt{dav2\_336\_fp16} (\texttt{full\_box}: 61.9\% valid, 5.146~ms; \texttt{rect\_trim\_20}: 61.9\%, 4.668~ms; \texttt{elliptical\_core}: 59.52\%, 8.102~ms) confirms near-equivalent validity while rejecting rectangular box-corner background pixels. Auxiliary segmentation evaluation of \texttt{yolov8n-seg} on the grouped \texttt{dataset\_pothole440\_seg\_grouped/test} split (\texttt{N=15} close-up originals) achieved 0.5977 mean IoU (0.6906 median IoU, 0.6763 mean Dice), motivating future dashcam-annotated segmentation rather than immediate close-up mask deployment.
+
+\subsection{Budget-Aware Scheduling and Temporal Stability Ablations}
+Table~\ref{tab:scheduler} and Fig.~\ref{fig:scheduler} evaluate all five scheduling strategies across 150 frozen rural dashcam frames (464 hazard observations; \texttt{frozen\_det\_mean\_ms = 13.996}~ms, \texttt{frozen\_depth\_mean\_ms = 63.272}~ms).
+
+\begin{table}[t]
+\centering
+\caption{Causal Depth Scheduling Ablation (150 Frozen Frames, 464 Observations)}
+\label{tab:scheduler}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Strategy} & \textbf{Calls} & \textbf{Reduct.} & \textbf{Fresh / Avail.} & \textbf{Exp.} & \textbf{Mean} & $\text{FPS}_{\text{sim}}$ \\
+ & \textbf{(/150)} & \textbf{(\%)} & \textbf{(\% / \%)} & \textbf{Obs.} & \textbf{(ms)} & \\
+\midrule
+\texttt{A\_always\_on} & 150 & 0.00 & 66.59 / 66.59 & 0 & 83.52 & 11.97 \\
+\texttt{B\_candidate\_gated} & 144 & 4.00 & 66.59 / 66.59 & 0 & 80.49 & 12.42 \\
+\texttt{C\_fixed\_interval} & 48 & 68.00 & 22.20 / 68.32 & 39 & 36.85 & 27.13 \\
+\texttt{D\_track\_aware} & 95 & 36.67 & 45.91 / 69.61 & 0 & 58.61 & 17.06 \\
+\texttt{E\_budget\_aware} & 82 & 45.33 & 37.28 / 70.91 & 0 & 52.08 & 19.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_scheduler_tradeoff.png}
+\caption{Scheduler trade-off between depth-call reduction, fresh vs.\ cached availability, expired observations, and simulated sustained FPS across the 150-frame frozen clip.}
+\label{fig:scheduler}
+\end{figure}
+
+Naive fixed-interval skipping (\texttt{C\_fixed\_interval}) achieves the highest depth reduction (68.00\%, 27.13 $\text{FPS}_{\text{sim}}$) only at the cost of 39 expired observations and 7 starved tracks, dropping fresh valid coverage to 22.20\%. Conversely, \texttt{E\_budget\_aware} eliminates all expirations (0 expired), cuts depth invocations by **45.33\%** (82/150 calls), supplies 70.91\% effective measurement availability (173 \texttt{FRESH\_VALID} + 156 \texttt{CACHED\_VALID}), and raises simulated throughput from 11.97 to 19.20 $\text{FPS}_{\text{sim}}$. We note explicitly that 45.33\% depth-call reduction does not linearly double whole-pipeline FPS because detection (13.996~ms), caching, and I/O remain per-frame overhead.
+
+On the 25-step synthetic step-response trace ($0.08 \rightarrow 0.22$) with two injected expired frames, \texttt{validity\_aware\_ema} lowers step-to-step jitter $4.06\times$ relative to raw residuals (0.00862 vs.\ 0.03500) and preserves 2/2 null gaps, whereas \texttt{legacy\_ema\_zero\_clamp} masks 0/2 expired slots as numeric values (\texttt{hides\_expired\_as\_numeric = True}). Adding a rolling median pre-filter (\texttt{rolling\_median\_validity\_ema}) further trims jitter (0.00574) with slower step adaptation (0.13294 vs.\ 0.18572 at frame~12).
+
+\subsection{Explainable Quality, 2.5D Surfaces, Negative Controls, and Failure Cases}
+Across all 784 hazard observations of recorded run \texttt{0f286074}, Phase~9 quality ablation verified strict monotonicity of Variant~D (\texttt{D\_missing\_penalized}, $\max(D_{\text{idx}} - C_{\text{idx}}) = 0.0$): missing temporal history or low detection confidence demotes 47 observations from \texttt{HIGH\_QUALITY} (\texttt{408 -> 361}) to \texttt{MODERATE\_QUALITY} (\texttt{164 -> 211}), while conservative category gating (\texttt{E\_conservative\_gated}) shifts 159 observations (\texttt{408 -> 249} \texttt{HIGH\_QUALITY}). On synthetic probe \texttt{0f286074/snap\_t15\_g0\_f000048}, Phase~13B transparently confirms an estimator limitation: available-weight renormalization lets a low-detection-quality observation (0.4133, missing temporal history) reach 0.8516 in the deployed weighting unless Variant~D/E missingness penalties are activated.
+
+All 8 negative controls passed deterministically: executing \texttt{RoadVisionV2Pipeline(balanced, device=cuda)} on an 8-frame synthetic black video (\texttt{synthetic\_blank\_8f.mp4}) produced 0 detections, 0 tracks, 0 scheduler requests, and 0 depth executions; synthetic flat planes and raised protrusions failed cleanly with \texttt{unexpected\_residual\_polarity}; occluded neighbor rings rejected cleanly; cache expiry returned \texttt{None}; malformed WGS84 coordinates (\texttt{lat=999.0}) raised \texttt{ValueError}; and mixed \texttt{336px} vs.\ \texttt{518px} maintenance comparisons raised incompatibility warnings. Additionally, Phase~10 relative 2.5D serialization was fixed so all newly generated snapshots populate valid annular reference masks (recovering from 0 mask cells in 42 historical pre-fix JSON artifacts).

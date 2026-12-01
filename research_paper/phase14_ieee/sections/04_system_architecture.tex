@@ -1,0 +1,25 @@
+\section{System Architecture}
+\label{sec:architecture}
+
+RoadVision AI~2.0 separates offline/batch Python research orchestration, real-time local API serving, persistent storage, and browser visualization so legacy V1 and modular V2 can coexist without contaminating outputs. Figure~\ref{fig:architecture} illustrates the end-to-end processing architecture and data contracts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig0_system_architecture.png}
+\caption{End-to-end architecture of RoadVision AI~2.0 illustrating decoupled YOLOv8n + ByteTrack perception, causal budget-aware depth scheduling (\texttt{E\_budget\_aware}), stratified MSAC/RANSAC road-plane estimation, five-state validity caching, explainable quality/2.5D geometry generation, and bounded REST/SQLite inspection workflows.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Modular V2 Pipeline and Operating Modes}
+All V2 core configurations are governed by \texttt{config/roadvision\_v2.yaml} and validated strictly at startup via typed dataclasses in \texttt{roadvision\_v2/config.py}. Three operating profiles trade compute against relative measurement density:
+\begin{enumerate}
+    \item \textbf{\texttt{live} Mode:} Runs YOLOv8n + ByteTrack only with depth disabled by default (or optional candidate-gated MiDaS Small $256\times 256$), emitting \texttt{NOT\_EVALUATED} states when depth is off.
+    \item \textbf{\texttt{balanced} Mode (Primary Evaluation Profile):} Executes YOLOv8n + ByteTrack ($640\times 640$) with Depth Anything~V2 Small ($336\times 336$, FP16 weights), \texttt{elliptical\_core} extraction, and \texttt{E\_budget\_aware} scheduling targeting a 38.0~ms EMA frame budget.
+    \item \textbf{\texttt{survey} Mode:} Executes Depth Anything~V2 Small at $518\times 518$ under \texttt{B\_candidate\_gated} scheduling with full annular and RANSAC inlier diagnostics for offline high-detail inspection.
+\end{enumerate}
+
+\subsection{Asynchronous Backend API, Bounded Queue, and GPU Lock}
+The V2 backend (\texttt{roadvision\_api\_v2/}) is mounted as a Flask Blueprint under \texttt{/api/v2/*} across 30 endpoints covering health/capabilities, job lifecycle (\texttt{QUEUED}, \texttt{INITIALIZING}, \texttt{RUNNING}, \texttt{CANCELLING}, \texttt{COMPLETED}, \texttt{FAILED}, \texttt{CANCELLED}), paginated observations and tracks, timing CSVs, geometry snapshots, GPS synchronization, multi-trip geospatial clusters, and maintenance review workflows. To protect 4~GB VRAM hardware from concurrent exhaustion, uploads are capped at 256~MiB, $1920\times 1080$ resolution, 300~s duration, and 9,000 processed frames, while a single-worker bounded queue (\texttt{max\_queued\_jobs = 5}) acquires a shared \texttt{gpu\_inference\_lock} mutually exclusive with legacy V1 endpoints. Inspection provenance categories (\texttt{USER\_INSPECTION} vs.\ \texttt{TEST\_FIXTURE}, \texttt{SYNTHETIC\_EXPERIMENT}, \texttt{DEMONSTRATION}, \texttt{UNKNOWN}) isolate genuine user surveys from automated evaluation fixtures in default overview aggregations.
+
+\subsection{Persistent Storage and Frontend Inspection Suite}
+Job state, observation summaries, GPS samples, clusters, and human review histories persist in SQLite WAL storage (\texttt{runs/v2\_api/roadvision\_v2\_jobs.db}), while heavy per-frame JSON, track JSON, performance CSV, annotated MP4 (H.264 browser-compatible transcode), and Phase~10 geometry JSON artifacts reside in per-job directories under \texttt{artifacts\_v2/} guarded against path traversal and symlinks. A React~19 / Vite~8 frontend dashboard (\texttt{roadvision-dashboard/}) exposes 13 routed views---spanning overview KPIs, new inspection submission, job workspace with synchronized annotated video playback, hazard explorer, track temporal charts, interactive 2.5D residual cross-sections, geospatial cluster maps, maintenance priority queues, and HTML/CSV report exports---while displaying explicit non-metric disclaimers throughout.

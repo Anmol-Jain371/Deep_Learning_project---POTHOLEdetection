@@ -1,0 +1,15 @@
+\section{Scientific Limitations and Conclusion}
+\label{sec:conclusion}
+
+\subsection{Explicit Scientific Limitations}
+In accordance with the repository's evidence-audit discipline, five limitations strictly bound the claims of this work:
+\begin{enumerate}
+    \item \textbf{Exploratory Detection Splits:} No untouched human-annotated independent field test set exists yet (40/40 template files in \texttt{evaluation/ground\_truth\_labels/} are 0 bytes), and \texttt{dataset\_unified} contains 328 cross-split perceptual near-duplicate pairs ($\text{dHash} \le 6$). Detection AP values therefore represent exploratory benchmarks rather than certified out-of-distribution generalization.
+    \item \textbf{Uncalibrated Relative Depth:} Neither MiDaS~Small nor Depth Anything~V2 outputs metric centimetres, and \texttt{depth\_ground\_truth\_manifest.csv} contains zero physical ruler measurements. RoadVision AI~2.0 deliberately reports uncalibrated inverse-depth residuals rather than physical pothole depth or volume.
+    \item \textbf{Single-Clip Scheduling Scope:} Phase~13B scheduling comparisons evaluate 150 frozen frames from a 96\%-active rural clip; sustained speedups vary with defect density, camera motion, and target GPU budget.
+    \item \textbf{Synthetic Geospatial & Heuristic Maintenance Scope:} Phase~11 Haversine clustering and Phase~12 review triage lack multi-pass field RTK-GPS surveys and civil-engineering Pavement Condition Index (PCI) ground truth. Additionally, unit test \texttt{tests/test\_phase13b\_corrections.py} currently requires a trivial Flask test-client import fix (\texttt{server.app.test\_client()}).
+    \item \textbf{Single-Frame Depth Resolution vs.\ ROI Crop:} Depth inference still executes over the resized full frame on keyframes; ROI-guided monocular crops or learned temporal propagation remain open optimizations.
+\end{enumerate}
+
+\subsection{Conclusion}
+We presented RoadVision AI~2.0, a computationally budgeted, validity-aware monocular pothole assessment pipeline tailored to 4~GB VRAM hardware constraints. By decoupling YOLOv8n + pure-IoU ByteTrack association from Depth Anything~V2 execution via causal track-aware budget scheduling (\texttt{E\_budget\_aware}), replacing naive donut deltas and heavy RANSAC with quadrant-stratified batched MSAC/RANSAC ($2.407$~ms mean, $3.49\times$ speedup over baseline RANSAC with 100.0\% synthetic invalid rejection), and enforcing a strict five-state validity contract (\texttt{FRESH\_VALID}, \texttt{FRESH\_INVALID}, \texttt{CACHED\_VALID}, \texttt{EXPIRED}, \texttt{NOT\_EVALUATED}) backed by null-preserving quality diagnostics, the system eliminates silent zero-clamping and unvalidated physical unit claims while cutting depth calls by 45.33\% without measurement expirations. Future work will prioritize human annotation of the 40 held-out dashcam frames, physical straightedge/LiDAR calibration across approach distances, and synchronized multi-trip field GPS trials.
