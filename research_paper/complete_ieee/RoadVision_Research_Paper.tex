@@ -1,0 +1,528 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\urlstyle{same}
+\hypersetup{pdftitle={RoadVision AI: Budget-Aware Monocular Pothole Assessment},pdfauthor={Akash Bhagoji and Anmol Jain}}
+\setlength{\emergencystretch}{1.5em}
+
+% Convenient operators matching implementation notation
+\DeclareMathOperator*{\argmaxlex}{arg\,lex\,max}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{12pt}
+\makeatother
+
+\raggedbottom
+\renewcommand{\IEEEbibitemsep}{2pt}
+
+\begin{document}
+
+\title{RoadVision AI: Budget-Aware Monocular Pothole Assessment Using Robust Surface Estimation and Validity-Aware Temporal Inference}
+
+\author{Akash Bhagoji and Anmol Jain}
+
+\maketitle
+
+\begin{abstract}
+Vehicle-mounted monocular cameras offer a practical means of screening pavement defects, but dense depth inference on every video frame can be computationally expensive, and uncalibrated depth predictions cannot establish physical pothole dimensions. This paper presents RoadVision AI, a framework that combines lightweight object detection and tracking with selective full-frame relative-depth inference, robust local reference-surface estimation, and validity-aware measurement reuse. Spatially stratified sampling and batched, adaptive consensus fitting estimate the surrounding road surface; an elliptical interior region provides signed relative cavity residuals. A temporal cache separates fresh and reused estimates from invalid and unavailable observations, while a heuristic quality index exposes the supporting evidence. Evaluated on canonical Phase~13B run \texttt{phase13b\_full\_20261127\_141045\_379088}, across 45 synthetic geometric cases with 135 timed trials per method, optimized region extraction reduced mean latency from 8.397 to 2.407~ms (3.49-fold speedup), retaining correct validity decisions for all cases with a modest increase in plane-fitting error. In a frozen-stream replay of 150 frames and 464 candidate observations, budget-aware scheduling selected 82 rather than 150 depth calls (45.33\% reduction), achieving 70.91\% effective measurement availability, including 37.28\% fresh-valid observations and zero expired observations. A separate source review identifies incomplete exported-generation isolation and runtime/replay feedback differences. These findings demonstrate a computation--availability trade-off under the evaluated conditions. They do not establish calibrated physical depth, independent field accuracy, or guaranteed real-time throughput. The framework provides a reproducible basis for further validation of resource-aware road inspection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive inference, intelligent transportation systems, monocular depth estimation, pothole assessment, robust regression, temporal measurement reuse.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Pavement inspection requires identifying road defects and assessing their condition consistently enough to support maintenance decisions. Vehicle-mounted cameras can collect inspection imagery without dedicated range sensors, and automatic road-damage recognition has consequently received substantial attention~\cite{Maeda2018,Arya2024,Ma2022}. An image-level detection, however, provides only a candidate location. Shadows, patches, standing water, and perspective changes may produce appearances similar to cavities. Estimating the geometry of a detected region therefore constitutes a separate problem from recognizing its visual category.
+
+Stereo and active range sensing provide geometry that can be exploited for pavement reconstruction~\cite{Ma2022,Fan2020TIP,Fan2022TCYB}. Their acquisition requirements differ from those of a single uncalibrated dashcam. Learned monocular depth estimators provide an alternative representation of scene structure~\cite{Ranftl2022MiDaS,Yang2024DAv1,Yang2024DAv2}. In the relative-depth setting, however, the predicted values lack a validated physical scale. A plausible-looking depression map should not be interpreted directly as a depth in centimetres or a volume. A practical inspection system should instead distinguish the relative measurement from its physical interpretation and report when there is insufficient evidence to produce even a relative estimate.
+
+A second challenge is computational. A detector can identify the same defect over successive frames, whereas a dense depth backbone must ordinarily process each selected image in full. Computing a new map at every frame may repeat expensive work even when the associated observation changes little. Conversely, skipping frames at a fixed interval can leave newly appearing or rapidly changing candidates without fresh geometric measurements. Tracking provides a basis for selective refresh, but track identity alone is not sufficient to guarantee that a historical score remains valid. A change of perspective, an invalid reference region, or a reused track identifier can undermine a cached estimate. The question is therefore not simply whether depth can be computed faster, but whether depth execution can be reduced while preserving interpretable measurement availability and explicitly bounding reuse.
+
+RoadVision addresses this question by separating frame-level inference decisions from track-level measurement management. Local reference estimation and interior cavity extraction are performed on selected relative-depth maps; a cache retains only previously valid measurements and records their age and identity. An evidence-based quality index helps communicate the limitations of each observation. The intended application is screening and inspection support, rather than autonomous engineering certification of pothole severity.
+
+The contributions of this work are: (i) a causal, deterministic scheduling policy that combines track-driven refresh events with a soft processing-time budget and starvation protection; (ii) an efficient local reference-surface estimator combining stratified annular sampling, vectorized consensus evaluation, and guarded refinement, integrated with core-aware relative cavity extraction; and (iii) an explicit validity and freshness representation for temporal reuse, coupled with interpretable evidence aggregation and controlled evaluation of computation, availability, and rejection behaviour. These are system-level methodological contributions; the detector, tracker, depth backbones, and underlying consensus principles are adopted from existing work. No claim of being the first system to combine detection and depth is made.
+
+The experiments address three questions: how much latency can be removed from local geometric extraction without changing synthetic validity decisions; how depth resolution and selective inference affect measurement availability and computation; and how temporal filtering and evidence aggregation behave when measurements are missing or invalid. The remaining sections review related work, describe the methodology and architecture, formulate the algorithms, document the inspection application, and examine experimental evidence and implementation limitations. Appendices provide notation, effective parameters, artifact traceability, and the requirements for physical validation.
+
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Visual Road Damage Detection}
+Koch and Brilakis~\cite{Koch2011AEI} investigated appearance-driven pothole localization in pavement imagery. Such methods exploit visual characteristics rather than a direct observation of cavity geometry. Modern detection frameworks, including two-stage region-proposal networks~\cite{Ren2015FasterRCNN} and single-stage YOLO detectors~\cite{Redmon2016YOLO}, provide a more flexible learning-based approach. Maeda et al.~\cite{Maeda2018} established a smartphone-image road-damage benchmark, and RDD2022~\cite{Arya2024} broadened the geographic coverage of this task. The resulting bounding-box annotations support localization studies but do not establish a physical cavity profile. Furthermore, geographic and capture-level dependence must be considered when interpreting detector generalization. RoadVision adopts YOLOv8~\cite{Ultralytics2023YOLOv8} rather than proposing a new detection backbone.
+
+Pixel-level delineation offers a finer region representation than a bounding box. Fan et al.~\cite{Fan2021GAL} studied graph attention for pothole segmentation and introduced a corresponding benchmark. Such work motivates the use of interior masks, but a mask learned on close-up imagery cannot be assumed to transfer to oblique dashcam footage. Here, segmentation is evaluated as an auxiliary baseline; a computationally simple elliptical core is used for the primary relative assessment. The trade-off is between excluding irrelevant corners and potentially excluding useful cavity pixels.
+
+RDD2020~\cite{Arya2021RDD2020} supplies further context for image-based road-damage benchmarking. Its existence does not make the project-specific unified split an untouched evaluation dataset: capture identity, repeated imagery, and the history of model selection still determine independence.
+
+\subsection{Monocular Depth and Pavement Geometry}
+A review by Ma et al.~\cite{Ma2022} distinguishes road-image analysis from reconstruction-oriented approaches and describes the role of depth/disparity information in pothole detection. Fan et al.~\cite{Fan2020TIP} use transformed stereo disparity, robust surface modeling, and residual-based localization; their later work~\cite{Fan2022TCYB} further investigates disparity segmentation and road reconstruction. These approaches directly motivate reference-surface subtraction. RoadVision differs in operating on a local affine model of uncalibrated learned inverse depth in image coordinates, not a reconstructed metric point cloud.
+
+Ranftl et al.~\cite{Ranftl2022MiDaS} developed a training objective that permits heterogeneous depth datasets to support cross-dataset transfer. Depth Anything~\cite{Yang2024DAv1} scaled learning with pseudo-labeled unlabeled imagery, and Depth Anything~V2~\cite{Yang2024DAv2} used a synthetic-trained teacher and real-image pseudo-labels to improve relative predictions. The availability of several model sizes makes resolution and precision selection relevant for resource-limited applications. A relative-depth backbone nonetheless requires an external geometric reference for physical measurement. Comparing its outputs to another resolution of the same model is a consistency test, not a physical accuracy test.
+
+Recent domain-specific studies demonstrate that monocular pothole assessment itself is not an unoccupied research area. Jang et al.~\cite{Jang2025JKAI} investigate detection and tracking from monocular relative depth. Wang et al.~\cite{Wang2025arXiv}, in a preprint, combine a modified detector, BoT-SORT, per-frame Depth Anything~V2, triangulated area estimates, and confidence/distance-aware Kalman smoothing. Their task is area estimation and temporal stabilization, whereas the present study focuses on selective inference and explicit measurement availability for local relative residuals. Zhu et al.~\cite{Zhu2026Sensors} use calibrated camera geometry and a ground-plane intersection for short-range pothole ranging. Butt et al.~\cite{Butt2026PLOSONE} use LiDAR-derived supervision to support RGB-based segmentation and depth prediction. These latter studies illustrate the importance of calibration or physical supervision when a metric output is desired. Their metrics cannot be directly compared with RoadVision's relative scores.
+
+\begin{table}[t]
+\centering
+\caption{Selected Closely Related Work and Its Relationship to the Present Study}
+\label{tab:related_work}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.45cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Primary method or target} & \textbf{Distinction from present study} \\
+\midrule
+Fan et al.~\cite{Fan2020TIP,Fan2022TCYB} & Stereo disparity transformation and surface modeling & Geometric reconstruction and disparity localization, rather than selective learned relative-depth execution. \\
+Jang et al.~\cite{Jang2025JKAI} & Monocular depth for pothole detection and tracking & Establishes domain-specific precedent; no claim of exclusive monocular detection/tracking novelty. \\
+Wang et al.~\cite{Wang2025arXiv} & Video area estimation, depth maps, Kalman smoothing (preprint) & Area estimation and per-frame depth; present study examines selective execution, local cavity scores, and freshness. \\
+Zhu et al.~\cite{Zhu2026Sensors} & Calibrated monocular ground-plane ranging & Distance to candidate, not uncalibrated cavity residual assessment. \\
+Butt et al.~\cite{Butt2026PLOSONE} & RGB segmentation and LiDAR-guided depth estimation & Physical supervision differs from the present uncalibrated relative-depth protocol. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Metric3D~\cite{Yin2023Metric3D} explicitly addresses camera-related metric ambiguity. Video Depth Anything~\cite{Chen2025VDA} introduces temporal modeling for long-video depth, while RollingDepth~\cite{Ke2025VideoDepth} combines multi-frame estimation with alignment. These works demonstrate that metric scale and temporal consistency are substantial modeling problems in their own right. RoadVision uses neither metric-depth training nor a temporally trained depth backbone; its cache reuses a scalar regional measurement and does not reconstruct a coherent depth map for skipped frames.
+
+\subsection{Robust Estimation and Adaptive Video Inference}
+RANSAC~\cite{Fischler1981RANSAC} fits models in the presence of outliers using minimal hypotheses and consensus. Torr and Zisserman~\cite{Torr2000MLESAC} consider robust scoring alternatives to pure consensus. For local pavement regions, neighbouring detections, boundaries, and non-planar features can corrupt the reference set. The implementation examined here limits the reference sample count and evaluates batches of hypotheses with a truncated absolute-residual tie-breaker; this is a truncated absolute-residual MSAC-style scoring rule, not a new general-purpose estimator. Its performance must be assessed alongside a conventional robust baseline and an OLS alternative.
+
+Deep Feature Flow~\cite{Zhu2017DFF} reduces video recognition computation by propagating deep features from sparse keyframes. AdaFrame~\cite{Wu2019AdaFrame} learns to select relevant frames for video recognition. These methods establish the broader importance of selective computation, but their objectives differ from reporting a valid, age-bounded geometric score for each tracked pavement defect. ByteTrack~\cite{Zhang2022ByteTrack} associates detections across time and provides the identities used by the proposed scheduler. RoadVision uses deterministic geometric and temporal refresh conditions, without training a frame-selection policy or warping historical depth maps.
+
+Locally optimized RANSAC~\cite{Chum2003LO} and USAC~\cite{Raguram2013USAC} establish broader frameworks for robust estimation and refinement. RoadVision's bounded affine fitting is a task-specific implementation, without a claim to replace these general estimators. Reducto~\cite{Li2020Reducto} adapts filtering for resource-efficient video analytics; in contrast, the present scheduling evaluation explicitly reports the age and availability of relative geometry, rather than treating every retained scalar as a new observation.
+
+\subsection{Measurement Quality and Research Gap}
+Kendall and Gal~\cite{Kendall2017Uncertainties} distinguish aleatoric and epistemic uncertainty in learning-based vision. Poggi et al.~\cite{Poggi2020Uncertainty} examine uncertainty in self-supervised monocular depth. Such probabilistic approaches differ from RoadVision's heuristic evidence index, which aggregates observable diagnostics rather than calibrated prediction distributions or statistical uncertainty bounds. A central concern in the proposed system is preserving the distinction between absent evidence and a valid numerical score. Renormalizing over available evidence may inflate quality when a weak component is absent; explicit coverage and missing-evidence ablations help expose this effect.
+
+The reviewed literature supports the relevance of robust road-reference estimation, selective video computation, and temporal stabilization, but does not by itself establish exclusive novelty. The specific research question examined here is the integration and evaluation of track-triggered, budget-constrained depth selection with local relative geometry and explicit validity/age semantics. The closest studies and their different assessment targets are summarized in Table~\ref{tab:related_work}. A numerical cross-paper ranking is not meaningful because their ground truth, hardware, and tasks differ.
+
+\section{Proposed Methodology}
+\label{sec:methodology}
+
+\subsection{Problem Definition and Data}
+Let $I_t$ be a road video frame captured at timestamp $\tau_t$, and let $\mathcal{T}_t$ denote the set of associated candidate tracks. For track $k \in \mathcal{T}_t$, the detector supplies bounding box $B_{t,k}$ and confidence $c_{t,k}$. The system selects a binary frame-level depth action $u_t \in \{0, 1\}$. If $u_t = 1$, a depth map $D_t = f_d(I_t)$ is computed and shared across active candidates on frame $t$. The output for each observation consists of a relative cavity score or null, a validity state, a measurement timestamp, and quality diagnostics. This formulation explicitly separates computation, availability, and correctness; an available score is not necessarily accurate in a physical sense.
+
+\begin{table}[t]
+\centering
+\caption{Audited Detection Dataset Composition}
+\label{tab:dataset_comp}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Split} & \textbf{Images} & \textbf{Nonempty labels} & \textbf{Boxes} \\
+\midrule
+Train & 1,294 & 1,292 & 2,798 \\
+Validation & 153 & 153 & 311 \\
+Exploratory test & 153 & 153 & 322 \\
+External clip & 35 & 35 & 76 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unified single-class detection dataset combines RDD2022 India material and additional pothole imagery. Table~\ref{tab:dataset_comp} reports the audited split composition. Exact file hashing found no cross-split duplicates, but difference-hash (\texttt{dHash}) analysis identified 328 cross-split near-duplicate candidate pairs with Hamming distance at most six, including 15 at most two. The test set was previously inspected, and the external clip contains related video frames with incomplete annotation assurance. All detector evaluations are therefore exploratory. A separate set of 40 annotation templates was empty (0 bytes) and is not a valid independent test set. The two detector variants were developed with a maximum of 100 epochs, 640-pixel input, SGD, seed 42, and early stopping. The YOLOv8n and YOLOv8s variants contain 3,138,003 ($\approx 3.14\text{M}$) and 11,135,987 ($\approx 11.14\text{M}$) parameters, respectively. A separate grouped Pothole440 segmentation split has 301 training images, 15 validation originals, and 15 test originals. Grouping by capture identity avoids sharing the same known augmentation group across splits. The close-up viewpoint differs from dashcam acquisition; segmentation results are auxiliary rather than evidence of deployment accuracy.
+
+\subsection{Detection, Association, and Relative Depth}
+YOLOv8n supplies the primary detector, with a configured confidence threshold of 0.25 and NMS IoU threshold of 0.50. ByteTrack~\cite{Zhang2022ByteTrack} associates boxes across frames using geometric matching with confidence fusion disabled (\texttt{fuse\_score=False}) in the supplied runtime configuration. The depth cache augments a track ID with an internal generation identifier when continuity fails. The intended design isolates generations, but the reviewed pipeline does not propagate that generation consistently into exported identity and quality history; Section~\ref{sec:software_audit} documents the resulting limitation. The detector is not interpreted as a geometric measurement model.
+
+MiDaS Small~\cite{Ranftl2022MiDaS} and Depth Anything~V2 Small~\cite{Yang2024DAv2} provide relative inverse-depth representations. The adapters resize output maps to the image grid; higher values indicate closer surfaces. The Depth Anything~V2 input scale is selected from multiples of the 14-pixel patch size. In runtime configuration, the operating modes provide detection-oriented live operation (\texttt{live}, depth disabled by default), balanced adaptive assessment (\texttt{balanced}, using Depth Anything~V2 Small at 336-pixel scale with \texttt{fp16\_weights} half-precision weights), and a higher-resolution survey option (\texttt{survey}, 518-pixel scale with \texttt{fp16\_weights}). By contrast, the controlled depth-model ablation in Section~\ref{sec:depth_cavity_res} benchmarks experimental \texttt{fp16\_autocast} separately from experimental \texttt{fp32} across MiDaS Small and Depth Anything~V2 scales. These precision modes and runtime presets are distinct engineering configurations rather than identical implementations or guaranteed frame-rate classes.
+
+\subsection{Local Geometric Assessment}
+The reference region is formed by expanding the candidate box and excluding its padded interior and neighbouring detections. Nonfinite samples and regions above the horizon cutoff are excluded. A maximum of 512 reference samples is allocated across four dominant-axis sectors to retain spatial support. A robust affine surface is fitted in patch-normalized image coordinates using batched three-point hypotheses, an adaptive residual threshold, and guarded least-squares refinement. The model is a local inverse-depth reference, not a metric road plane.
+
+Inside the box, an elliptical core reduces the influence of corner regions. Positive residuals correspond to predicted depressions relative to the fitted surface. A robust upper quartile summarizes their magnitude, and a reference noise floor provides an optional normalized score. The measurement is rejected when structural support, residual polarity, dispersion, plane conditioning, or environmental checks fail. In particular, water reflections may invalidate the depth representation; the heuristic water gate flags risk rather than proving the presence or absence of a submerged cavity. Failed observations remain null.
+
+\subsection{Selective Inference and Evidence Management}
+Five scheduling strategies isolate the effect of progressively richer decisions: always-on (\texttt{A\_always\_on}), candidate-gated (\texttt{B\_candidate\_gated}), fixed-interval (\texttt{C\_fixed\_interval}), track-aware (\texttt{D\_track\_aware}), and budget-aware (\texttt{E\_budget\_aware}). When at least one candidate track is present, track-aware refresh requests respond to new tracks, expired measurements, significant box changes, retries following invalid estimates, periodic refresh, and scene or camera changes. Budget-aware selection defers non-critical requests under processing pressure while retaining critical event and starvation overrides. One depth call services all active tracks on that frame.
+
+A generation-specific cache stores the last valid estimate and its timestamp. A fresh valid observation updates the smoothed value, while a fresh invalid observation does not. A skipped frame may reuse a sufficiently recent valid value. Expired and never-evaluated observations remain explicitly unavailable. The quality index aggregates detector, surface, cavity, temporal, freshness, and environmental diagnostics; it is not a probability of correctness or a calibrated uncertainty measure. Optional relative residual-grid visualization, GPS synchronization, and human maintenance review consume these outputs but are not independently validated physical assessment methods.
+
+\section{System Architecture}
+\label{sec:architecture}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_architecture.pdf}
+\caption{Logical RoadVision architecture. Detection, ByteTrack association, and the causal budget-aware scheduler decide frame-level depth execution ($u_t \in \{0,1\}$); geometric extraction and generation-matched cache state are maintained per candidate track and converge into identical observation schemas for quality evaluation and inspection outputs. The scheduler uses prior track state in making its decision. This is a conceptual diagram, not an experimental image; the identity-propagation limitation is discussed in Section~\ref{sec:software_audit}.}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} shows the logical processing sequence. Detection and association run before the depth decision so that inference is conditional on current track evidence. The scheduler maintains causal timing information; when $u_t = 1$, the depth branch computes one full-frame map and extracts per-candidate local geometry, whereas the skipped branch ($u_t = 0$) consults the generation-matched temporal cache. Both branches produce the same observation schema, including a validity state and measurement age. This separation makes the downstream quality layer independent of whether an observation was measured at the current frame or retrieved from history.
+
+The output layer persists measurement records and can render bounded relative 2.5D residual grids for inspection, preserving missing cells as null. Optional GPS data are interpolated only over acceptable time gaps ($\le 2.0$~s, without extrapolation) and are associated with camera observations rather than certified pothole coordinates. Human review remains separate from automated priority suggestions. The scientific evaluation below concerns detection, relative geometry, scheduling, and evidence management; operational maintenance validity is outside the demonstrated scope.
+
+\section{Algorithms and Mathematical Formulation}
+\label{sec:math}
+
+\subsection{Relative Geometry and Scale Ambiguity}
+The geometric quantity is a signed residual in the backbone's inverse-depth representation. Under the idealized positive affine remapping $D'=aD+b$, $a>0$, and an unchanged reference/inlier set, an affine reference model transforms as $\hat d'=a\hat d+b$, giving
+\begin{equation}
+r'=\hat d'-D'=a(\hat d-D)=ar.
+\label{eq:affine_residual}
+\end{equation}
+An additive offset cancels, but multiplicative scale remains. If both score and reference-noise scale transform by $a$, their ratio is unchanged away from fixed numerical floors. Actual sampling, robust thresholds, image content, and inlier selection can change between frames, so this conditional algebraic property is not a guarantee of complete cross-model or temporal invariance. Raw values from MiDaS and DAv2 are not directly comparable, and no scale is converted to physical units in V2.
+
+\subsection{Reference Sampling and Robust Surface Fitting}
+For candidate bounding box $B$ of width $w$ and height $h$, outer expansion margins are
+\begin{equation}
+\begin{aligned}
+m_x &= \operatorname{clip}\!\left(\operatorname{round}(0.45 w),\, 16,\, 120\right), \\
+m_y &= \operatorname{clip}\!\left(\operatorname{round}(0.45 h),\, 16,\, 120\right).
+\end{aligned}
+\label{eq:margins}
+\end{equation}
+An inner padding of $5\%$ and neighbouring boxes padded by four pixels define exclusions. With outer region $O$, inner exclusion $J$, neighbouring exclusions $U$, and finite eligible pixels $V$ below the horizon cutoff, the reference set is
+\begin{equation}
+\Omega = \left(O \setminus (J \cup U)\right) \cap V.
+\label{eq:ref_set}
+\end{equation}
+The retained fraction relative to the ideal annulus is tracked as a support diagnostic. Stratified quadrant allocation bounds the sample size to $N \le 512$ across the Top, Bottom, Left, and Right sectors around the box center (Fig.~\ref{fig:annulus}). Let $\mathbf{a}_j = [\tilde{y}_j,\, \tilde{x}_j,\, 1]^\top$ denote patch-normalized coordinates in $[-1, 1]^2$ and $z_j$ denote the inverse depth of reference sample $j$. The local affine model is $\hat{d}_j = \mathbf{a}_j^\top \mathbf{p}$. Ordinary least-squares refinement on accepted inliers $\mathcal{I}$ seeks
+\begin{equation}
+\hat{\mathbf{p}} = \arg\min_{\mathbf{p}} \sum_{j \in \mathcal{I}} \left(z_j - \mathbf{a}_j^\top \mathbf{p}\right)^2.
+\label{eq:ols_refit}
+\end{equation}
+The implementation solves a $3\times 3$ conditioned normal system with eigenvalue conditioning verification rather than assuming that an arbitrary matrix inverse exists.
+
+The robust estimator uses a consensus threshold derived from local surface differences and depth interquartile spread:
+\begin{equation}
+\theta = \max\!\left(10^{-3},\; 3\hat{\sigma}_{\text{loc}},\; 0.005\,\operatorname{IQR}(z)\right),
+\label{eq:thresh}
+\end{equation}
+where $\hat{\sigma}_{\text{loc}}$ summarizes adjacent reference-pixel finite differences via the median absolute difference scaled appropriately. Three distinct non-collinear samples define a hypothesis. Hypotheses are solved in vectorized batches of 16 and scored using absolute residuals $e_{kj} = |z_j - \mathbf{a}_j^\top \mathbf{p}_k|$. The selection criterion first maximizes the inlier count $C_k$ and breaks ties by minimizing the truncated absolute-residual sum $L_k$:
+\begin{align}
+C_k &= \sum_{j=1}^{N} \mathbb{I}(e_{kj} \le \theta), \label{eq:inlier_count} \\
+L_k &= \sum_{j=1}^{N} \min(e_{kj},\, \theta), \label{eq:truncated_loss} \\
+k^* &= \argmaxlex_{k} (C_k,\, -L_k). \label{eq:lex_select}
+\end{align}
+Note that Eq.~\eqref{eq:truncated_loss} implements an exact truncated absolute-residual tie-breaker rather than conventional squared-residual MSAC scoring, matching the vectorized implementation verbatim.
+
+With best inlier ratio $q = C_{k^*}/N$ and target confidence $p = 0.99$, when $0 < q < 1$ and the best hypothesis achieves adequate consensus of at least six inliers ($C_{k^*} \ge 6$), the adaptive iteration bound is updated at batch boundaries as
+\begin{equation}
+H_{\text{est}} = \operatorname{clip}\!\left(\left\lceil \frac{\log(1 - p)}{\log(1 - q^3)} \right\rceil,\; 16,\; 128\right).
+\label{eq:ransac_iters}
+\end{equation}
+Two-stage inlier refinement re-estimates the plane via Eq.~\eqref{eq:ols_refit} when at least six refined inliers exist. If the refined inlier subset is rank-deficient or ill-conditioned, the implementation falls back to initial ordinary least-squares coefficients purely for numerical continuity while explicitly setting the \texttt{plane\_degenerate} failure flag. Consequently, a failed or degenerate fit is rejected by validity gates and is never emitted as a validated reference estimate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig2_annulus_core.pdf}
+\caption{Schematic of the annular reference region and elliptical core. A neighbouring detection removes potentially contaminated reference samples from the outer annulus.}
+\label{fig:annulus}
+\end{figure}
+
+\subsection{Cavity Extraction and Validity}
+Within local candidate box coordinates spanning $x \in [0, w-1]$ and $y \in [0, h-1]$ ($w, h \ge 1$), the local box center is
+\begin{equation}
+c_x = \frac{w - 1}{2}, \qquad c_y = \frac{h - 1}{2},
+\label{eq:center_coords}
+\end{equation}
+and the $0.90$-shrunk elliptical core semi-axes are $r_x = \max(1.0,\, 0.45w)$ and $r_y = \max(1.0,\, 0.45h)$. A finite interior pixel $(x, y)$ belongs to the core mask $\mathcal{C}$ when
+\begin{equation}
+\left(\frac{x - c_x}{r_x}\right)^2 + \left(\frac{y - c_y}{r_y}\right)^2 \le 1.
+\label{eq:ellipse}
+\end{equation}
+The signed residual relative to the fitted inverse-depth reference surface, raw cavity score, reference noise scale, and normalized score are
+\begin{align}
+r(x, y) &= \hat{d}_{\text{ref}}(x, y) - D_t(x, y), \label{eq:residual} \\
+S_{\text{raw}} &= Q_{0.75}\!\left(\{r(x, y) : (x, y) \in \mathcal{C}\}\right), \label{eq:sraw} \\
+\sigma_{\text{ref}} &= \max\!\left(10^{-5},\; 1.4826\,\operatorname{MAD}(e_{\text{ref}})\right), \label{eq:sigmaref} \\
+S_{\text{norm}} &= \frac{S_{\text{raw}}}{\sigma_{\text{ref}}}, \label{eq:snorm}
+\end{align}
+where $Q_{0.75}$ is the sample upper quartile over $\mathcal{C}$ and $e_{\text{ref}}$ denotes signed reference residuals ($z_j - \mathbf{a}_j^\top \hat{\mathbf{p}}$). The $10^{-5}$ floor corresponds to the core-aware implementation; legacy extraction paths may use a different floor. Residual IQR inside $\mathcal{C}$ measures cavity dispersion and is checked during validity gating, rather than serving as the denominator of $S_{\text{norm}}$. Validity gates check finite core support, spatial sector coverage ($\ge 40$ reference samples, $\ge 2$ populated sectors, and maximum single-sector dominance $\le 0.80$), annular retention ($\ge 0.25$), plane conditioning (\texttt{not plane\_degenerate}), reference inlier ratio ($\ge 0.45$), residual polarity and dispersion, boundary truncation, and heuristic water-reflection risk. These are heuristic engineering thresholds, not calibrated confidence limits.
+
+\subsection{Causal Scheduling}
+Before per-track triggers are evaluated at frame $t$, \texttt{AdaptiveDepthScheduler} handles zero-candidate frames cleanly: if the candidate set is empty ($\mathcal{T}_t = \emptyset$), \texttt{E\_budget\_aware} immediately returns $u_t = 0$ (\texttt{NO\_CANDIDATES}) without invoking depth inference, even if a scene change or camera motion event occurred on that frame. Accordingly, scene- and camera-change events trigger depth consideration only when at least one candidate detection is present ($|\mathcal{T}_t| > 0$).
+
+When $|\mathcal{T}_t| > 0$, let $a_t \in \{0, 1\}$ indicate whether at least one active candidate track raises a refresh trigger (\texttt{NEW\_TRACK}, \texttt{MEASUREMENT\_EXPIRED}, bounding-box area change $\ge 30\%$, diagonal-normalized centroid shift $\ge 0.35$, IoU below $0.48$, backoff-eligible \texttt{INVALID\_RETRY}, periodic refresh after $0.16$~s—shortened by $0.75\times$ when prior inlier ratio $<0.55$—or an active \texttt{CAMERA\_CHANGE}/\texttt{SCENE\_CHANGE} event). Let $b_t \in \{0, 1\}$ indicate a critical scene or camera change on that candidate-bearing frame, and let $s_t \in \{0, 1\}$ denote starvation/urgency override (\texttt{starvation\_due}), which is asserted unconditionally by \texttt{NEW\_TRACK} or \texttt{MEASUREMENT\_EXPIRED} and also by \texttt{INVALID\_RETRY} or \texttt{PERIODIC\_REFRESH} once elapsed time without an attempt or valid measurement reaches the $0.40$~s starvation horizon. Let $\bar{\ell}_t$ denote the processing-time exponential moving average available prior to decision $t$, and let $\Delta_t$ be the time elapsed since the last selected depth call. Under \texttt{E\_budget\_aware}, the binary frame-level action is
+\begin{equation}
+u_t = \mathbb{I}(|\mathcal{T}_t| > 0)\, a_t\, \mathbb{I}\!\left\{b_t \lor s_t \lor (\bar{\ell}_t \le 38\text{ ms} \land \Delta_t \ge 0.08\text{ s})\right\}\!.
+\label{eq:scheduler}
+\end{equation}
+This expression formalizes the exact latency budget guard executed after empty-candidate suppression and causal per-track checks. The $38\text{ ms}$ EMA threshold is a soft target, not a worst-case execution guarantee. Over $T$ frames, the relative depth-call reduction is
+\begin{equation}
+R_d = 100 \left(1 - \frac{\sum_{t=1}^{T} u_t}{T}\right)\%.
+\label{eq:call_reduction}
+\end{equation}
+
+\subsection{Validity-Aware Temporal Update}
+A cache entry in \texttt{TrackDepthCache} is keyed by session, track, and generation identifiers. Track-ID reuse resets the generation upon prolonged absence ($>0.60$~s) or a zero-IoU spatial jump ($>1.75\times$ box diagonal after $>0.20$~s). For successive \texttt{FRESH\_VALID} measurements separated by $\delta\tau$, the continuous-time smoothing update with $\tau_{\text{sec}} = 0.16$~s is
+\begin{align}
+\alpha_t &= 1 - \exp\!\left(-\frac{\max(10^{-3},\, \delta\tau)}{0.16}\right), \label{eq:alpha} \\
+\tilde{S}_t &= \alpha_t S_{\text{raw},t} + (1 - \alpha_t)\tilde{S}_{\text{last}}. \label{eq:ema}
+\end{align}
+A track's first valid observation initializes $\tilde{S}_t$. Cached reads do not update the EMA. A fresh invalid observation emits null without overwriting $\tilde{S}_{\text{last}}$. The nominal maximum cache age is $0.45$~s, shortened to $0.25$~s following an invalid attempt. Expired and unmeasured states remain null rather than zero. Table~\ref{tab:state_semantics} summarizes the five-state output contract.
+
+\begin{table}[t]
+\centering
+\caption{Measurement-State Semantics}
+\label{tab:state_semantics}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}lp{5.6cm}@{}}
+\toprule
+\textbf{State} & \textbf{Output and interpretation} \\
+\midrule
+\texttt{FRESH\_VALID} & Current valid relative score; updates temporal EMA state. \\
+\texttt{FRESH\_INVALID} & \texttt{None} (null); attempted geometry failed a validity gate. \\
+\texttt{CACHED\_VALID} & Prior valid score, source-timestamp age-limited; no EMA update. \\
+\texttt{EXPIRED} & \texttt{None} (null); historical estimate exceeded cache age bound. \\
+\texttt{NOT\_EVALUATED} & \texttt{None} (null); no eligible measurement available yet. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quality Index, Constraints, and Complexity}
+For observable evidence components $q_i \in [0, 1]$ with availability indicators $m_i \in \{0, 1\}$ and component weights $w_i$ corresponding to detection, reference geometry, cavity extraction, temporal consistency, freshness, and environment $(0.15, 0.30, 0.20, 0.15, 0.10, 0.10)$, component coverage $E$ and the continuous fresh score $Q_{\text{cont}}$ (prior to gating and cache constraints) are defined as
+\begin{align}
+E &= \frac{\sum_i m_i w_i}{\sum_i w_i}, \label{eq:coverage} \\
+Q_{\text{cont}} &= \operatorname{clip}\!\left(\frac{\sum_i m_i w_i q_i}{\sum_i m_i w_i},\; 0,\; 1\right). \label{eq:quality}
+\end{align}
+Final quality assignment enforces strict gating and reuse constraints around Eq.~\eqref{eq:quality}: (i) invalid observations (\texttt{FRESH\_INVALID} or \texttt{EXPIRED}) receive category \texttt{INVALID} and a null quality index ($Q = \texttt{None}$); (ii) \texttt{NOT\_EVALUATED} observations, observations with evidence coverage $E < 0.50$ (\texttt{min\_component\_\allowbreak coverage\_for\_index}), or observations lacking the geometric reference component ($q_{\text{geom}}$ missing) receive category \texttt{INSUFFICIENT\_EVIDENCE} and $Q = \texttt{None}$; (iii) eligible observations are categorized as \texttt{HIGH\_QUALITY} ($Q \ge 0.75$), \texttt{MODERATE\_QUALITY} ($0.50 \le Q < 0.75$), or \texttt{LOW\_QUALITY}; and (iv) \texttt{CACHED\_VALID} observations cap the continuous index below their fresh parent quality via $Q_{\text{cached}} = \min(Q_{\text{cont}},\, Q_{\text{src\_fresh}} \cdot \max(0.5,\, q_{\text{freshness}}))$. Experimental missing-evidence penalization and conservative category gating variants are evaluated alongside this deployed baseline in Section~\ref{sec:results}, rather than presented as deployed changes. Throughout, $Q \in [0, 1]$ is a heuristic evidence summary and is explicitly not a calibrated statistical uncertainty or probability of correctness.
+
+With $P$ pixels in the outer annulus, $N \le 512$ sampled points, $H \le 128$ tested hypotheses, batch size $b = 16$, and $M$ interior core pixels, mask construction and sampling inspect $O(P)$ pixels, batched consensus scoring executes $O(HN)$ arithmetic with $O(bN)$ residual workspace, and OLS refinement costs $O(N)$ for the fixed three-parameter affine model. Interior residual extraction costs $O(M)$ before quantile computation, where sorting-based quantile selection is bounded by $O(M \log M)$. Vectorization reduces Python interpreter and allocation overhead without changing the asymptotic scoring order. Crucially, the full-frame depth backbone cost scales with selected frame-level invocations ($u_t = 1$), not the number of concurrent candidate tracks. Algorithm~\ref{alg:frame_step} summarizes the complete per-frame execution logic.
+
+\begin{algorithm}[t]
+\caption{Validity-Aware Frame Processing (Budget-Aware Policy)}
+\label{alg:frame_step}
+\begin{algorithmic}[1]
+\REQUIRE Frame $I_t$, timestamp $\tau_t$, temporal cache $\mathcal{M}$
+\STATE Detect candidate boxes and associate tracks via pure-IoU ByteTrack.
+\STATE Reset track generations in $\mathcal{M}$ when identity continuity fails.
+\IF{$\mathcal{T}_t = \emptyset$}
+    \STATE Set $u_t \leftarrow 0$ (\texttt{NO\_CANDIDATES}) and return empty frame outputs.
+\ENDIF
+\STATE Evaluate causal per-track triggers, critical events, starvation horizon, and soft latency guard via Eq.~\eqref{eq:scheduler}.
+\IF{$u_t = 1$}
+    \STATE Compute one full-frame relative inverse-depth map $D_t = f_d(I_t)$.
+    \FORALL{active candidates $k \in \mathcal{T}_t$}
+        \STATE Build stratified reference set $\Omega$ (Eq.~\eqref{eq:ref_set}) and fit robust affine plane via Eqs.~\eqref{eq:thresh}--\eqref{eq:ransac_iters}.
+        \STATE Extract elliptical core residuals (Eqs.~\eqref{eq:center_coords}--\eqref{eq:snorm}) and evaluate validity gates.
+        \IF{all gates pass}
+            \STATE Emit \texttt{FRESH\_VALID}; update $\mathcal{M}[k]$ and EMA (Eq.~\eqref{eq:ema}).
+        \ELSE
+            \STATE Emit \texttt{FRESH\_INVALID} with null score; keep prior EMA state untouched.
+        \ENDIF
+    \ENDFOR
+\ELSE
+    \FORALL{active candidates $k \in \mathcal{T}_t$}
+        \STATE Consult generation-matched $\mathcal{M}[k]$: emit \texttt{CACHED\_VALID} if age-eligible, else \texttt{EXPIRED} or \texttt{NOT\_EVALUATED} with null score.
+    \ENDFOR
+\ENDIF
+\STATE Evaluate heuristic quality index and gating constraints (Eqs.~\eqref{eq:coverage}--\eqref{eq:quality}) and return states, scores, and ages.
+\end{algorithmic}
+\end{algorithm}
+
+\input{sections/additional_algorithms}
+
+
+\input{sections/implementation}
+
+
+\input{sections/experimental_design}
+
+
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Experimental Protocol and Canonical Run Selection}
+All quantitative results in this section are reported strictly from canonical Phase~13B evaluation run \texttt{phase13b\_full\_20261127\_141045\_379088} (27 November 2026), which is the latest completed full-mode run packaged in the verified evidence archive (\texttt{RoadVision\_Phase13B\_Final\_Evidence.zip}). An earlier identically configured run (\texttt{133421\_443198}, sharing identical audited code SHA-256 hashes and deterministic settings) is excluded from mixed tables to avoid pooling timing realizations across distinct runs. The testbed records Windows~11, Python~3.12.10, PyTorch~2.6.0+cu124, Ultralytics~8.4.211, deterministic seed~42, and an NVIDIA GeForce RTX~2050 Laptop GPU (4~GB VRAM).
+
+Detection AP evaluations use 640-pixel input, confidence floor $0.001$, and NMS IoU $0.50$; thresholded operating-point checks use confidence $0.25$ and matching IoU $0.50$. Hardware timings refer to the explicitly labeled component or region-extraction scope. The scheduler benchmark is a causal replay over 150 frozen rural-road frames combining recorded detector and depth latencies with per-step extraction overhead, rather than repeated live multi-video inference. Results across synthetic, exploratory, and replay benchmarks must not be pooled into a single independent field benchmark.
+
+Average precision (AP) integrates precision over recall; AP50 uses a matching IoU threshold of $0.50$ and AP50--95 averages across $0.50$--$0.95$. Because the detector is single-class, mAP equals class AP. Region RMSE is the square root of the mean squared reference-plane error in relative inverse-depth units. Across $N_o$ candidate observations, fresh coverage is $N_{\text{fresh}} / N_o$ and effective availability is $(N_{\text{fresh}} + N_{\text{cached}}) / N_o$; invalid, expired, and not-evaluated observations remain in the denominator. Simulated sustained rate $\text{FPS}_{\text{sim}}$ equals $1000$ divided by mean simulated frame time in milliseconds and is not a measured live end-to-end throughput; detector $\text{FPS}_{\text{det}}$ likewise covers detector forward passes only.
+
+\subsection{Detector Comparison}
+\label{sec:det_comp}
+Table~\ref{tab:detector} compares the two trained checkpoints across \texttt{dataset\_unified}. Under identical evaluation settings, YOLOv8n achieves higher AP50 on validation (39.33\% vs.\ 36.92\%) and exploratory test (50.02\% vs.\ 46.62\%) while consuming $3.83\times$ less peak VRAM (92.21 vs.\ 352.98~MB) and running at lower detector latency (13.487 vs.\ 20.459~ms; 74.14 vs.\ 48.88 $\text{FPS}_{\text{det}}$). YOLOv8s achieves higher AP50 on the 35-frame \texttt{external\_rangoon} clip (30.38\% vs.\ 25.73\%) and marginally higher validation AP50--95 (12.94\% vs.\ 12.56\%). This reversal is consistent with a model-size versus domain-transfer trade-off, though the small, correlated external clip does not establish a general accuracy advantage. YOLOv8n is a compute- and memory-oriented choice leaving GPU headroom for relative depth on 4~GB VRAM. As disclosed transparently in the run audit, the separate fixed-threshold per-image matcher in \texttt{detection\_evaluation.py} evaluated zero images (\texttt{images\_evaluated = 0}, yielding 0.0 precision/recall/F1 entries) due to double-prefix relative YAML path resolution; those zeroed fixed-threshold counts are excluded as invalid, and Table~\ref{tab:detector} reports only completed Ultralytics PR integrations.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory Detector AP (\%) and Detector-Only Cost (\texttt{141045\_379088})}
+\label{tab:detector}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Split / metric} & \textbf{YOLOv8n} & \textbf{YOLOv8s} \\
+\midrule
+Validation AP50 (\texttt{conf=0.001}) & 39.33 & 36.92 \\
+Validation AP50--95 (\texttt{conf=0.001}) & 12.56 & 12.94 \\
+Exploratory test AP50 (\texttt{conf=0.001}) & 50.02 & 46.62 \\
+Exploratory test AP50--95 (\texttt{conf=0.001}) & 18.82 & 17.47 \\
+External clip AP50 (\texttt{conf=0.001}) & 25.73 & 30.38 \\
+External clip AP50--95 (\texttt{conf=0.001}) & 7.67 & 8.44 \\
+Detector mean latency (ms) & 13.487 & 20.459 \\
+Detector throughput ($\text{FPS}_{\text{det}}$) & 74.14 & 48.88 \\
+Peak allocated VRAM (MB) & 92.21 & 352.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robust Reference-Surface Extraction}
+Table~\ref{tab:plane_ablation} and Fig.~\ref{fig:region_latency} evaluate 45 unique synthetic geometric cases (35 designed valid, 10 designed invalid, each timed across three trials for 135 timed trials per method after resolving the earlier duplicate-call timing bug; these repeated timings are not 135 independent road scenes). Full per-region extraction with optimized MSAC/RANSAC reduces mean latency from 8.397~ms (baseline RANSAC) to 2.407~ms (median 2.077 vs.\ 7.448~ms), yielding a \textbf{3.49-fold mean speedup} (3.59-fold median speedup). Substage profiling of the 2.407~ms budget allocates 0.437~ms to annular region construction, 0.994~ms to batched MSAC plane fitting, and 0.977~ms to cavity extraction.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic Region Extraction ($^*$Legacy Scalar Scope Differs; \texttt{141045\_379088})}
+\label{tab:plane_ablation}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Mean (ms)} & \textbf{P95 (ms)} & \textbf{Agree.\ (\%)} & \textbf{RMSE} \\
+\midrule
+Legacy$^*$ & 0.500 & 0.849 & 77.78 & --- \\
+OLS & 2.279 & 4.117 & 100.0 & 0.000630 \\
+RANSAC & 8.397 & 14.025 & 100.0 & 0.000285 \\
+Optimized & 2.407 & 4.433 & 100.0 & 0.000396 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig3_region_latency.pdf}
+\caption{Mean and 95th-percentile latency for complete region extraction on the synthetic geometry benchmark (\texttt{141045\_379088}). Legacy scalar extraction is omitted because its timing scope differs.}
+\label{fig:region_latency}
+\end{figure}
+
+Both robust estimators and OLS achieved 100.0\% validity concordance (including 100.0\% rejection on all 10 designed invalid fixtures), whereas legacy scalar annular extraction accepted all 45 cases (0.0\% invalid rejection, 77.78\% concordance) while measuring a simpler scalar difference rather than an equivalent baseline. Relative to baseline RANSAC, optimization increased overall mean plane RMSE from 0.000285 to 0.000396 and outlier-regime mean RMSE from 0.000029 to 0.000131, yet still achieved $8.13\times$ lower outlier RMSE than plain OLS (0.001065; overall 0.000630). Thus, stratified subsampling and iteration capping preserve tested validity decisions with substantially lower outlier error than OLS while trading small numerical precision against unbudgeted RANSAC.
+
+\subsection{Depth Resolution and Cavity Selection}
+\label{sec:depth_cavity_res}
+Across 17 sampled exploratory video frames containing 42 candidate pothole boxes, Table~\ref{tab:depth_ablation} and Fig.~\ref{fig:depth_tradeoff} compare experimental \texttt{fp16\_autocast} and \texttt{fp32} precision runs across MiDaS Small and Depth Anything~V2 Small input scales. As noted in Section~\ref{sec:methodology}, deployed \texttt{balanced} mode executes \texttt{dav2\_336} using explicit half-precision weights (\texttt{fp16\_weights}), which is distinct from the experimental \texttt{fp16\_autocast} and \texttt{fp32} runs reported here.
+
+At $256\times 256$, MiDaS FP16 and FP32 each achieved only 28.57\% (12/42) fresh-valid box coverage (20.661 and 26.946~ms mean inference) due to frequent \texttt{unexpected\_\allowbreak residual\_polarity} (23) and \texttt{low\_inlier\_ratio} (10) rejections. Switching to \texttt{dav2\_336\_fp16} (\texttt{fp16\_autocast}) doubled coverage to 59.52\% (25/42) at 47.954~ms mean inference (68.768~ms total with extraction) and 274.69~MB peak allocated VRAM, maintaining 0.9992 mean Spearman correlation against \texttt{dav2\_518\_fp16} (147.015~ms). Increasing scale to 392 reached the same 28/42 (66.67\%) coverage as 518 at less than half the inference latency (68.457 vs.\ 147.015~ms); \texttt{dav2\_336\_fp32} yielded 26/42 (61.90\%) at 60.181~ms. Crucially, the 0.9992 Spearman score measures internal cross-resolution consistency relative to 518, not metric physical depth accuracy, and MiDaS vs.\ DAv2 absolute inverse-depth scales are not directly comparable.
+
+\begin{table}[t]
+\centering
+\caption{Depth-Model Ablation (17 Frames, 42 Boxes; Experimental FP16 Autocast [FP16-AC] and FP32; \texttt{141045\_379088})}
+\label{tab:depth_ablation}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / scale} & \textbf{Valid} & \textbf{Cov.\ (\%)} & \textbf{Mean (ms)} & \textbf{Spearman} & \textbf{MB} \\
+\midrule
+MiDaS 256 (FP32) & 12 & 28.57 & 26.946 & 0.9794 & 127.43 \\
+MiDaS 256 (FP16-AC) & 12 & 28.57 & 20.661 & 0.9795 & 163.49 \\
+DAv2 266 (FP16-AC) & 21 & 50.00 & 25.642 & 0.9987 & 243.42 \\
+DAv2 336 (FP16-AC) & 25 & 59.52 & 47.954 & 0.9992 & 274.69 \\
+DAv2 336 (FP32) & 26 & 61.90 & 60.181 & 0.9992 & 218.41 \\
+DAv2 392 (FP16-AC) & 28 & 66.67 & 68.457 & 0.9995 & 313.59 \\
+DAv2 518 (FP16-AC) & 28 & 66.67 & 147.015 & 1.0000 & 408.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig4_depth_tradeoff.pdf}
+\caption{Measured depth inference latency versus fresh-valid box coverage across the 7 model/scale/precision arms on the same 42 candidate boxes (\texttt{141045\_379088}).}
+\label{fig:depth_tradeoff}
+\end{figure}
+
+Comparing cavity-extraction masks on identical DAv2 336 FP16 maps, \texttt{full\_box} and \texttt{rect\_trim\_20} each accepted 26/42 boxes (61.90\%, mean extraction times 5.146 and 4.668~ms), whereas \texttt{elliptical\_core} accepted 25/42 (59.52\%, 8.102~ms) with identical 0.7993 mean reference inlier ratio. Elliptical core extraction excludes bounding-box corner regions by geometric construction, but these exploratory runs do not establish superior physical cavity accuracy or lower runtime. Separately, on the 15 unaugmented close-up test images of \texttt{dataset\_pothole440\_seg\_grouped}, YOLOv8n-seg achieved 0.5977 mean mask IoU (0.6906 median) and 0.6763 mean Dice, motivating future dashcam-view segmentation rather than V2 deployment of close-up masks.
+
+\subsection{Budget-Aware Inference}
+Table~\ref{tab:scheduler} and Fig.~\ref{fig:scheduler_states} compare all five causal schedulers replayed over an identical frozen 150-frame sequence containing 464 candidate observations (frozen detector mean 13.996~ms; frozen depth mean 63.272~ms; peak GPU allocation 287.46~MB).
+
+Always-on selection executed 150 depth calls, yielding 309 fresh-valid observations (66.59\% coverage/availability) and five starved tracks. Fixed-interval execution ($K=3$) achieved the largest call reduction (68.00\%, 48 calls) and highest $\text{FPS}_{\text{sim}}$ (27.13), but incurred 39 expired observations, seven starved tracks, and only 22.20\% fresh coverage. Budget-aware scheduling selected 82 calls (\textbf{45.33\% reduction}), producing 173 fresh-valid observations (\textbf{37.28\%}) and 156 cached-valid reads for \textbf{70.91\% effective availability} (4.32 percentage points above always-on) with \textbf{zero expired observations}, five starved tracks, and mean valid cache age 0.0366~s. The apparent availability increase over always-on stems from controlled reuse of prior valid estimates rather than increased fresh correctness. Mean simulated frame cost fell from 83.52 to 52.08~ms ($\text{FPS}_{\text{sim}}$ rising from 11.97 to 19.20), and 95th-percentile simulated cost measured 89.64 vs.\ 94.46~ms on this frozen trace. Nevertheless, frozen replay excludes live GPU contention, video decoding, and asynchronous synchronization overhead; neither the mean reduction nor the replay P95 supports a worst-case end-to-end real-time deadline guarantee.
+
+\begin{table}[t]
+\centering
+\caption{Frozen Replay: Calls, Coverage, Expiry, and Simulated Rate (\texttt{141045\_379088})}
+\label{tab:scheduler}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Policy} & \textbf{Calls} & \textbf{Fresh \%} & \textbf{Avail.\ \%} & \textbf{Exp.} & \textbf{Mean (ms)} & $\mathbf{FPS_{\text{sim}}}$ \\
+\midrule
+Always-on & 150 & 66.59 & 66.59 & 0 & 83.52 & 11.97 \\
+Candidate & 144 & 66.59 & 66.59 & 0 & 80.49 & 12.42 \\
+Fixed ($K=3$) & 48 & 22.20 & 68.32 & 39 & 36.85 & 27.13 \\
+Track-aware & 95 & 45.91 & 69.61 & 0 & 58.61 & 17.06 \\
+Budget-aware & 82 & 37.28 & 70.91 & 0 & 52.08 & 19.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig5_scheduler_states.pdf}
+\caption{Frozen-stream measurement-state composition across scheduling policies over the same 464 candidate observations (\texttt{141045\_379088}). Reused estimates increase effective availability but not fresh coverage.}
+\label{fig:scheduler_states}
+\end{figure}
+
+\subsection{Temporal Filtering and Quality Ablation}
+Figure~\ref{fig:temporal_tradeoff} visualizes the smoothing--responsiveness trade-off. On a 25-step synthetic step trace ($0.08 \to 0.22$ with three invalid steps and a five-step expiry gap), mean step-to-step variation measured 0.03500 (raw), 0.02563 (legacy zero-clamp EMA), 0.00862 (validity-aware EMA, $-75.4\%$), and 0.00574 (rolling-median + validity-aware EMA). Crucially, validity-aware modes preserved both injected expired slots cleanly as \texttt{None}, whereas legacy filtering masked them numerically. Stronger smoothing slowed step responsiveness: at frame 12 (target 0.22), rolling-median output reached 0.13294 vs.\ 0.18572 for validity-aware EMA. Lower trace variation reflects smoothing behavior rather than verified field accuracy.
+
+Across all 784 recorded observations of exploratory job \texttt{0f286074}, Table~\ref{tab:quality_ablation} and Fig.~\ref{fig:quality_cats} compare deployed quality categorization against experimental missing-evidence penalization and conservative gating. Missing-evidence penalization shifted 47 \texttt{HIGH\_QUALITY} observations to \texttt{MODERATE\_QUALITY}, while conservative category gating shifted 159 observations, with invalid (177) and insufficient-evidence (35) counts unchanged and $\max(Q_D - Q_C) = 0.0$ verified across all 784 observations. On the 784 depth-disabled observations of \texttt{live} job \texttt{2932b2b3}, all deployed, penalized, and conservative variants consistently returned \texttt{INSUFFICIENT\_EVIDENCE} due to missing geometry evidence ($q_{\text{geom}}$ absent). Without independent human quality labels, these shifts expose heuristic sensitivity rather than superior calibration.
+
+\begin{table}[t]
+\centering
+\caption{Quality Category Ablation Across 784 Observations (\texttt{141045\_379088})}
+\label{tab:quality_ablation}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Variant} & \textbf{High} & \textbf{Moderate} & \textbf{Invalid} & \textbf{Insufficient} \\
+\midrule
+Deployed & 408 & 164 & 177 & 35 \\
+Missing penalty & 361 & 211 & 177 & 35 \\
+Conservative & 249 & 323 & 177 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig6_quality_categories.pdf}
+\caption{Recorded quality-category distributions across 784 observations for deployed and experimental quality variants (\texttt{141045\_379088}). Category redistribution does not measure prediction accuracy.}
+\label{fig:quality_cats}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig8_temporal_tradeoff.pdf}
+\caption{Synthetic temporal ablation from the canonical run. Reduced step-to-step variation comes with a slower response to an abrupt target change. The target is a constructed relative signal, not field depth.}
+\label{fig:temporal_tradeoff}
+\end{figure}
+
+\subsection{Negative Controls and Downstream Workflow Checks}
+All eight archived negative-control checks passed: the real V2 pipeline processed an 8-frame synthetic all-black video with zero detections, zero tracks, and zero depth executions; constructed flat and raised planes triggered residual-polarity rejection; occluded reference fixtures triggered insufficient-support rejection; expired cache reads returned \texttt{None}; corrupted and empty GPS fixtures failed or degraded gracefully; and mismatched depth resolutions flagged comparison incompatibility. Synthetic geospatial synchronization and complete-linkage clustering verified deterministic mechanics cleanly on controlled fixtures.
+
+The archived GPS fixtures merged one duplicate timestamp, interpolated at 0.5~s, rejected an unsupported gap at 3.0~s, and produced a 9.969~m Haversine separation in the nominal 10~m fixture. Three synthetic clusters were formed, with a maximum diameter of 13.343~m; unknown provenance required review. These are deterministic fixture checks, not field localization error statistics. Maintenance fixtures exercised persistent review creation (HTTP 201), duplicate rejection (409), and update history, while two verification flags remained false. Their contract mismatches and the separate source review are detailed in Section~\ref{sec:software_audit}.
+
+
+\input{sections/software_audit}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+RoadVision AI integrates selective monocular relative-depth computation, stratified robust reference-surface estimation, and validity-aware temporal caching for resource-aware pavement screening. Evaluated strictly against canonical Phase~13B run \texttt{phase13b\_full\_20261127\_141045\_379088}, vectorized adaptive MSAC/RANSAC reduced synthetic region-extraction latency by a factor of 3.49 (8.397 to 2.407~ms mean) while retaining 100.0\% validity concordance at a controlled plane-RMSE trade-off against unbudgeted RANSAC and $8.13\times$ lower outlier RMSE than OLS. Under frozen-stream replay of 150 frames and 464 candidate observations, budget-aware scheduling cut depth invocations by 45.33\% (82 calls) while attaining 70.91\% effective availability (37.28\% fresh-valid, zero expired) and 19.20 simulated FPS. Temporal and quality ablations further expose the responsiveness cost of smoothing and the sensitivity of available-weight quality indices when evidence components are absent. The core contribution is an auditable computation--freshness--availability trade-off grounded in explicit null and age semantics, supporting further investigation of resource-aware road screening. The source audit also identifies identity-propagation, CPU precision, evaluation-path, and latency-feedback discrepancies that must be resolved before making stronger integrated-system claims.
+
+\section{Future Work}
+\label{sec:future_work}
+
+An engineering revision should first align exported generations with internal cache generations, make CPU precision consistent, reconcile runtime and replay latency feedback, repair fixed-operating-point path resolution, and restore complete regression discovery. These repairs should be versioned separately from the frozen evidence and followed by new measurements rather than relabeling archived outputs. Future scientific work should prioritize collecting trip-disjoint, manually annotated dashcam corridors across diverse lighting, weather, and surface conditions to resolve independent detection generalization. Metric validation using calibrated stereo rigs, LiDAR, or straightedge field surveys is required to characterize physical depth and volume errors relative to road curvature, water reflections, and viewing angle. System scheduling should be benchmarked in live multi-stream deployments to measure tail latency, power consumption, and asynchronous contention directly rather than via frozen replay. Finally, viewpoint-matched segmentation training, calibrated predictive uncertainty estimation, longitudinal field GPS logs, and civil-engineer pavement condition labels are needed to validate downstream maintenance prioritization and geospatial clustering in operational use.
+
+
+\input{sections/appendices}
+
+
+\twocolumn
+% Restore a full text column after flushing double-column appendix floats.
+\makeatletter
+\global\@colht=\textheight
+\global\@colroom=\textheight
+\global\vsize=\textheight
+\makeatother
+\bibliographystyle{IEEEtran}
+{\sloppy\bibliography{references}}
+
+\end{document}

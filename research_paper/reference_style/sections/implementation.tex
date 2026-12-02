@@ -1,0 +1,70 @@
+\section{Implementation and Inspection Workflow}
+\label{sec:implementation}
+
+\subsection{Software Boundaries and Operating Modes}
+The implementation separates perception, inspection-job management, and presentation. The \path{roadvision_v2} package defines configuration dataclasses, typed observation schemas, the video pipeline, quality assessment, relative geometry, geospatial processing, and maintenance analytics. Several geometric and temporal implementations are imported from \path{experiments}; this reuse preserves the evaluated algorithms but means that the deployed package is not yet independently distributable without those research modules. A separate \path{roadvision_api_v2} package exposes Flask routes, persistent job state, artifact access, and a sequential GPU worker. The React dashboard consumes the API rather than performing model inference in the browser.
+
+Three runtime presets control computation. \texttt{live} uses detection and ByteTrack with depth disabled by default; an explicit depth option selects candidate-gated MiDaS Small at scale 256. \texttt{balanced} selects DAv2 Small at scale 336, half-precision weights, an elliptical core, and the budget-aware scheduler. \texttt{survey} selects DAv2 Small at scale 518 with candidate-gated depth and additional diagnostics. The presets are not independently validated accuracy tiers. Their practical costs depend on frame resolution, scene content, candidate count, hardware, and precision support. In particular, the CPU precision issue in Section~\ref{sec:software_audit} limits the default DAv2 fallback.
+
+The original \path{roadvision_engine.py} and legacy \path{/api/detect} interface remain separately available. Legacy outputs include experimental metric conversions, whereas V2 deliberately reports uncalibrated relative quantities. Consequently, historical legacy depth, repair-material, and frame-rate claims are not transferred into the V2 results. Enabling the V2 API requires its explicit feature flag; the committed default is disabled. Importing the legacy server still initializes its model, an integration dependency relevant to cold start and testing.
+
+\subsection{Asynchronous Jobs and Bounded Execution}
+An uploaded inspection becomes a server-generated UUID job rather than a long-running browser request. Video options are validated before scheduling. The default limits allow MP4, AVI, MOV, and MKV, at most 256~MiB, $1920\times1080$ pixels, 300~s duration, and 9000 processed frames. Actual decodability, extension, and media metadata are checked. Public options cannot override checkpoint paths, arbitrary URLs, source paths, device selection, or output directories. These controls bound the local research workflow; they do not establish hard real-time execution or a public-service security certification.
+
+The worker admits at most five queued jobs and processes one GPU inspection at a time. A shared inference lock coordinates V2 execution with the legacy route. Each job receives its own pipeline instance and isolated upload/artifact directories, reducing inter-job tracker and cache leakage. SQLite transactions, a write-ahead log, and explicit status transitions persist progress and allow interrupted-job recovery. Cancellation is cooperative at initialization and frame boundaries; it cannot interrupt an individual neural-network kernel. Figure~\ref{fig:job_lifecycle} summarizes the lifecycle.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7_job_lifecycle.pdf}
+\caption{Inspection-job lifecycle in the API. Terminal states are immutable; cancellation is cooperative, and restart recovery handles interrupted active jobs. The diagram describes software transitions, not measured processing times.}
+\label{fig:job_lifecycle}
+\end{figure}
+
+Progress records distinguish processed frames, candidate observations, session tracks, scheduler requests, actual depth executions, and failed depth attempts. These quantities have different denominators. A track count is the number of associated candidate trajectories within one session, not a certified count of physical potholes. Model initialization, queue delay, video processing, and artifact generation are also distinct timing scopes. Annotated MP4, frame JSON, track JSON, timing CSV, and session summaries are generated according to requested options, with optional H.264 transcoding for browser playback.
+
+\subsection{Observation Contract and Dashboard}
+Each observation joins four kinds of information: frame context (session, source timestamp, dimensions, mode, and optional GPS); detection (box, confidence, class, model identity, and track identity); relative measurement (scores, validity state, age, and reference diagnostics); and quality/visualization metadata. Nonfinite or unavailable numerical values are serialized as JSON null. Reused measurements remain distinguishable from fresh measurements. Snapshot identifiers link cached observations to their originating fresh geometry when available.
+
+The dashboard provides overview, new inspection, history, workspace, hazard exploration, track analysis, relative 3D analysis, geospatial intelligence, maintenance intelligence, performance, reports, settings, and a legacy view. Inspection selection is propagated across views through a centralized API client. Polling exposes job status and cancellation, while artifact endpoints support playback and downloads. The relative 3D view is a visualization of an image-plane residual field; its visual perspective does not turn the representation into a metric point cloud. There has been no formal usability or operator decision-quality study.
+
+\subsection{Bounded Relative Surface Snapshots}
+Optional geometry snapshots reuse an already computed depth map, fitted plane, core mask, and signed residuals. They introduce no additional depth-backbone invocation. Image-plane ROI coordinates are normalized to $[0,1]^2$, and grids are capped at $48\times48$ cells by default, with at most three snapshots per track and 24 per job. Binning averages eligible finite samples and retains explicit missing-cell masks; missing regions are not filled by surface interpolation. Cross sections preserve gaps. Snapshot generation is restricted to \texttt{FRESH\_VALID}, while cached observations may reference the prior snapshot and source timestamp.
+
+An archived example is shown in Fig.~\ref{fig:inspection_example}. It illustrates the inspection representation and traceability only. The source job is exploratory and is separate from the canonical timing run. Some earlier snapshots have empty reference-mask grids; the current schema supports the mask, but old artifacts are not silently presented as having complete reference support.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig9_archived_inspection.pdf}
+\caption{Archived inspection illustration from job \texttt{0f286074}: annotated video frame, stored source ROI, signed relative residual grid, and a horizontal section from the same saved snapshot. Colours and vertical values represent uncalibrated inverse-depth residuals, not centimetres. Annotations are model proposals without independent ground-truth confirmation. This figure is not an additional evaluation run.}
+\label{fig:inspection_example}
+\end{figure*}
+
+\subsection{External GPS Synchronization and Candidate Association}
+The geospatial layer accepts external CSV, GPX, GeoJSON, or JSON telemetry, validates finite coordinate bounds, handles duplicate timestamps, and requires explicit time interpretation. Missing GPS remains unavailable. For bracketing telemetry at $\tau_a$ and $\tau_b$, an observation at $\tau$ is interpolated only inside the telemetry interval and within the configured 2~s gap limit. With $\mathbf{g}=(\phi,\lambda)$ in latitude/longitude coordinates,
+\begin{equation}
+\mathbf{g}(\tau)=(1-\eta)\mathbf{g}_a+\eta\mathbf{g}_b,
+\qquad \eta=\frac{\tau-\tau_a}{\tau_b-\tau_a}.
+\label{eq:gps_interp}
+\end{equation}
+This local interpolation is appropriate only for the short accepted intervals; it is not extrapolation or a globally accurate trajectory model. The coordinate represents the camera/vehicle observation location, not a triangulated cavity centre.
+
+Great-circle separation is computed with the Haversine formula. For latitudes $\phi_1,\phi_2$ and longitude difference $\Delta\lambda$ in radians,
+\begin{align}
+a_g &= \sin^2(\Delta\phi/2)+\cos\phi_1\cos\phi_2\sin^2(\Delta\lambda/2),\label{eq:haversine_a}\\
+d_g &= 2R\operatorname{atan2}(\sqrt{a_g},\sqrt{1-a_g}),\quad R=6371000\ \mathrm{m}.\label{eq:haversine_d}
+\end{align}
+Candidate association combines distance, heading, GPS accuracy, evidence quality, provenance, and compatible depth settings. Defaults use a 15~m pair-distance limit, a 25~m cluster-diameter limit, a 25~m horizontal-accuracy limit, and a $45^\circ$ heading difference. Complete-linkage diameter checks prevent unrestricted chain merging. Original tracks are retained as cluster members rather than erased. Outcomes are \texttt{POTENTIAL\_MATCH}, \texttt{REVIEW\_REQUIRED}, or \texttt{UNMATCHED}; they are not confirmed duplicate identities. Unknown or synthetic GPS provenance must remain explicit.
+
+\subsection{Explainable Maintenance Review}
+Maintenance analytics aggregate track persistence, confidence, fresh measurement support, quality, relative signal, temporal stability, cross-trip repetition, and GPS synchronization. For available component values $s_j$ and weights $v_j$, the heuristic review index is
+\begin{equation}
+P_{\mathrm{review}}=\operatorname{clip}\!\left(
+\frac{\sum_{j\in\mathcal{A}}v_js_j}{\sum_{j\in\mathcal{A}}v_j},0,1\right),
+\label{eq:priority}
+\end{equation}
+provided the denominator is positive. The respective weights are $(0.18,0.16,0.12,0.16,0.14,0.10,0.08,0.06)$. Additional rules override a simple threshold interpretation. Persistent detections with invalid, expired, or insufficient depth evidence require manual verification; absence of depth does not establish a harmless defect. Synthetic and unknown GPS are excluded from automated cross-trip boosting. The unresolved synthetic-fixture assertion is analyzed in Section~\ref{sec:software_audit}.
+
+Review records retain creation/update history and statuses such as pending review, visually confirmed, rejected false positive, and needs field inspection. Visual confirmation is not a physical severity measurement. Route-segment summaries use external GPS distance with a default segment length of 50~m; without GPS, geographical analysis is unavailable. JSON, CSV, HTML, and GeoJSON outputs support inspection documentation. Equation~\eqref{eq:priority} does not estimate Pavement Condition Index, repair cost, load capacity, or civil-engineering urgency.
+
+\subsection{Explored Alternatives and Scope}
+The repository also contains Faster R-CNN comparisons, ROI-guided and prompt-guided segmentation, alternative core masks, dynamic-horizon diagnostics, acceleration probes, and legacy optical calibration utilities. These are research or historical branches, not simultaneous stages of the V2 runtime. The canonical comparison uses YOLOv8n and YOLOv8s; close-up segmentation is auxiliary. Dynamic-horizon estimates are diagnostics rather than validated pose compensation. Positive-residual connected-component selection is explicitly selection-biased and diagnostic-only. Unsupported export/acceleration configurations and historical benchmark numbers are not used to infer current deployment performance.

@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-02",
+  "authors": [
+    "Akash Bhagoji",
+    "Anmol Jain"
+  ],
+  "shared_affiliation": "Department of MCA, R V College of Engineering, Bengaluru, Karnataka, India",
+  "affiliation_confirmed_by_user": true,
+  "emails_supplied": false,
+  "target_venue_supplied": false,
+  "canonical_run": "phase13b_full_20261127_141045_379088",
+  "documents": {
+    "main": {
+      "pages": 8,
+      "figures": 6,
+      "tables": 7,
+      "algorithms": 0,
+      "numbered_equations": 11,
+      "cited_references": 31,
+      "sections": [
+        "Introduction",
+        "Related Work",
+        "Proposed Work",
+        "Results and Discussion",
+        "Conclusion",
+        "Future Work"
+      ],
+      "latex_errors": 0,
+      "undefined_references_or_citations": 0,
+      "overfull_boxes": 0,
+      "bibtex_warnings_or_errors": 0,
+      "rendered_pages": 8,
+      "pdf_sha256": "c81dc88afd84517cfab33451e9c5c9762c487b85b553da31d7a23a28a1a816cd"
+    },
+    "supplement": {
+      "pages": 12,
+      "figures": 4,
+      "tables": 6,
+      "algorithms": 5,
+      "numbered_equations": 30,
+      "cited_references": 6,
+      "sections": [
+        "Detailed Geometric and Temporal Methods",
+        "Implementation and Inspection Workflow",
+        "Experimental Design and Evidence Boundaries",
+        "Additional Saved Measurements",
+        "Limitations and Source-Level Verification",
+        "Notation and Effective Parameters",
+        "Artifact Traceability and Reproduction",
+        "Legacy Metric Heuristic and Validation Requirements"
+      ],
+      "latex_errors": 0,
+      "undefined_references_or_citations": 0,
+      "overfull_boxes": 0,
+      "bibtex_warnings_or_errors": 0,
+      "rendered_pages": 12,
+      "pdf_sha256": "b20305a4d10152952ac9c24fd96b29e68ff0295880f40b12566543f7074c3bd1"
+    }
+  },
+  "canonical_snapshot_hashes_match": {
+    "config_snapshot.yaml": true,
+    "environment.json": true,
+    "experiment_manifest.json": true,
+    "failure_cases.csv": true,
+    "raw_metrics.csv": true,
+    "result_dataset_audit.json": true,
+    "result_depth_cavity.json": true,
+    "result_detection.json": true,
+    "result_geometry.json": true,
+    "result_quality_geo_maint.json": true,
+    "result_scheduler_temporal.json": true,
+    "figures/fig1_detection_comparison_data.json": true,
+    "figures/fig2_ref_plane_ablation_data.json": true,
+    "figures/fig3_depth_resolution_ablation_data.json": true,
+    "figures/fig4_scheduler_tradeoff_data.json": true,
+    "tables/depth_resolution_ablation.csv": true,
+    "tables/detection_comparison.csv": true,
+    "tables/reference_plane_ablation.csv": true,
+    "tables/scheduler_ablation.csv": true
+  },
+  "headline_arithmetic_checks": {
+    "geometry_speedup_3_49": true,
+    "depth_call_reduction_45_33_pct": true,
+    "fresh_coverage_37_28_pct": true,
+    "effective_availability_70_91_pct": true,
+    "zero_expired_in_replay": true
+  },
+  "prior_draft_hashes_unchanged": {
+    "RoadVision_Research_Paper.pdf": true,
+    "RoadVision_Research_Paper.tex": true,
+    "references.bib": true
+  },
+  "reference_use": "Presentation and section structure only; no borrowed results, prose, or citations.",
+  "application_code_modified": false,
+  "new_model_training_or_benchmark_runs": false,
+  "source_review": {
+    "passed_tests": 197,
+    "additional_discovery_error_modules": 1
+  },
+  "evidence_limits": [
+    "Exploratory detection",
+    "Uncalibrated relative depth",
+    "Simulated replay throughput",
+    "Disclosed software discrepancies"
+  ]
+}

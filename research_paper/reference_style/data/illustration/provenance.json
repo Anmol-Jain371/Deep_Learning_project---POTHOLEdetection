@@ -1,0 +1,11 @@
+{
+  "classification": "EXPLORATORY_ILLUSTRATION_ONLY",
+  "session_id": "0f286074-9655-4d5a-abb8-fab934954e84",
+  "snapshot_id": "snap_t22_g0_f000082",
+  "frame_idx": 82,
+  "timestamp_sec": 3.28,
+  "snapshot_source": "artifacts_v2\\0f286074-9655-4d5a-abb8-fab934954e84\\geometry\\snap_t22_g0_f000082.json",
+  "snapshot_sha256": "63f04c732ef11fbb86a83cfb9faf9dd92349069a0ae97689ee999c3f288d88b7",
+  "annotated_video_source": "artifacts_v2\\0f286074-9655-4d5a-abb8-fab934954e84\\phase8a_balanced_0f286074-9655-4d5a-abb8-fab934954e84_input_annotated.mp4",
+  "note": "Reuses archived outputs; no new inference. Not part of canonical timing comparison."
+}

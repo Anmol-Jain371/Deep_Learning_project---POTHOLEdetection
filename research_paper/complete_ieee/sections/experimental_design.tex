@@ -1,0 +1,77 @@
+\section{Experimental Design and Evidence Boundaries}
+\label{sec:experimental_design}
+
+\subsection{Questions and Units of Analysis}
+The evaluation asks: RQ1, how detector size trades exploratory AP against compute; RQ2, how robust surface fitting trades numerical error against extraction latency; RQ3, how depth scale and cavity selection affect accepted measurements; RQ4, how selective execution changes calls, freshness, expiry, and availability; and RQ5, how filtering, quality aggregation, and downstream workflows respond to missing or invalid evidence. Table~\ref{tab:evidence_scope} identifies the unit for each comparison. A frame, box, track, timing repeat, original capture, and road trip are not interchangeable statistical samples.
+
+\begin{table*}[t]
+\centering\small
+\caption{Evidence Scope and Permitted Interpretation}
+\label{tab:evidence_scope}
+\begin{tabular}{@{}p{2.7cm}p{4.1cm}p{4.2cm}p{5.0cm}@{}}
+\toprule
+\textbf{Evaluation} & \textbf{Recorded sample / unit} & \textbf{What it measures} & \textbf{What it does not establish} \\
+\midrule
+Detector comparison & 153 validation, 153 exploratory test, 35 related external frames & AP integration and detector-only hardware cost & Independent geographical or trip-level generalization \\
+Surface estimation & 45 analytic cases; three timed repeats per method & Relative plane recovery, validity concordance, extraction cost & Physical pothole depth or 135 independent road scenes \\
+Depth and cavity & 17 exploratory frames, 42 candidate boxes & Valid acceptance, relative consistency, model-scale cost & Metric accuracy or independent box-level observations \\
+Grouped segmentation & 15 unaugmented close-up test originals & Auxiliary mask IoU and Dice & Dashcam segmentation transfer or cavity depth accuracy \\
+Scheduling & One frozen trace: 150 frames, 464 observations & Causal call selection, age, states, simulated compute & Measured live throughput or a worst-case deadline guarantee \\
+Temporal and quality & Synthetic step signal; 784 recorded observations & Smoothing/lag and heuristic category sensitivity & Calibrated uncertainty or independently rated field quality \\
+GPS and maintenance & Synthetic telemetry and isolated workflow fixtures & Deterministic mechanics, review persistence, error handling & Field localization, confirmed matches, or engineering severity \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Detector Training and Checkpoint Identity}
+Both selected YOLO checkpoints were fine-tuned from pretrained models under the saved settings in Table~\ref{tab:training}. Best-checkpoint selection uses the development validation split. No new training or hyperparameter search was performed for this manuscript. The checkpoint SHA-256 hashes in the supplied provenance data match the current detector files. The manuscript uses the canonical reevaluation AP values rather than mixing them with earlier training-log AP or historical evaluation settings.
+
+\begin{table}[t]
+\centering
+\caption{Saved Controlled Training Settings for Both Detectors}
+\label{tab:training}
+\begin{tabular}{@{}lp{4.0cm}@{}}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Epoch limit / patience & 100 / 30 \\
+Input scale / batch & 640 pixels / 8 \\
+Optimizer / momentum & SGD / 0.937 \\
+Initial LR / final LR factor & 0.01 / 0.01 \\
+Weight decay & 0.0005 \\
+Schedule / AMP & Cosine decay / enabled \\
+Seed / deterministic & 42 / true \\
+Mosaic / mixup & 1.0 / 0.0; close mosaic in last 10 epochs \\
+Translation / scale & 0.1 / 0.5 \\
+Horizontal / vertical flip & 0.5 / 0.0 \\
+HSV gains $(H,S,V)$ & $(0.015,0.7,0.4)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics and Timing Scope}
+For predictions and labels with intersection-over-union $\operatorname{IoU}(A,B)=|A\cap B|/|A\cup B|$, a valid fixed-operating-point comparison requires one-to-one matching and nonzero evaluated image counts. Its conventional metrics are
+\begin{equation}
+\mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+\mathrm{Recall}=\frac{TP}{TP+FN},
+\label{eq:pr_metrics}
+\end{equation}
+with F1 equal to their harmonic mean when defined. The broken zero-image matcher cannot supply these metrics. Completed library AP integrations are reported separately, with AP50--95 averaging IoU thresholds from 0.50 through 0.95 in increments of 0.05. Mask overlap is summarized by
+\begin{equation}
+\mathrm{Dice}(A,B)=\frac{2|A\cap B|}{|A|+|B|}.
+\label{eq:dice}
+\end{equation}
+Reference-plane RMSE is measured against analytic surfaces in relative units. It is not a depth MAE in centimetres.
+
+For $N_o$ candidate observations, measurement availability and call reduction are
+\begin{align}
+C_f&=\frac{N_{\mathrm{fresh\ valid}}}{N_o},\qquad
+A_e=\frac{N_{\mathrm{fresh\ valid}}+N_{\mathrm{cached\ valid}}}{N_o},\label{eq:availability_metrics}\\
+R_d&=100\left(1-\frac{N_{\mathrm{depth,policy}}}{N_{\mathrm{depth,always}}}\right)\%.\label{eq:reduction_metric}
+\end{align}
+All invalid, expired, and never-evaluated observations remain in $N_o$. Counting cached observations in $A_e$ measures available evidence, not newly correct estimates. Backbone timing, full region extraction, simulated replay cost, and end-to-end job duration must retain their respective labels.
+
+\subsection{Dependence, Reproducibility, and Statistical Restraint}
+Images from related video frames and known augmentation families are correlated. Suspected near-duplicates and prior inspection of the exploratory test split limit claims even without exact file duplicates. Accordingly, the paper reports descriptive measurements, sample counts, and trade-offs rather than significance claims or frame-wise bootstrap confidence intervals. A future confirmatory protocol should partition by road corridor, capture trip, and original image identity before model selection, and estimate uncertainty over independent trips. Repeated timings characterize one implementation/testbed realization; they do not provide independent algorithmic replications across machines.
+
+Canonical configuration, environment, checkpoint hashes, result JSON, and CSV tables accompany the source. Prior full runs are retained in the project but are not pooled into this paper. The source-level audit conducted on 2 December 2026 is a separate engineering assessment; it does not modify the frozen benchmark or retroactively repair its outputs.

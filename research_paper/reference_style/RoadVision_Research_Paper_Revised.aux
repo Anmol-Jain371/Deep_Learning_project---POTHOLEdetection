@@ -1,0 +1,123 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Maeda2018,Arya2024,Ma2022}
+\citation{Ranftl2022MiDaS,Yang2024DAv1,Yang2024DAv2}
+\citation{Koch2011AEI}
+\citation{Ren2015FasterRCNN}
+\citation{Redmon2016YOLO}
+\citation{Maeda2018,Arya2021RDD2020,Arya2024}
+\citation{Ultralytics2023YOLOv8}
+\citation{Fan2021GAL}
+\citation{Ma2022,Fan2020TIP,Fan2022TCYB}
+\citation{Ranftl2022MiDaS,Yang2024DAv1,Yang2024DAv2}
+\citation{Yin2023Metric3D}
+\citation{Jang2025JKAI}
+\citation{Wang2025arXiv}
+\citation{Zhu2026Sensors}
+\citation{Butt2026PLOSONE}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{I}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
+\newlabel{sec:related_work}{{II}{1}{Related Work}{section.2}{}}
+\citation{Chen2025VDA}
+\citation{Ke2025VideoDepth}
+\citation{Zhu2017DFF,Wu2019AdaFrame,Li2020Reducto}
+\citation{Zhang2022ByteTrack}
+\citation{Fischler1981RANSAC,Torr2000MLESAC,Chum2003LO,Raguram2013USAC}
+\citation{Kendall2017Uncertainties,Poggi2020Uncertainty}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Proposed Work}{2}{section.3}\protected@file@percent }
+\newlabel{sec:proposed}{{III}{2}{Proposed Work}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}System Architecture}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Detection, Tracking, and Relative Depth}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Robust Local Road Reference}{2}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:plane}{{1}{2}{Robust Local Road Reference}{equation.1}{}}
+\newlabel{eq:threshold}{{2}{2}{Robust Local Road Reference}{equation.2}{}}
+\newlabel{eq:score}{{3}{2}{Robust Local Road Reference}{equation.3}{}}
+\newlabel{eq:iterations}{{4}{2}{Robust Local Road Reference}{equation.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Cavity Score and Validity}{2}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:residual}{{5}{2}{Cavity Score and Validity}{equation.5}{}}
+\newlabel{eq:cavity}{{6}{2}{Cavity Score and Validity}{equation.6}{}}
+\newlabel{eq:normalized}{{7}{2}{Cavity Score and Validity}{equation.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces RoadVision processing architecture. A depth keyframe supplies all active candidates; skipped observations consult age-bounded cache state. The application consumes a common observation contract. This conceptual flow is subject to the identity-propagation and runtime-feedback limitations in Section~\ref {sec:limitations}.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{3}{RoadVision processing architecture. A depth keyframe supplies all active candidates; skipped observations consult age-bounded cache state. The application consumes a common observation contract. This conceptual flow is subject to the identity-propagation and runtime-feedback limitations in Section~\ref {sec:limitations}}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Local geometry: an annular road reference surrounds the candidate, neighbouring detections remove contaminated samples, and an elliptical core excludes box corners. The core is a geometric region, not a learned segmentation mask.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:annulus}{{2}{3}{Local geometry: an annular road reference surrounds the candidate, neighbouring detections remove contaminated samples, and an elliptical core excludes box corners. The core is a geometric region, not a learned segmentation mask}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Track-Aware Depth Scheduling}{3}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:scheduler}{{8}{3}{Track-Aware Depth Scheduling}{equation.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Temporal State and Quality Evidence}{3}{subsection.3.6}\protected@file@percent }
+\newlabel{eq:ema}{{9}{3}{Temporal State and Quality Evidence}{equation.9}{}}
+\newlabel{eq:quality}{{10}{3}{Temporal State and Quality Evidence}{equation.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Algorithm flowcharts: (a) stratified robust surface/cavity assessment and (b) budget-aware depth selection with depth enabled. Failed geometric gates produce null measurements; skipped keyframes can reuse only age-eligible evidence. Full pseudocode and parameter guards are retained in the supplement.}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:flowcharts}{{3}{4}{Algorithm flowcharts: (a) stratified robust surface/cavity assessment and (b) budget-aware depth selection with depth enabled. Failed geometric gates produce null measurements; skipped keyframes can reuse only age-eligible evidence. Full pseudocode and parameter guards are retained in the supplement}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Inspection Workflow}{4}{subsection.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results and Discussion}{4}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{IV}{4}{Results and Discussion}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Experimental Setup and Evidence Scope}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Audited Detection Data and Evaluation Roles}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:data}{{I}{4}{Audited Detection Data and Evaluation Roles}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Exploratory Detector Performance and Detector-Only Cost}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:detector}{{II}{5}{Exploratory Detector Performance and Detector-Only Cost}{table.2}{}}
+\newlabel{eq:availability}{{11}{5}{Experimental Setup and Evidence Scope}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Detector Comparison}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Robust Surface Estimation}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Depth Resolution, Cavity Selection, and Segmentation}{5}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Synthetic Region Extraction and Relative Plane Error}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:geometry}{{III}{5}{Synthetic Region Extraction and Relative Plane Error}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Depth Ablation on 17 Frames / 42 Boxes}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:depth}{{IV}{5}{Depth Ablation on 17 Frames / 42 Boxes}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Depth Scheduling and Measurement Availability}{5}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Temporal Filtering and Quality Sensitivity}{5}{subsection.4.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Saved component trade-offs: (a) mean/P95 synthetic region-extraction latency and (b) depth inference latency against accepted-box coverage on the same 42 exploratory boxes. Precision labels denote FP16 autocast (AC) or FP32. Coverage and cross-resolution agreement are not physical accuracy.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:tradeoffs}{{4}{6}{Saved component trade-offs: (a) mean/P95 synthetic region-extraction latency and (b) depth inference latency against accepted-box coverage on the same 42 exploratory boxes. Precision labels denote FP16 autocast (AC) or FP32. Coverage and cross-resolution agreement are not physical accuracy}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Frozen 150-Frame Replay: Calls, States, and Simulated Timing}}{6}{table.5}\protected@file@percent }
+\newlabel{tab:scheduling}{{V}{6}{Frozen 150-Frame Replay: Calls, States, and Simulated Timing}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces State composition over the same 464 replay observations. Cached-valid values improve availability without becoming fresh observations. Fixed-interval speed comes with expiry and lower fresh coverage.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:scheduler_states}{{5}{6}{State composition over the same 464 replay observations. Cached-valid values improve availability without becoming fresh observations. Fixed-interval speed comes with expiry and lower fresh coverage}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Synthetic Temporal Trace: Smoothness and Response}}{6}{table.6}\protected@file@percent }
+\newlabel{tab:temporal}{{VI}{6}{Synthetic Temporal Trace: Smoothness and Response}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Quality Categories for 784 Recorded Observations}}{6}{table.7}\protected@file@percent }
+\newlabel{tab:quality}{{VII}{6}{Quality Categories for 784 Recorded Observations}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Inspection Illustration and Downstream Checks}{6}{subsection.4.7}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{Maeda2018}{1}
+\bibcite{Arya2024}{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Archived inspection illustration: (a) annotated frame, (b) stored ROI, (c) signed relative residual field, and (d) the indicated horizontal section. The same saved observation supplies all panels. Colours and profile values are uncalibrated inverse-depth residuals; predictions are not independently verified labels. The illustrative job is separate from the canonical timing replay.}}{7}{figure.6}\protected@file@percent }
+\newlabel{fig:qualitative}{{6}{7}{Archived inspection illustration: (a) annotated frame, (b) stored ROI, (c) signed relative residual field, and (d) the indicated horizontal section. The same saved observation supplies all panels. Colours and profile values are uncalibrated inverse-depth residuals; predictions are not independently verified labels. The illustrative job is separate from the canonical timing replay}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-H}}Limitations and Implementation Status}{7}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:limitations}{{\mbox  {IV-H}}{7}{Limitations and Implementation Status}{subsection.4.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Conclusion}{7}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Future Work}{7}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{7}{section*.1}\protected@file@percent }
+\bibcite{Ma2022}{3}
+\bibcite{Ranftl2022MiDaS}{4}
+\bibcite{Yang2024DAv1}{5}
+\bibcite{Yang2024DAv2}{6}
+\bibcite{Koch2011AEI}{7}
+\bibcite{Ren2015FasterRCNN}{8}
+\bibcite{Redmon2016YOLO}{9}
+\bibcite{Arya2021RDD2020}{10}
+\bibcite{Ultralytics2023YOLOv8}{11}
+\bibcite{Fan2021GAL}{12}
+\bibcite{Fan2020TIP}{13}
+\bibcite{Fan2022TCYB}{14}
+\bibcite{Yin2023Metric3D}{15}
+\bibcite{Jang2025JKAI}{16}
+\bibcite{Wang2025arXiv}{17}
+\bibcite{Zhu2026Sensors}{18}
+\bibcite{Butt2026PLOSONE}{19}
+\bibcite{Chen2025VDA}{20}
+\bibcite{Ke2025VideoDepth}{21}
+\bibcite{Zhu2017DFF}{22}
+\bibcite{Wu2019AdaFrame}{23}
+\bibcite{Li2020Reducto}{24}
+\bibcite{Zhang2022ByteTrack}{25}
+\bibcite{Fischler1981RANSAC}{26}
+\bibcite{Torr2000MLESAC}{27}
+\bibcite{Chum2003LO}{28}
+\bibcite{Raguram2013USAC}{29}
+\bibcite{Kendall2017Uncertainties}{30}
+\bibcite{Poggi2020Uncertainty}{31}
+\gdef \@abspage@last{8}

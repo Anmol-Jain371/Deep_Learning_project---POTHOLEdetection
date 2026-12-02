@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Stealth,
+  term/.style={rectangle, rounded corners=6pt, draw=green!45!black, fill=green!12,
+               align=center, minimum width=2.4cm, minimum height=5.5mm, line width=0.65pt},
+  proc/.style={rectangle, rounded corners=1.5pt, draw=orange!60!black, fill=orange!10,
+               align=center, text width=4.6cm, minimum height=6mm, inner sep=3pt, line width=0.65pt},
+  dec/.style={diamond, aspect=2.5, draw=orange!65!black, fill=yellow!12,
+              align=center, inner sep=1pt, line width=0.65pt},
+  arr/.style={->, line width=0.65pt, draw=black!80}
+]
+
+\node[term] (start) {\textbf{START}};
+\node[proc, below=3.5mm of start] (in) {Input inverse-depth $D_t$, box $B$, neighbours $U$};
+\node[proc, below=3.5mm of in] (ann) {Build excluded annulus $\Omega = (O \setminus (J \cup U)) \cap V$; stratify $N{\le}512$ across 4 sectors};
+\node[proc, below=3.5mm of ann] (thr) {Normalize $\mathbf{a}_j$; compute threshold $\theta$;\\initial conditioned OLS fit};
+\node[proc, below=3.5mm of thr] (batch) {Sample $b{=}16$ non-collinear 3-pt hypotheses;\\score candidates by $(C_k, -L_k)$};
+\node[dec, below=4mm of batch] (stop) {Budget $H_{\mathrm{est}}$ reached\\($C_{k^*}{\ge}6$) or $H{=}128$?};
+\node[proc, below=4.5mm of stop] (refit) {Two-stage OLS refinement on inliers; flag \texttt{plane\_degenerate} if rank-deficient};
+\node[proc, below=3.5mm of refit] (core) {Extract $0.90$-shrunk elliptical core $\mathcal{C}$; compute $S_{\mathrm{raw}}, S_{\mathrm{norm}}$ \& check validity gates};
+\node[term, below=3.5mm of core] (end) {\textbf{END} (Valid Score or \texttt{None})};
+
+\draw[arr] (start) -- (in);
+\draw[arr] (in) -- (ann);
+\draw[arr] (ann) -- (thr);
+\draw[arr] (thr) -- (batch);
+\draw[arr] (batch) -- (stop);
+\draw[arr] (stop) -- node[right, pos=0.45] {Yes} (refit);
+\draw[arr] (stop.east) -- ++(1.05,0) |- node[pos=0.25, right] {No} (batch.east);
+\draw[arr] (refit) -- (core);
+\draw[arr] (core) -- (end);
+
+\end{tikzpicture}
+\end{document}

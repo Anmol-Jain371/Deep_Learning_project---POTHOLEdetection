@@ -1,0 +1,49 @@
+{
+  "authors": [
+    "Akash Bhagoji",
+    "Anmol Jain"
+  ],
+  "canonical_run": "phase13b_full_20261127_141045_379088",
+  "pages": 19,
+  "figures": 9,
+  "tables": 12,
+  "algorithms": 5,
+  "numbered_equations": 30,
+  "cited_references": 31,
+  "latex_errors": 0,
+  "undefined_citations_or_references": 0,
+  "overfull_boxes": 0,
+  "bibtex_warnings_or_errors": 0,
+  "canonical_snapshot_hashes_match": {
+    "config_snapshot.yaml": true,
+    "environment.json": true,
+    "experiment_manifest.json": true,
+    "failure_cases.csv": true,
+    "raw_metrics.csv": true,
+    "result_dataset_audit.json": true,
+    "result_depth_cavity.json": true,
+    "result_detection.json": true,
+    "result_geometry.json": true,
+    "result_quality_geo_maint.json": true,
+    "result_scheduler_temporal.json": true
+  },
+  "headline_arithmetic_checks": {
+    "region_speedup_3_49": true,
+    "call_reduction_45_33_pct": true,
+    "availability_70_91_pct": true,
+    "fresh_coverage_37_28_pct": true,
+    "zero_expired_in_replay": true
+  },
+  "rendered_pdf_sha256": "32bcfec551616c72fc66af86fe0fca1819e027b5dbcbd6e326937be0a799d9ba",
+  "pages_rendered": 19,
+  "source_review_date": "2026-12-02",
+  "source_test_review": {
+    "passed": 197,
+    "additional_discovery_errors": 1
+  },
+  "affiliations_supplied": false,
+  "target_venue_supplied": false,
+  "application_code_modified": false,
+  "new_model_training_or_benchmark_runs": false,
+  "limitations": "Exploratory detection; relative depth only; simulated scheduler throughput; disclosed software defects."
+}

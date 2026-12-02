@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >=Stealth,
+  term/.style={rectangle, rounded corners=6pt, draw=green!45!black, fill=green!12,
+               align=center, minimum width=2.4cm, minimum height=5.5mm, line width=0.65pt},
+  proc/.style={rectangle, rounded corners=1.5pt, draw=blue!55!black, fill=blue!8,
+               align=center, text width=4.3cm, minimum height=6mm, inner sep=3pt, line width=0.65pt},
+  dec/.style={diamond, aspect=2.3, draw=orange!65!black, fill=yellow!12,
+              align=center, inner sep=1pt, line width=0.65pt},
+  arr/.style={->, line width=0.65pt, draw=black!80}
+]
+
+\node[term] (start) {\textbf{START}};
+\node[proc, below=3.5mm of start] (in) {Input tracks $\mathcal{T}_t$, timestamp $\tau_t$, prior EMA $\bar{\ell}_t$, cache $\mathcal{M}$};
+\node[dec, below=4mm of in] (cand) {Is $\mathcal{T}_t = \emptyset$?};
+\node[proc, below=5mm of cand] (trig) {Evaluate refresh triggers ($a_t$), critical events ($b_t$), starvation ($s_t$)};
+\node[dec, below=3.5mm of trig, aspect=2.1] (bud) {$a_t{=}1$ AND\\($b_t \lor s_t$ OR\\$\bar{\ell}_t{\le}38\,\mathrm{ms} \land \Delta_t{\ge}0.08\,\mathrm{s}$)?};
+
+\node[proc, below left=5mm and -0.2cm of bud, text width=2.95cm] (run) {$u_t{\leftarrow}1$: Compute $D_t$, extract geometry, update $\mathcal{M}$ \& EMA (\texttt{FRESH\_*})};
+\node[proc, below right=5mm and -0.2cm of bud, text width=2.95cm] (skip) {$u_t{\leftarrow}0$: Consult $\mathcal{M}$ (\texttt{CACHED\_VALID}, \texttt{EXPIRED}, or \texttt{NOT\_EVALUATED})};
+
+\node[proc, right=11mm of cand, text width=2.3cm] (nocand) {$u_t{\leftarrow}0$ (\texttt{NO\_CANDIDATES})};
+\node[proc, below=25mm of bud, text width=5.2cm] (qual) {Aggregate evidence quality $Q \in [0,1]$ ($E{\ge}0.50$, null gate, cache cap)};
+\node[term, below=4mm of qual] (end) {\textbf{END}};
+
+\draw[arr] (start) -- (in);
+\draw[arr] (in) -- (cand);
+\draw[arr] (cand) -- node[above, pos=0.45] {Yes} (nocand);
+\draw[arr] (cand) -- node[right, pos=0.45] {No} (trig);
+\draw[arr] (trig) -- (bud);
+\draw[arr] (bud.west) -| node[above, pos=0.22] {Yes} (run.north);
+\draw[arr] (bud.east) -| node[above, pos=0.22] {No} (skip.north);
+\draw[arr] (run.south) -- ($(run.south)+(0,-2.5mm)$) -| ($(qual.north west)+(1.1cm,0)$);
+\draw[arr] (skip.south) -- ($(skip.south)+(0,-2.5mm)$) -| ($(qual.north east)+(-1.1cm,0)$);
+\draw[arr] (nocand.south) |- (end.east);
+\draw[arr] (qual) -- (end);
+
+\end{tikzpicture}
+\end{document}

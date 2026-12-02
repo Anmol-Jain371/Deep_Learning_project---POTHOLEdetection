@@ -1,0 +1,433 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Research_Paper_Revised.aux)
+-- Lines per column: 56 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Research_Paper_Revised.out) (./RoadVision_Research_Paper_Revised.out)
+Underfull \hbox (badness 1831) in paragraph at lines 50--51
+[]\OT1/ptm/m/n/10 (+20) RoadVision ex-am-ines this com-pu-ta-tion and evidence-
+[1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+Underfull \hbox (badness 7186) in paragraph at lines 81--82
+[]\OT1/ptm/m/n/10 (+20) The run-time of-fers detection-oriented \OT1/pcr/m/n/10 live \OT1/ptm/m/n/10 (+20) mode,
+[2]
+Underfull \hbox (badness 1796) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) changed but ex-port a null score. Skipped frames can
+
+Underfull \hbox (badness 4001) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) re-turn a prior valid value within the 0.45 s cache
+[3 <./figures/architecture_revised.pdf> <./figures/fig2_annulus_core.pdf>] [4 <./figures/method_flowcharts.pdf>] [5] [6 <./figures/geometry_depth_tradeoffs.pdf> <./figures/scheduler_states_revised.pdf>] (./RoadVision_Research_Paper_Revised.bbl [7 <./figures/inspection_example_revised.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 94--96
+\OT1/ptm/m/n/8 (+9) html / Chen[]Video[]Depth[]Anything[]Consistent[]Depth[]Estimation[]for[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+[]$\OT1/ptm/m/n/8 (+20) https : / / openaccess . thecvf . com / content[]CVPR[]2020 / html / Poggi[]On[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+\OT1/ptm/m/n/8 (+20) the[]Uncertainty[]of[]Self-[]Supervised[]Monocular[]Depth[]Estimation[]
+)
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[8] (./RoadVision_Research_Paper_Revised.aux) )
+(see the transcript file for additional information)<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Research_Paper_Revised.pdf (8 pages, 504421 bytes).
+Transcript written on RoadVision_Research_Paper_Revised.log.
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: RoadVision_Research_Paper_Revised.aux
+The style file: IEEEtran.bst
+Database file #1: references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Research_Paper_Revised.aux)
+-- Lines per column: 56 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Research_Paper_Revised.out) (./RoadVision_Research_Paper_Revised.out)
+Underfull \hbox (badness 1831) in paragraph at lines 50--51
+[]\OT1/ptm/m/n/10 (+20) RoadVision ex-am-ines this com-pu-ta-tion and evidence-
+[1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+Underfull \hbox (badness 7186) in paragraph at lines 81--82
+[]\OT1/ptm/m/n/10 (+20) The run-time of-fers detection-oriented \OT1/pcr/m/n/10 live \OT1/ptm/m/n/10 (+20) mode,
+[2]
+Underfull \hbox (badness 1796) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) changed but ex-port a null score. Skipped frames can
+
+Underfull \hbox (badness 4001) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) re-turn a prior valid value within the 0.45 s cache
+[3 <./figures/architecture_revised.pdf> <./figures/fig2_annulus_core.pdf>] [4 <./figures/method_flowcharts.pdf>] [5] [6 <./figures/geometry_depth_tradeoffs.pdf> <./figures/scheduler_states_revised.pdf>] (./RoadVision_Research_Paper_Revised.bbl [7 <./figures/inspection_example_revised.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 94--96
+\OT1/ptm/m/n/8 (+9) html / Chen[]Video[]Depth[]Anything[]Consistent[]Depth[]Estimation[]for[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+[]$\OT1/ptm/m/n/8 (+20) https : / / openaccess . thecvf . com / content[]CVPR[]2020 / html / Poggi[]On[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+\OT1/ptm/m/n/8 (+20) the[]Uncertainty[]of[]Self-[]Supervised[]Monocular[]Depth[]Estimation[]
+)
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[8] (./RoadVision_Research_Paper_Revised.aux) )
+(see the transcript file for additional information)<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Research_Paper_Revised.pdf (8 pages, 504421 bytes).
+Transcript written on RoadVision_Research_Paper_Revised.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Research_Paper_Revised.aux)
+-- Lines per column: 56 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Research_Paper_Revised.out) (./RoadVision_Research_Paper_Revised.out)
+Underfull \hbox (badness 1831) in paragraph at lines 50--51
+[]\OT1/ptm/m/n/10 (+20) RoadVision ex-am-ines this com-pu-ta-tion and evidence-
+[1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}] (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+Underfull \hbox (badness 7186) in paragraph at lines 81--82
+[]\OT1/ptm/m/n/10 (+20) The run-time of-fers detection-oriented \OT1/pcr/m/n/10 live \OT1/ptm/m/n/10 (+20) mode,
+[2]
+Underfull \hbox (badness 1796) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) changed but ex-port a null score. Skipped frames can
+
+Underfull \hbox (badness 4001) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) re-turn a prior valid value within the 0.45 s cache
+[3 <./figures/architecture_revised.pdf> <./figures/fig2_annulus_core.pdf>] [4 <./figures/method_flowcharts.pdf>] [5] [6 <./figures/geometry_depth_tradeoffs.pdf> <./figures/scheduler_states_revised.pdf>] (./RoadVision_Research_Paper_Revised.bbl [7 <./figures/inspection_example_revised.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 94--96
+\OT1/ptm/m/n/8 (+9) html / Chen[]Video[]Depth[]Anything[]Consistent[]Depth[]Estimation[]for[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+[]$\OT1/ptm/m/n/8 (+20) https : / / openaccess . thecvf . com / content[]CVPR[]2020 / html / Poggi[]On[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 139--141
+\OT1/ptm/m/n/8 (+20) the[]Uncertainty[]of[]Self-[]Supervised[]Monocular[]Depth[]Estimation[]
+)
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[8] (./RoadVision_Research_Paper_Revised.aux) )
+(see the transcript file for additional information)<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Research_Paper_Revised.pdf (8 pages, 504421 bytes).
+Transcript written on RoadVision_Research_Paper_Revised.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplement.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Supplementary_Material.aux)
+-- Lines per column: 58 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Supplementary_Material.out) (./RoadVision_Supplementary_Material.out) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) [1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 3657) in paragraph at lines 114--115
+[]\OT1/ptm/m/n/10 (+20) Before per-track trig-gers are eval-u-ated at frame $\OML/cmm/m/it/10 t$\OT1/ptm/m/n/10 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 AdaptiveDepthScheduler \OT1/ptm/m/n/10 (+20) han-dles zero-candidate
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 E_budget_aware \OT1/ptm/m/n/10 (+20) im-me-di-ately re-turns $\OML/cmm/m/it/10 u[] \OT1/cmr/m/n/10 = 0$
+
+Underfull \hbox (badness 2512) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) de-note star-va-tion/urgency over-ride (\OT1/pcr/m/n/10 starvation_due\OT1/ptm/m/n/10 (+20) ),
+
+Underfull \hbox (badness 3780) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) which is as-serted un-con-di-tion-ally by \OT1/pcr/m/n/10 NEW_TRACK \OT1/ptm/m/n/10 (+20) or
+[2 <./figures/fig2_annulus_core.pdf>]
+Underfull \hbox (badness 4048) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) con-straints around Eq. []: (i) in-valid ob-ser-va-tions
+
+Underfull \hbox (badness 2961) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) ($\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 50 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 Q < \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 75$\OT1/ptm/m/n/10 (+20) ), or \OT1/pcr/m/n/10 LOW_QUALITY\OT1/ptm/m/n/10 (+20) ; and (iv)
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
+[] []\OT1/ptm/m/n/10 (+20) Consult generation-matched $\OMS/cmsy/m/n/10 M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 k\OT1/cmr/m/n/10 ]$\OT1/ptm/m/n/10 (+20) : emit
+
+Underfull \hbox (badness 1668) in paragraph at lines 302--303
+\OT1/ptm/m/n/10 (+20) age de-fines con-fig-u-ra-tion dat-a-classes, typed ob-ser-va-tion
+[3]
+Underfull \hbox (badness 3557) in paragraph at lines 306--307
+[]\OT1/ptm/m/n/10 (+20) The orig-i-nal $\OT1/pcr/m/n/10 roadvision _ engine . py$ \OT1/ptm/m/n/10 (+20) and legacy
+[4] [5 <./figures/fig7_job_lifecycle.pdf>]
+Underfull \hbox (badness 6575) in paragraph at lines 387--387
+[]|\OT1/ptm/m/n/9 (+20) Grouped seg-men-ta-
+
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
+[]|\OT1/ptm/m/n/9 (+20) Synthetic step sig-nal; 784
+
+Underfull \hbox (badness 10000) in paragraph at lines 390--390
+[]|\OT1/ptm/m/n/9 (+20) GPS and
+[6] [7 <./figures/fig9_archived_inspection.pdf>]
+
+LaTeX Warning: Reference `tab:depth_secondary' on page 8 undefined on input line 459.
+
+
+LaTeX Warning: Reference `fig:temporal_secondary' on page 8 undefined on input line 486.
+
+[8]
+Underfull \hbox (badness 2418) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) tinc-tion be-tween the cache's in-ter-nal iden-tity life-cy-cle
+
+Underfull \hbox (badness 6510) in paragraph at lines 507--508
+\OT1/pcr/m/n/10 observe _ detection$ \OT1/ptm/m/n/10 (+20) cre-ates a new gen-er-a-tion af-
+
+Underfull \hbox (badness 7116) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) ter an ex-ces-sive ab-sence or spa-tial jump, and re-
+
+Underfull \hbox (badness 2050) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) sets tem-po-ral nu-mer-i-cal state for that en-try. How-ever,
+[9 <./figures/fig8_temporal_tradeoff.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+[]|$\OT1/pcr/m/n/9 config _ snapshot . yaml$\OT1/ptm/m/n/9 (+20) ,
+[10] [11] (./RoadVision_Supplementary_Material.bbl) [12] (./RoadVision_Supplementary_Material.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `RoadVision_Supplementary_Material.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{subsection.4.5} has been referenced but does not exist, replaced by a fixed one
+
+<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Supplementary_Material.pdf (12 pages, 544369 bytes).
+Transcript written on RoadVision_Supplementary_Material.log.
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: RoadVision_Supplementary_Material.aux
+The style file: IEEEtran.bst
+Database file #1: references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplement.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Supplementary_Material.aux)
+-- Lines per column: 58 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Supplementary_Material.out) (./RoadVision_Supplementary_Material.out) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) [1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 3657) in paragraph at lines 114--115
+[]\OT1/ptm/m/n/10 (+20) Before per-track trig-gers are eval-u-ated at frame $\OML/cmm/m/it/10 t$\OT1/ptm/m/n/10 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 AdaptiveDepthScheduler \OT1/ptm/m/n/10 (+20) han-dles zero-candidate
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 E_budget_aware \OT1/ptm/m/n/10 (+20) im-me-di-ately re-turns $\OML/cmm/m/it/10 u[] \OT1/cmr/m/n/10 = 0$
+
+Underfull \hbox (badness 2512) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) de-note star-va-tion/urgency over-ride (\OT1/pcr/m/n/10 starvation_due\OT1/ptm/m/n/10 (+20) ),
+
+Underfull \hbox (badness 3780) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) which is as-serted un-con-di-tion-ally by \OT1/pcr/m/n/10 NEW_TRACK \OT1/ptm/m/n/10 (+20) or
+[2 <./figures/fig2_annulus_core.pdf>]
+Underfull \hbox (badness 4048) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) con-straints around Eq. []: (i) in-valid ob-ser-va-tions
+
+Underfull \hbox (badness 2961) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) ($\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 50 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 Q < \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 75$\OT1/ptm/m/n/10 (+20) ), or \OT1/pcr/m/n/10 LOW_QUALITY\OT1/ptm/m/n/10 (+20) ; and (iv)
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
+[] []\OT1/ptm/m/n/10 (+20) Consult generation-matched $\OMS/cmsy/m/n/10 M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 k\OT1/cmr/m/n/10 ]$\OT1/ptm/m/n/10 (+20) : emit
+
+Underfull \hbox (badness 1668) in paragraph at lines 302--303
+\OT1/ptm/m/n/10 (+20) age de-fines con-fig-u-ra-tion dat-a-classes, typed ob-ser-va-tion
+[3]
+Underfull \hbox (badness 3557) in paragraph at lines 306--307
+[]\OT1/ptm/m/n/10 (+20) The orig-i-nal $\OT1/pcr/m/n/10 roadvision _ engine . py$ \OT1/ptm/m/n/10 (+20) and legacy
+[4] [5 <./figures/fig7_job_lifecycle.pdf>]
+Underfull \hbox (badness 6575) in paragraph at lines 387--387
+[]|\OT1/ptm/m/n/9 (+20) Grouped seg-men-ta-
+
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
+[]|\OT1/ptm/m/n/9 (+20) Synthetic step sig-nal; 784
+
+Underfull \hbox (badness 10000) in paragraph at lines 390--390
+[]|\OT1/ptm/m/n/9 (+20) GPS and
+[6] [7 <./figures/fig9_archived_inspection.pdf>] [8]
+Underfull \hbox (badness 2418) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) tinc-tion be-tween the cache's in-ter-nal iden-tity life-cy-cle
+
+Underfull \hbox (badness 6510) in paragraph at lines 507--508
+\OT1/pcr/m/n/10 observe _ detection$ \OT1/ptm/m/n/10 (+20) cre-ates a new gen-er-a-tion af-
+
+Underfull \hbox (badness 7116) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) ter an ex-ces-sive ab-sence or spa-tial jump, and re-
+
+Underfull \hbox (badness 2050) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) sets tem-po-ral nu-mer-i-cal state for that en-try. How-ever,
+[9 <./figures/fig8_temporal_tradeoff.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+[]|$\OT1/pcr/m/n/9 config _ snapshot . yaml$\OT1/ptm/m/n/9 (+20) ,
+[10] [11] (./RoadVision_Supplementary_Material.bbl) [12] (./RoadVision_Supplementary_Material.aux) )
+(see the transcript file for additional information)<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Supplementary_Material.pdf (12 pages, 544101 bytes).
+Transcript written on RoadVision_Supplementary_Material.log.
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./supplement.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/cite/cite.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithm.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/ifthen.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/algorithms/algorithmic.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./RoadVision_Supplementary_Material.aux)
+-- Lines per column: 58 (exact).
+(c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (./RoadVision_Supplementary_Material.out) (./RoadVision_Supplementary_Material.out) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ot1pcr.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd) (c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg) [1{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 3657) in paragraph at lines 114--115
+[]\OT1/ptm/m/n/10 (+20) Before per-track trig-gers are eval-u-ated at frame $\OML/cmm/m/it/10 t$\OT1/ptm/m/n/10 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 AdaptiveDepthScheduler \OT1/ptm/m/n/10 (+20) han-dles zero-candidate
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
+\OT1/pcr/m/n/10 E_budget_aware \OT1/ptm/m/n/10 (+20) im-me-di-ately re-turns $\OML/cmm/m/it/10 u[] \OT1/cmr/m/n/10 = 0$
+
+Underfull \hbox (badness 2512) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) de-note star-va-tion/urgency over-ride (\OT1/pcr/m/n/10 starvation_due\OT1/ptm/m/n/10 (+20) ),
+
+Underfull \hbox (badness 3780) in paragraph at lines 116--117
+\OT1/ptm/m/n/10 (+20) which is as-serted un-con-di-tion-ally by \OT1/pcr/m/n/10 NEW_TRACK \OT1/ptm/m/n/10 (+20) or
+[2 <./figures/fig2_annulus_core.pdf>]
+Underfull \hbox (badness 4048) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) con-straints around Eq. []: (i) in-valid ob-ser-va-tions
+
+Underfull \hbox (badness 2961) in paragraph at lines 158--160
+\OT1/ptm/m/n/10 (+20) ($\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 50 \OMS/cmsy/m/n/10 ^^T \OML/cmm/m/it/10 Q < \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 75$\OT1/ptm/m/n/10 (+20) ), or \OT1/pcr/m/n/10 LOW_QUALITY\OT1/ptm/m/n/10 (+20) ; and (iv)
+
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
+[] []\OT1/ptm/m/n/10 (+20) Consult generation-matched $\OMS/cmsy/m/n/10 M\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 k\OT1/cmr/m/n/10 ]$\OT1/ptm/m/n/10 (+20) : emit
+
+Underfull \hbox (badness 1668) in paragraph at lines 302--303
+\OT1/ptm/m/n/10 (+20) age de-fines con-fig-u-ra-tion dat-a-classes, typed ob-ser-va-tion
+[3]
+Underfull \hbox (badness 3557) in paragraph at lines 306--307
+[]\OT1/ptm/m/n/10 (+20) The orig-i-nal $\OT1/pcr/m/n/10 roadvision _ engine . py$ \OT1/ptm/m/n/10 (+20) and legacy
+[4] [5 <./figures/fig7_job_lifecycle.pdf>]
+Underfull \hbox (badness 6575) in paragraph at lines 387--387
+[]|\OT1/ptm/m/n/9 (+20) Grouped seg-men-ta-
+
+Underfull \hbox (badness 10000) in paragraph at lines 389--389
+[]|\OT1/ptm/m/n/9 (+20) Synthetic step sig-nal; 784
+
+Underfull \hbox (badness 10000) in paragraph at lines 390--390
+[]|\OT1/ptm/m/n/9 (+20) GPS and
+[6] [7 <./figures/fig9_archived_inspection.pdf>] [8]
+Underfull \hbox (badness 2418) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) tinc-tion be-tween the cache's in-ter-nal iden-tity life-cy-cle
+
+Underfull \hbox (badness 6510) in paragraph at lines 507--508
+\OT1/pcr/m/n/10 observe _ detection$ \OT1/ptm/m/n/10 (+20) cre-ates a new gen-er-a-tion af-
+
+Underfull \hbox (badness 7116) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) ter an ex-ces-sive ab-sence or spa-tial jump, and re-
+
+Underfull \hbox (badness 2050) in paragraph at lines 507--508
+\OT1/ptm/m/n/10 (+20) sets tem-po-ral nu-mer-i-cal state for that en-try. How-ever,
+[9 <./figures/fig8_temporal_tradeoff.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
+[]|$\OT1/pcr/m/n/9 config _ snapshot . yaml$\OT1/ptm/m/n/9 (+20) ,
+[10] [11] (./RoadVision_Supplementary_Material.bbl) [12] (./RoadVision_Supplementary_Material.aux) )
+(see the transcript file for additional information)<c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/Asus/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on RoadVision_Supplementary_Material.pdf (12 pages, 544101 bytes).
+Transcript written on RoadVision_Supplementary_Material.log.

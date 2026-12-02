@@ -1,0 +1,231 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Maeda2018,Arya2024,Ma2022}
+\citation{Ma2022,Fan2020TIP,Fan2022TCYB}
+\citation{Ranftl2022MiDaS,Yang2024DAv1,Yang2024DAv2}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{I}{1}{Introduction}{section.1}{}}
+\citation{Koch2011AEI}
+\citation{Ren2015FasterRCNN}
+\citation{Redmon2016YOLO}
+\citation{Maeda2018}
+\citation{Arya2024}
+\citation{Ultralytics2023YOLOv8}
+\citation{Fan2021GAL}
+\citation{Arya2021RDD2020}
+\citation{Ma2022}
+\citation{Fan2020TIP}
+\citation{Fan2022TCYB}
+\citation{Ranftl2022MiDaS}
+\citation{Yang2024DAv1}
+\citation{Yang2024DAv2}
+\citation{Jang2025JKAI}
+\citation{Wang2025arXiv}
+\citation{Zhu2026Sensors}
+\citation{Butt2026PLOSONE}
+\citation{Fan2020TIP,Fan2022TCYB}
+\citation{Jang2025JKAI}
+\citation{Wang2025arXiv}
+\citation{Zhu2026Sensors}
+\citation{Butt2026PLOSONE}
+\citation{Yin2023Metric3D}
+\citation{Chen2025VDA}
+\citation{Ke2025VideoDepth}
+\citation{Fischler1981RANSAC}
+\citation{Torr2000MLESAC}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related_work}{{II}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Visual Road Damage Detection}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Monocular Depth and Pavement Geometry}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Selected Closely Related Work and Its Relationship to the Present Study}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:related_work}{{I}{2}{Selected Closely Related Work and Its Relationship to the Present Study}{table.1}{}}
+\citation{Zhu2017DFF}
+\citation{Wu2019AdaFrame}
+\citation{Zhang2022ByteTrack}
+\citation{Chum2003LO}
+\citation{Raguram2013USAC}
+\citation{Li2020Reducto}
+\citation{Kendall2017Uncertainties}
+\citation{Poggi2020Uncertainty}
+\citation{Zhang2022ByteTrack}
+\citation{Ranftl2022MiDaS}
+\citation{Yang2024DAv2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Robust Estimation and Adaptive Video Inference}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Measurement Quality and Research Gap}{3}{subsection.2.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Audited Detection Dataset Composition}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:dataset_comp}{{II}{3}{Audited Detection Dataset Composition}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Proposed Methodology}{3}{section.3}\protected@file@percent }
+\newlabel{sec:methodology}{{III}{3}{Proposed Methodology}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Problem Definition and Data}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Detection, Association, and Relative Depth}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Local Geometric Assessment}{4}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Selective Inference and Evidence Management}{4}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}System Architecture}{4}{section.4}\protected@file@percent }
+\newlabel{sec:architecture}{{IV}{4}{System Architecture}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Algorithms and Mathematical Formulation}{4}{section.5}\protected@file@percent }
+\newlabel{sec:math}{{V}{4}{Algorithms and Mathematical Formulation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Relative Geometry and Scale Ambiguity}{4}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:affine_residual}{{1}{4}{Relative Geometry and Scale Ambiguity}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Reference Sampling and Robust Surface Fitting}{4}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:margins}{{2}{4}{Reference Sampling and Robust Surface Fitting}{equation.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Logical RoadVision architecture. Detection, ByteTrack association, and the causal budget-aware scheduler decide frame-level depth execution ($u_t \in \{0,1\}$); geometric extraction and generation-matched cache state are maintained per candidate track and converge into identical observation schemas for quality evaluation and inspection outputs. The scheduler uses prior track state in making its decision. This is a conceptual diagram, not an experimental image; the identity-propagation limitation is discussed in Section~\ref {sec:software_audit}.}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{5}{Logical RoadVision architecture. Detection, ByteTrack association, and the causal budget-aware scheduler decide frame-level depth execution ($u_t \in \{0,1\}$); geometric extraction and generation-matched cache state are maintained per candidate track and converge into identical observation schemas for quality evaluation and inspection outputs. The scheduler uses prior track state in making its decision. This is a conceptual diagram, not an experimental image; the identity-propagation limitation is discussed in Section~\ref {sec:software_audit}}{figure.1}{}}
+\newlabel{eq:ref_set}{{3}{5}{Reference Sampling and Robust Surface Fitting}{equation.3}{}}
+\newlabel{eq:ols_refit}{{4}{5}{Reference Sampling and Robust Surface Fitting}{equation.4}{}}
+\newlabel{eq:thresh}{{5}{5}{Reference Sampling and Robust Surface Fitting}{equation.5}{}}
+\newlabel{eq:inlier_count}{{6}{5}{Reference Sampling and Robust Surface Fitting}{equation.6}{}}
+\newlabel{eq:truncated_loss}{{7}{5}{Reference Sampling and Robust Surface Fitting}{equation.7}{}}
+\newlabel{eq:lex_select}{{8}{5}{Reference Sampling and Robust Surface Fitting}{equation.8}{}}
+\newlabel{eq:ransac_iters}{{9}{5}{Reference Sampling and Robust Surface Fitting}{equation.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Schematic of the annular reference region and elliptical core. A neighbouring detection removes potentially contaminated reference samples from the outer annulus.}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:annulus}{{2}{6}{Schematic of the annular reference region and elliptical core. A neighbouring detection removes potentially contaminated reference samples from the outer annulus}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Cavity Extraction and Validity}{6}{subsection.5.3}\protected@file@percent }
+\newlabel{eq:center_coords}{{10}{6}{Cavity Extraction and Validity}{equation.10}{}}
+\newlabel{eq:ellipse}{{11}{6}{Cavity Extraction and Validity}{equation.11}{}}
+\newlabel{eq:residual}{{12}{6}{Cavity Extraction and Validity}{equation.12}{}}
+\newlabel{eq:sraw}{{13}{6}{Cavity Extraction and Validity}{equation.13}{}}
+\newlabel{eq:sigmaref}{{14}{6}{Cavity Extraction and Validity}{equation.14}{}}
+\newlabel{eq:snorm}{{15}{6}{Cavity Extraction and Validity}{equation.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Causal Scheduling}{6}{subsection.5.4}\protected@file@percent }
+\newlabel{eq:scheduler}{{16}{6}{Causal Scheduling}{equation.16}{}}
+\newlabel{eq:call_reduction}{{17}{6}{Causal Scheduling}{equation.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Validity-Aware Temporal Update}{6}{subsection.5.5}\protected@file@percent }
+\newlabel{eq:alpha}{{18}{6}{Validity-Aware Temporal Update}{equation.18}{}}
+\newlabel{eq:ema}{{19}{6}{Validity-Aware Temporal Update}{equation.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Quality Index, Constraints, and Complexity}{6}{subsection.5.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Measurement-State Semantics}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:state_semantics}{{III}{7}{Measurement-State Semantics}{table.3}{}}
+\newlabel{eq:coverage}{{20}{7}{Quality Index, Constraints, and Complexity}{equation.20}{}}
+\newlabel{eq:quality}{{21}{7}{Quality Index, Constraints, and Complexity}{equation.21}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Validity-Aware Frame Processing (Budget-Aware Policy)}}{7}{algorithm.1}\protected@file@percent }
+\newlabel{alg:frame_step}{{1}{7}{Quality Index, Constraints, and Complexity}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Executable Design Summaries}{7}{subsection.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Implementation and Inspection Workflow}{7}{section.6}\protected@file@percent }
+\newlabel{sec:implementation}{{VI}{7}{Implementation and Inspection Workflow}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Software Boundaries and Operating Modes}{7}{subsection.6.1}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Stratified Adaptive Robust Reference Fit}}{8}{algorithm.2}\protected@file@percent }
+\newlabel{alg:robust_fit}{{2}{8}{Executable Design Summaries}{algorithm.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Asynchronous Jobs and Bounded Execution}{8}{subsection.6.2}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Budget-Aware Refresh Decision (Policy E)}}{8}{algorithm.3}\protected@file@percent }
+\newlabel{alg:scheduler_detail}{{3}{8}{Executable Design Summaries}{algorithm.3}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {4}{\ignorespaces Validity-Aware Cache Update and Read}}{9}{algorithm.4}\protected@file@percent }
+\newlabel{alg:cache_detail}{{4}{9}{Executable Design Summaries}{algorithm.4}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {5}{\ignorespaces GPS-Linked Candidate Review}}{9}{algorithm.5}\protected@file@percent }
+\newlabel{alg:gps_review}{{5}{9}{Executable Design Summaries}{algorithm.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Observation Contract and Dashboard}{9}{subsection.6.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Inspection-job lifecycle in the API. Terminal states are immutable; cancellation is cooperative, and restart recovery handles interrupted active jobs. The diagram describes software transitions, not measured processing times.}}{9}{figure.3}\protected@file@percent }
+\newlabel{fig:job_lifecycle}{{3}{9}{Inspection-job lifecycle in the API. Terminal states are immutable; cancellation is cooperative, and restart recovery handles interrupted active jobs. The diagram describes software transitions, not measured processing times}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Bounded Relative Surface Snapshots}{9}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-E}}External GPS Synchronization and Candidate Association}{10}{subsection.6.5}\protected@file@percent }
+\newlabel{eq:gps_interp}{{22}{10}{External GPS Synchronization and Candidate Association}{equation.22}{}}
+\newlabel{eq:haversine_a}{{23}{10}{External GPS Synchronization and Candidate Association}{equation.23}{}}
+\newlabel{eq:haversine_d}{{24}{10}{External GPS Synchronization and Candidate Association}{equation.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-F}}Explainable Maintenance Review}{10}{subsection.6.6}\protected@file@percent }
+\newlabel{eq:priority}{{25}{10}{Explainable Maintenance Review}{equation.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-G}}Explored Alternatives and Scope}{10}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Experimental Design and Evidence Boundaries}{10}{section.7}\protected@file@percent }
+\newlabel{sec:experimental_design}{{VII}{10}{Experimental Design and Evidence Boundaries}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Questions and Units of Analysis}{10}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Detector Training and Checkpoint Identity}{10}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Metrics and Timing Scope}{10}{subsection.7.3}\protected@file@percent }
+\newlabel{eq:pr_metrics}{{26}{10}{Metrics and Timing Scope}{equation.26}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Archived inspection illustration from job \texttt  {0f286074}: annotated video frame, stored source ROI, signed relative residual grid, and a horizontal section from the same saved snapshot. Colours and vertical values represent uncalibrated inverse-depth residuals, not centimetres. Annotations are model proposals without independent ground-truth confirmation. This figure is not an additional evaluation run.}}{11}{figure.4}\protected@file@percent }
+\newlabel{fig:inspection_example}{{4}{11}{Archived inspection illustration from job \texttt {0f286074}: annotated video frame, stored source ROI, signed relative residual grid, and a horizontal section from the same saved snapshot. Colours and vertical values represent uncalibrated inverse-depth residuals, not centimetres. Annotations are model proposals without independent ground-truth confirmation. This figure is not an additional evaluation run}{figure.4}{}}
+\newlabel{eq:dice}{{27}{11}{Metrics and Timing Scope}{equation.27}{}}
+\newlabel{eq:availability_metrics}{{28}{11}{Metrics and Timing Scope}{equation.28}{}}
+\newlabel{eq:reduction_metric}{{29}{11}{Metrics and Timing Scope}{equation.29}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Dependence, Reproducibility, and Statistical Restraint}{11}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Results and Discussion}{11}{section.8}\protected@file@percent }
+\newlabel{sec:results}{{VIII}{11}{Results and Discussion}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Experimental Protocol and Canonical Run Selection}{11}{subsection.8.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Evidence Scope and Permitted Interpretation}}{12}{table.4}\protected@file@percent }
+\newlabel{tab:evidence_scope}{{IV}{12}{Evidence Scope and Permitted Interpretation}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Saved Controlled Training Settings for Both Detectors}}{12}{table.5}\protected@file@percent }
+\newlabel{tab:training}{{V}{12}{Saved Controlled Training Settings for Both Detectors}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Exploratory Detector AP (\%) and Detector-Only Cost (\texttt  {141045\_379088})}}{12}{table.6}\protected@file@percent }
+\newlabel{tab:detector}{{VI}{12}{Exploratory Detector AP (\%) and Detector-Only Cost (\texttt {141045\_379088})}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}Detector Comparison}{12}{subsection.8.2}\protected@file@percent }
+\newlabel{sec:det_comp}{{\mbox  {VIII-B}}{12}{Detector Comparison}{subsection.8.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Synthetic Region Extraction ($^*$Legacy Scalar Scope Differs; \texttt  {141045\_379088})}}{13}{table.7}\protected@file@percent }
+\newlabel{tab:plane_ablation}{{VII}{13}{Synthetic Region Extraction ($^*$Legacy Scalar Scope Differs; \texttt {141045\_379088})}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Mean and 95th-percentile latency for complete region extraction on the synthetic geometry benchmark (\texttt  {141045\_379088}). Legacy scalar extraction is omitted because its timing scope differs.}}{13}{figure.5}\protected@file@percent }
+\newlabel{fig:region_latency}{{5}{13}{Mean and 95th-percentile latency for complete region extraction on the synthetic geometry benchmark (\texttt {141045\_379088}). Legacy scalar extraction is omitted because its timing scope differs}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Robust Reference-Surface Extraction}{13}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Depth Resolution and Cavity Selection}{13}{subsection.8.4}\protected@file@percent }
+\newlabel{sec:depth_cavity_res}{{\mbox  {VIII-D}}{13}{Depth Resolution and Cavity Selection}{subsection.8.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Depth-Model Ablation (17 Frames, 42 Boxes; Experimental FP16 Autocast [FP16-AC] and FP32; \texttt  {141045\_379088})}}{13}{table.8}\protected@file@percent }
+\newlabel{tab:depth_ablation}{{VIII}{13}{Depth-Model Ablation (17 Frames, 42 Boxes; Experimental FP16 Autocast [FP16-AC] and FP32; \texttt {141045\_379088})}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Measured depth inference latency versus fresh-valid box coverage across the 7 model/scale/precision arms on the same 42 candidate boxes (\texttt  {141045\_379088}).}}{13}{figure.6}\protected@file@percent }
+\newlabel{fig:depth_tradeoff}{{6}{13}{Measured depth inference latency versus fresh-valid box coverage across the 7 model/scale/precision arms on the same 42 candidate boxes (\texttt {141045\_379088})}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Frozen Replay: Calls, Coverage, Expiry, and Simulated Rate (\texttt  {141045\_379088})}}{14}{table.9}\protected@file@percent }
+\newlabel{tab:scheduler}{{IX}{14}{Frozen Replay: Calls, Coverage, Expiry, and Simulated Rate (\texttt {141045\_379088})}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-E}}Budget-Aware Inference}{14}{subsection.8.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-F}}Temporal Filtering and Quality Ablation}{14}{subsection.8.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Frozen-stream measurement-state composition across scheduling policies over the same 464 candidate observations (\texttt  {141045\_379088}). Reused estimates increase effective availability but not fresh coverage.}}{14}{figure.7}\protected@file@percent }
+\newlabel{fig:scheduler_states}{{7}{14}{Frozen-stream measurement-state composition across scheduling policies over the same 464 candidate observations (\texttt {141045\_379088}). Reused estimates increase effective availability but not fresh coverage}{figure.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {X}{\ignorespaces Quality Category Ablation Across 784 Observations (\texttt  {141045\_379088})}}{14}{table.10}\protected@file@percent }
+\newlabel{tab:quality_ablation}{{X}{14}{Quality Category Ablation Across 784 Observations (\texttt {141045\_379088})}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-G}}Negative Controls and Downstream Workflow Checks}{14}{subsection.8.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Recorded quality-category distributions across 784 observations for deployed and experimental quality variants (\texttt  {141045\_379088}). Category redistribution does not measure prediction accuracy.}}{15}{figure.8}\protected@file@percent }
+\newlabel{fig:quality_cats}{{8}{15}{Recorded quality-category distributions across 784 observations for deployed and experimental quality variants (\texttt {141045\_379088}). Category redistribution does not measure prediction accuracy}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Synthetic temporal ablation from the canonical run. Reduced step-to-step variation comes with a slower response to an abrupt target change. The target is a constructed relative signal, not field depth.}}{15}{figure.9}\protected@file@percent }
+\newlabel{fig:temporal_tradeoff}{{9}{15}{Synthetic temporal ablation from the canonical run. Reduced step-to-step variation comes with a slower response to an abrupt target change. The target is a constructed relative signal, not field depth}{figure.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Limitations and Source-Level Verification}{15}{section.9}\protected@file@percent }
+\newlabel{sec:software_audit}{{IX}{15}{Limitations and Source-Level Verification}{section.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Identity Propagation and Evidence Isolation}{15}{subsection.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Precision and Device Handling}{15}{subsection.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-C}}Scheduling Feedback and Long-Track Cost}{15}{subsection.9.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-D}}Evaluation and Regression Defects}{16}{subsection.9.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-E}}Scientific and Operational Limits}{16}{subsection.9.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{16}{section.10}\protected@file@percent }
+\newlabel{sec:conclusion}{{X}{16}{Conclusion}{section.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {XI}Future Work}{16}{section.11}\protected@file@percent }
+\newlabel{sec:future_work}{{XI}{16}{Future Work}{section.11}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  A: Notation and Effective Parameters}{17}{section*.1}\protected@file@percent }
+\newlabel{app:notation}{{A}{17}{\appendixname \nobreakspace \thesectiondis \\* Notation and Effective Parameters}{section*.1}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  B: Artifact Traceability and Reproduction}{17}{section*.2}\protected@file@percent }
+\newlabel{app:traceability}{{B}{17}{\appendixname \nobreakspace \thesectiondis \\* Artifact Traceability and Reproduction}{section*.2}{}}
+\@writefile{toc}{\contentsline {section}{Appendix\nobreakspace  C: Legacy Metric Heuristic and Validation Requirements}{17}{section*.3}\protected@file@percent }
+\newlabel{app:legacy}{{C}{17}{\appendixname \nobreakspace \thesectiondis \\* Legacy Metric Heuristic and Validation Requirements}{section*.3}{}}
+\newlabel{eq:legacy_heuristic}{{30}{17}{\appendixname \nobreakspace \thesectiondis \\* Legacy Metric Heuristic and Validation Requirements}{equation.30}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XI}{\ignorespaces Notation Used in the Relative Assessment Pipeline}}{18}{table.11}\protected@file@percent }
+\newlabel{tab:notation}{{XI}{18}{Notation Used in the Relative Assessment Pipeline}{table.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {XII}{\ignorespaces Canonical Evidence Map and Independent Engineering Review}}{18}{table.12}\protected@file@percent }
+\newlabel{tab:artifact_map}{{XII}{18}{Canonical Evidence Map and Independent Engineering Review}{table.12}{}}
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{Maeda2018}{1}
+\bibcite{Arya2024}{2}
+\bibcite{Ma2022}{3}
+\bibcite{Fan2020TIP}{4}
+\bibcite{Fan2022TCYB}{5}
+\bibcite{Ranftl2022MiDaS}{6}
+\bibcite{Yang2024DAv1}{7}
+\bibcite{Yang2024DAv2}{8}
+\bibcite{Koch2011AEI}{9}
+\bibcite{Ren2015FasterRCNN}{10}
+\bibcite{Redmon2016YOLO}{11}
+\bibcite{Ultralytics2023YOLOv8}{12}
+\bibcite{Fan2021GAL}{13}
+\bibcite{Arya2021RDD2020}{14}
+\bibcite{Jang2025JKAI}{15}
+\bibcite{Wang2025arXiv}{16}
+\bibcite{Zhu2026Sensors}{17}
+\bibcite{Butt2026PLOSONE}{18}
+\bibcite{Yin2023Metric3D}{19}
+\bibcite{Chen2025VDA}{20}
+\bibcite{Ke2025VideoDepth}{21}
+\bibcite{Fischler1981RANSAC}{22}
+\bibcite{Torr2000MLESAC}{23}
+\bibcite{Zhu2017DFF}{24}
+\bibcite{Wu2019AdaFrame}{25}
+\bibcite{Zhang2022ByteTrack}{26}
+\bibcite{Chum2003LO}{27}
+\bibcite{Raguram2013USAC}{28}
+\bibcite{Li2020Reducto}{29}
+\bibcite{Kendall2017Uncertainties}{30}
+\bibcite{Poggi2020Uncertainty}{31}
+\@writefile{toc}{\contentsline {section}{References}{19}{section*.4}\protected@file@percent }
+\gdef \@abspage@last{19}

@@ -1,0 +1,77 @@
+\section{Proposed Work}
+\label{sec:proposed_work}
+
+RoadVision AI 2.0 (\texttt{roadvision\_v2}) integrates YOLOv8n object detection, pure-IoU ByteTrack association, monocular relative depth estimation, vectorized adaptive MSAC/RANSAC surface fitting, elliptical-core residual extraction, validity-aware temporal caching, and explainable quality diagnostics. Detector development utilizes \texttt{dataset\_unified} (1,294 train / 2,798 boxes; 153 val / 311 boxes; 153 test / 322 boxes; 35 \texttt{external\_rangoon} frames / 76 boxes), audited via \texttt{dHash} to disclose 328 cross-split perceptual near-duplicate pairs ($\le 6$) while 40 evaluation templates in \texttt{evaluation/ground\_truth\_labels/} remain unannotated (0 bytes). An auxiliary grouped segmentation split (\texttt{dataset\_pothole440\_seg\_grouped}, 68 train / 15 val / 15 test capture groups, zero overlap) benchmarks close-up masks separately outside V2 runtime. Across all components, V2 emits uncalibrated inverse-depth residuals only and returns \texttt{None} on invalid or expired measurements.
+
+\subsection{System Architecture}
+As shown in Figure~\ref{fig:architecture}, incoming dashcam frames first pass through Ultralytics YOLOv8n ($640\times 640$, $\text{conf}\ge 0.25$, $\text{NMS IoU}=0.50$, upper horizon cutoff $0.15 H$) and ByteTrack (\texttt{road\_tracker.yaml}, \texttt{fuse\_score=False}, \texttt{match\_thresh=0.55}, \texttt{track\_buffer=75}). Decoupling score fusion from Kalman IoU assignment reduced unique track fragmentation on a 1,005-frame urban clip from 70 IDs to 21 and 1-frame blips from 42 to 1. Next, \texttt{AdaptiveDepthScheduler} determines causally whether to run Depth Anything~V2~Small ($336\times 336$ FP16 in \texttt{balanced} mode, or $518\times 518$ in \texttt{survey} mode; \texttt{live} disables depth by default). On keyframes, a single full-frame inverse-depth pass feeds stratified MSAC/RANSAC plane fitting and elliptical-core extraction across all active tracks, updating a five-state cache and downstream Phase~9--12 quality, 2.5D surface ($\le 48\times 48$), GPS sync, and SQLite review APIs (\texttt{/api/v2/*}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/fig_tpl_2_arch_column.png}
+\caption{System Architecture of RoadVision AI 2.0}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Vectorized Adaptive MSAC/RANSAC and Cavity Extraction}
+Figure~\ref{fig:msac_flow} illustrates the local road-surface baseline and cavity residual pipeline executed per candidate box $B = [x_1, y_1, x_2, y_2]$ of width $w$ and height $h$:
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/fig_tpl_3_msac_flowchart.png}
+\caption{Vectorized Adaptive MSAC/RANSAC Plane Fitting and Cavity Validation Flowchart}
+\label{fig:msac_flow}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Neighbor-Excluded Annular Region:} Expand $B$ by $\rho_{\text{out}} = 0.45$ clamped to $[16, 120]$~px, exclude an inner $\rho_{\text{in}} = 0.05$ pad, neighboring detections ($\pm 4$~px), above-horizon rows ($0.15 H$), and non-finite pixels:
+    \begin{equation}
+    m_x = \operatorname{clip}(\operatorname{round}(\rho_{\text{out}} w), 16, 120), \quad m_y = \operatorname{clip}(\operatorname{round}(\rho_{\text{out}} h), 16, 120)
+    \end{equation}
+    \item \textbf{Stratified-Quadrant Point Budgeting:} If valid ring pixels $|\Omega_{\text{valid}}| > 512$, \texttt{stratified\_quadrant} sampling draws $N \le 512$ points across Top, Bottom, Left, and Right sectors (minimum 5 per populated sector) in normalized patch axes $(\tilde{y}_j, \tilde{x}_j) \in [-1, 1]^2$, checking $3\times 3$ normal-matrix conditioning ($\kappa \le 10^4$).
+    \item \textbf{Batched MSAC Hypothesis Scoring:} Local ring noise $\hat{\sigma}_{\text{loc}}$ sets consensus threshold
+    \begin{equation}
+    \theta = \max\!\left(10^{-3},\; 3.0\,\hat{\sigma}_{\text{loc}},\; 0.005\,(q_{75}(\mathbf{z}) - q_{25}(\mathbf{z}))\right)
+    \end{equation}
+    In vectorized batches of size $B = 16$, non-collinear 3-point hypotheses ($|\det| \ge 10^{-4}$) are solved via $3\times 3$ systems and scored jointly via matrix multiplication $\mathbf{C}_{\text{batch}}\mathbf{A}^\top$ minimizing truncated MSAC loss:
+    \begin{equation}
+    \mathcal{L}_{\text{MSAC}}(\mathbf{c}_k) = \sum_{j=1}^{N} \min\!\left(E_{k,j},\; \theta\right)
+    \end{equation}
+    with dynamic stopping bounded within $[16, 128]$ iterations ($p=0.99$):
+    \begin{equation}
+    H_{\text{dyn}} = \operatorname{clip}\!\left(\left\lceil \frac{\log(1 - p)}{\log(1 - w^3)} \right\rceil,\; H_{\min},\; H_{\max}\right)
+    \end{equation}
+    Because $N \le 512$ and $H \le 128$, plane-fit complexity scales cleanly as $O(H N + h_{\text{box}} w_{\text{box}})$ via two-stage normal-equation OLS refit and separable 1D plane broadcasting $\hat{d}_{\text{ref}}(y,x)$.
+    \item \textbf{Elliptical Core \& Scale-Normalized Cavity Score:} Evaluating signed residuals $r(y,x) = \hat{d}_{\text{ref}}(y,x) - D(y,x)$ inside the $0.90$-shrunk inscribed ellipse yields $p_{75}$, $\text{IQR} = p_{75} - p_{25}$, noise scale $\sigma_{\text{ref}} = \max(10^{-5}, 1.4826\,\text{MAD}_{\text{ref}})$, and normalized cavity score:
+    \begin{equation}
+    S_{\text{raw}} = p_{75}, \qquad S_{\text{norm}} = \frac{p_{75}}{\sigma_{\text{ref}}}
+    \end{equation}
+    \item \textbf{Eleven-Gate Validity & Specular Water Check:} Observations require $p_{75} > 0.5\,\sigma_{\text{ref}}$, strong positive depression fraction $\ge 0.22$, $\text{IQR} \le \max(3.0\max(p_{75},10^{-5}), 4.0\,\sigma_{\text{ref}}, 10^{-4}) \lor f_+ \ge 0.50$, $\ge 40$ reference samples, $\ge 2$ populated quadrants, inlier ratio $\ge 0.45$, annular retention $\ge 0.25$, and rejection of HSV/Laplacian water-reflection glare.
+\end{enumerate}
+
+\subsection{Causal Budget-Aware Scheduling and Validity Caching}
+Figure~\ref{fig:sched_flow} depicts the causal per-frame scheduler and five-state track cache lifecycle:
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/fig_tpl_4_scheduler_flowchart.png}
+\caption{Causal Budget-Aware Depth Scheduler (\texttt{E\_budget\_aware}) and Five-State Track Cache Flowchart}
+\label{fig:sched_flow}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Track Registration & Anti-ID-Reuse Reset:} \texttt{TrackDepthCache} keys entries by \texttt{(session\_id, track\_id, track\_generation\_id)}, incrementing generation upon absence $>0.60$~s or zero-IoU centroid jump $>1.75\times$ diagonal.
+    \item \textbf{Causal Per-Track vs.\ Frame-Level Gating:} While triggers evaluate per track (\texttt{NEW\_TRACK}, \texttt{MEASUREMENT\_EXPIRED}, area drift $\ge 30\%$, $\text{IoU} < 0.48$, centroid shift $\ge 35\%$, \texttt{INVALID\_RETRY}, or \texttt{PERIODIC\_REFRESH} at $0.16$~s), \texttt{E\_budget\_aware} computes one frame-level execution flag $u_t \in \{0,1\}$:
+    \begin{equation}
+    u_t = \mathbb{I}(\text{want}_t)\cdot\mathbb{I}\!\left(\text{crit}_t \lor \text{starv}_t \lor \left(\bar{\ell}_t \le \ell_{\text{target}} \land \Delta \tau_{\text{depth}} \ge \Delta \tau_{\min}\right)\right)
+    \end{equation}
+    where $\bar{\ell}_t = 0.25\ell_{t-1} + 0.75\bar{\ell}_{t-1}$, $\ell_{\text{target}} = 38.0$~ms, $\Delta\tau_{\min} = 0.08$~s, and starvation override fires at $0.40$~s.
+    \item \textbf{Continuous-Time EMA (Fresh Valid Only):} Only \texttt{FRESH\_VALID} keyframes separated by $\Delta\tau$ update the smoothed score with time constant $\tau_{\text{sec}} = 0.16$~s:
+    \begin{equation}
+    \alpha_{\text{eff}} = 1 - \exp\!\left(-\frac{\Delta\tau}{\tau_{\text{sec}}}\right), \quad \tilde{S}_{t,k} = \alpha_{\text{eff}} S_{\text{raw},t,k} + (1 - \alpha_{\text{eff}})\,\tilde{S}_{t-1,k}
+    \end{equation}
+    \item \textbf{Read-Only Cache & Expiry Semantics:} Skipped frames emit \texttt{CACHED\_VALID} without modifying (7), transitioning to \texttt{EXPIRED} (\texttt{None}) beyond $0.45$~s (or $0.25$~s post-invalid). Phase~9 aggregates six weighted quality components into heuristic index $Q \in [0, 1]$, strictly capping \texttt{CACHED\_VALID} scores below their parent fresh observation:
+    \begin{equation}
+    Q = \operatorname{clip}\!\left(\frac{\sum_{c \in \mathcal{K}_{\text{avail}}} w_c\, q_c}{\sum_{c \in \mathcal{K}_{\text{avail}}} w_c},\; 0,\; 1\right)
+    \end{equation}
+\end{enumerate}

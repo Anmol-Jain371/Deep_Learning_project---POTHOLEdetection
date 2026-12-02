@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  node distance=4.5mm and 6mm,
+  >=Stealth,
+  blk/.style={rectangle, rounded corners=2pt, draw=blue!55!black, fill=blue!6,
+              align=center, minimum height=6.5mm, inner xsep=4pt, inner ysep=3pt, line width=0.65pt},
+  dec/.style={diamond, aspect=2.1, draw=orange!65!black, fill=orange!10,
+              align=center, inner sep=1.2pt, line width=0.65pt},
+  cacheblk/.style={rectangle, rounded corners=2pt, draw=teal!60!black, fill=teal!8,
+                   align=center, minimum height=6.5mm, inner xsep=4pt, inner ysep=3pt, line width=0.65pt},
+  outblk/.style={rectangle, rounded corners=2pt, draw=black!65, fill=black!5,
+                 align=center, minimum height=6.5mm, inner xsep=4pt, inner ysep=3pt, line width=0.65pt},
+  arr/.style={->, line width=0.65pt, draw=black!80},
+  darr/.style={->, dashed, line width=0.65pt, draw=black!60}
+]
+
+\node[blk, minimum width=4.6cm] (vid) {\textbf{Input Stream} ($I_t, \tau_t$) $\rightarrow$ \textbf{YOLOv8n} + \textbf{ByteTrack} ($\mathcal{T}_t$)};
+\node[dec, below=4.5mm of vid] (sched) {\textbf{Budget Scheduler}\\($u_t \in \{0,1\}$)};
+
+\node[blk, below left=6mm and -2mm of sched, text width=3.65cm] (depth) {\textbf{Full-Frame Relative Depth}\\(DAv2-Small / MiDaS)};
+\node[blk, below=4mm of depth, text width=3.65cm] (geom) {\textbf{Stratified MSAC Plane}\\+ Elliptical Core \& Gates};
+
+\node[cacheblk, below right=6mm and -2mm of sched, text width=3.45cm] (cache) {\textbf{TrackDepthCache Lookup}\\(Age-Bounded, Read-Only)};
+\node[cacheblk, below=4mm of cache, text width=3.45cm] (ema) {\textbf{5-State Schema + EMA}\\(\texttt{FRESH/CACHED/INVALID/EXP})};
+
+\node[outblk, below=26mm of sched, minimum width=7.5cm] (qual) {\textbf{Heuristic Quality Index} $Q \in [0,1]$ ($E \ge 0.50$, $q_{\mathrm{geom}}$ gating)};
+\node[outblk, below=4.5mm of qual, minimum width=7.5cm] (sys) {\textbf{2.5D Residual Grids} ($48{\times}48$) $\mid$ \textbf{Flask V2 + SQLite} $\mid$ \textbf{React Dashboard, GPS \& Review}};
+
+\draw[arr] (vid) -- (sched);
+\draw[arr] (sched.west) -| node[pos=0.25, above left=-1pt and 1pt, fill=white, inner sep=1pt] {$u_t=1$ (Run)} (depth.north);
+\draw[arr] (sched.east) -| node[pos=0.25, above right=-1pt and 1pt, fill=white, inner sep=1pt] {$u_t=0$ (Skip)} (cache.north);
+\draw[arr] (depth) -- (geom);
+\draw[arr] (cache) -- (ema);
+\draw[arr] (geom.east) -- (ema.west);
+\draw[arr] (geom.south) -- ($(geom.south)+(0,-2.5mm)$) -| ($(qual.north west)+(1.5cm,0)$);
+\draw[arr] (ema.south) -- ($(ema.south)+(0,-2.5mm)$) -| ($(qual.north east)+(-1.5cm,0)$);
+\draw[arr] (qual) -- (sys);
+
+% Dashed track feedback routed outside right side cleanly
+\draw[darr] (ema.east) -- ++(0.35,0) |- node[pos=0.25, right, font=\sffamily\tiny, align=left] {track\\state} (sched.east);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,99 @@
+\subsection{Executable Design Summaries}
+Algorithms~\ref{alg:robust_fit}--\ref{alg:gps_review} expose the internal boundaries that are compressed in Algorithm~\ref{alg:frame_step}. They describe the evaluated modules and intended composition; the exported-generation and runtime-feedback discrepancies identified in Section~\ref{sec:software_audit} remain unresolved in the reviewed source.
+
+\begin{algorithm}[t]
+\caption{Stratified Adaptive Robust Reference Fit}
+\label{alg:robust_fit}
+\begin{algorithmic}[1]
+\REQUIRE Relative map $D$, candidate $B$, neighbours, sample budget $N_{\max}=512$
+\STATE Construct finite, neighbour-excluded annulus $\Omega$.
+\STATE Check retained area and spatial support; reject deficient regions.
+\STATE Allocate samples across dominant-axis sectors; normalize coordinates.
+\STATE Compute local threshold $\theta$ and conditioned initial OLS fit.
+\STATE Set hypothesis budget $H\leftarrow128$; initialize best consensus.
+\WHILE{fewer than $H$ hypotheses have been tested}
+  \STATE Draw a batch of three-point minimal samples; reject degenerate triples.
+  \STATE Solve all admissible affine hypotheses and evaluate residuals in parallel.
+  \STATE Select lexicographically by $(C_k,-L_k)$.
+  \IF{best consensus has at least six inliers}
+    \STATE Update clipped adaptive budget at the batch boundary.
+  \ENDIF
+\ENDWHILE
+\STATE Refit accepted inliers twice when adequately supported.
+\STATE Flag ill-conditioning or degeneracy; retain diagnostic fallback only.
+\STATE Return coefficients, inlier statistics, support, and validity reasons.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Budget-Aware Refresh Decision (Policy E)}
+\label{alg:scheduler_detail}
+\begin{algorithmic}[1]
+\REQUIRE Current tracks, source time, cache, causal latency EMA
+\STATE Detect scene/camera changes and reset affected cache state.
+\STATE Purge missing tracks beyond the absence horizon.
+\IF{there are no candidates}
+ \STATE Return skip with \texttt{NO\_CANDIDATES}.
+\ENDIF
+\FORALL{current tracks}
+ \STATE Observe identity continuity and obtain the internal cache generation.
+ \STATE Check new/never-attempted track, expiry, invalid retry, box change, and refresh conditions.
+ \STATE Mark critical events and starvation overrides as specified by the policy.
+\ENDFOR
+\IF{no refresh trigger is active}
+ \STATE Return skip with \texttt{CACHED\_HOLD}.
+\ENDIF
+\IF{no critical/starvation override and latency or spacing guard fails}
+ \STATE Return skip with \texttt{SKIPPED\_BY\_BUDGET}.
+\ENDIF
+\STATE Request one shared full-frame depth call; record request time.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Validity-Aware Cache Update and Read}
+\label{alg:cache_detail}
+\begin{algorithmic}[1]
+\REQUIRE Track entry, timestamp $\tau$, optional fresh extraction
+\IF{a fresh extraction was attempted}
+ \IF{valid with finite relative score}
+  \STATE Save score, source frame, reference diagnostics, and timestamp.
+  \STATE Update time-aware EMA using only this fresh valid sample.
+  \STATE Return \texttt{FRESH\_VALID}.
+ \ELSE
+  \STATE Record failure and retry history; do not update numerical EMA state.
+  \STATE Return \texttt{FRESH\_INVALID} with null exported score.
+ \ENDIF
+\ELSE
+ \IF{no valid history exists}
+  \STATE Return \texttt{NOT\_EVALUATED} with null score.
+ \ELSIF{age or invalid-staleness bounds are exceeded}
+  \STATE Return \texttt{EXPIRED} with null score.
+ \ELSE
+  \STATE Return \texttt{CACHED\_VALID}, source age, and prior valid EMA.
+ \ENDIF
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{GPS-Linked Candidate Review}
+\label{alg:gps_review}
+\begin{algorithmic}[1]
+\REQUIRE Track summaries and optional external telemetry
+\STATE Validate telemetry format, coordinates, timestamps, and provenance.
+\STATE Merge duplicate timestamps and align telemetry time with video time.
+\FORALL{eligible observations}
+ \IF{bounded interpolation is available}
+  \STATE Attach approximate camera location and synchronization diagnostics.
+ \ELSE
+  \STATE Preserve missing geospatial evidence explicitly.
+ \ENDIF
+\ENDFOR
+\STATE Generate cross-trip candidate pairs using distance and compatibility gates.
+\STATE Enforce complete-linkage diameter limits; preserve original track members.
+\STATE Flag unverified/synthetic evidence and uncertain associations for review.
+\STATE Compute heuristic review priority separately from evidence sufficiency.
+\STATE Persist human-review history and export inspection reports.
+\end{algorithmic}
+\end{algorithm}

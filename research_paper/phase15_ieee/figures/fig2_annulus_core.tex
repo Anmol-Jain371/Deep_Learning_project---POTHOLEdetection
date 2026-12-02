@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{patterns,arrows.meta,positioning}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small]
+
+% Outer expanded reference region O (annular background)
+\fill[blue!10, rounded corners=1.5pt] (0,0) rectangle (6.8,4.0);
+\draw[black!80, dashed, line width=0.8pt] (0,0) rectangle (6.8,4.0);
+
+% Candidate box B + 5% inner exclusion (padded hole around cavity)
+\fill[white] (1.35,0.85) rectangle (5.25,3.15);
+\draw[black!65, dashed, line width=0.65pt] (1.35,0.85) rectangle (5.25,3.15);
+
+% Actual detector bounding box B outline (subtle dotted)
+\draw[black!45, dotted, line width=0.6pt] (1.50,0.98) rectangle (5.10,3.02);
+
+% Elliptical cavity core C inside bounding box B (rx=0.45w, ry=0.45h)
+\fill[orange!32] (3.30,2.00) ellipse (1.62cm and 0.92cm);
+\draw[orange!70!black, line width=0.9pt] (3.30,2.00) ellipse (1.62cm and 0.92cm);
+\node[font=\sffamily\small\bfseries, text=black] at (3.30,2.00) {Cavity core $\mathcal{C}$};
+
+% Excluded neighbouring detection U (+4 px pad) cutting out right edge of O
+\fill[gray!30] (5.35,0.35) rectangle (7.25,2.35);
+\fill[pattern=north east lines, pattern color=gray!65] (5.35,0.35) rectangle (7.25,2.35);
+\draw[black!75, line width=0.7pt] (5.35,0.35) rectangle (7.25,2.35);
+\node[fill=white, fill opacity=0.85, text opacity=1.0, inner sep=2pt, align=center, font=\sffamily\footnotesize] at (6.30,1.35) {Excluded\\neighbour $U$};
+
+% Labels for regions
+\node[fill=blue!10, inner sep=1.5pt, font=\sffamily\footnotesize] at (3.10,3.58) {Reference samples $\Omega \subseteq O \setminus (J \cup U)$};
+\node[font=\sffamily\footnotesize, text=black!75] at (3.40,-0.32) {Outer annulus $O$ minus $5\%$ padded interior $J$ and padded neighbours $U$};
+
+% Dimension callout for margins m_x, m_y (placed cleanly in non-overlapping corners)
+\draw[<->, >=Stealth, line width=0.55pt, black!70] (0,0.42) -- node[fill=blue!10, inner sep=1.5pt, font=\sffamily\scriptsize] {$m_x$} (1.50,0.42);
+\draw[<->, >=Stealth, line width=0.55pt, black!70] (6.35,3.02) -- node[fill=blue!10, inner sep=1.5pt, font=\sffamily\scriptsize] {$m_y$} (6.35,4.00);
+
+\end{tikzpicture}
+\end{document}

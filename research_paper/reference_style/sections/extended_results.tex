@@ -1,0 +1,52 @@
+\section{Additional Saved Measurements}
+\label{sec:extended_results}
+This section preserves secondary measurements from the comprehensive draft that are condensed in Section IV of the main paper. All values refer to the same frozen evidence; no measurements were rerun for the layout revision.
+
+\subsection{Geometry Timing and Error Detail}
+The baseline and optimized median region-extraction times are 7.448 and 2.077 ms, respectively (3.59-fold median speedup). The optimized mean of 2.407 ms is profiled into annulus construction (0.437 ms), batched consensus plane fitting (0.994 ms), and cavity extraction (0.977 ms); rounded substage means need not sum exactly to the rounded total. The 135 timing trials per method repeat 45 unique cases. They follow the correction of an earlier duplicate-call timing bug and do not enlarge the set of independent geometric fixtures.
+
+Legacy scalar extraction agrees with the designed validity labels on 77.78\% of cases and rejects none of the ten invalid fixtures. OLS, baseline RANSAC, and optimized extraction agree on all designed labels. The optimized overall/outlier-regime mean plane RMSE values are 0.000396/0.000131, compared with 0.000285/0.000029 for baseline RANSAC and 0.000630/0.001065 for OLS. These are relative inverse-depth errors against analytic surfaces.
+
+\subsection{Depth Precision, Memory, and Rejection Detail}
+Table~\ref{tab:depth_secondary} retains the cross-resolution and memory measurements alongside the main-paper latency and coverage comparison. Spearman correlation uses DAv2 scale 518 as the internal reference, not a measured physical surface. MiDaS rejection diagnostics include 23 residual-polarity and ten low-inlier-ratio flags; diagnostic reasons are not an independent sample of cavities. DAv2 336 autocast takes 68.768 ms including extraction, compared with 47.954 ms for inference alone. Deployment uses explicit FP16 weights, so this experiment does not validate an identical runtime precision path.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Secondary Depth-Ablation Measurements}
+\label{tab:depth_secondary}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Model / scale / precision} & \textbf{Valid / 42} & \textbf{Spearman} & \textbf{Peak MB}\\
+\midrule
+MiDaS 256 / FP32 & 12 & 0.9794 & 127.43\\
+MiDaS 256 / FP16-AC & 12 & 0.9795 & 163.49\\
+DAv2 266 / FP16-AC & 21 & 0.9987 & 243.42\\
+DAv2 336 / FP16-AC & 25 & 0.9992 & 274.69\\
+DAv2 336 / FP32 & 26 & 0.9992 & 218.41\\
+DAv2 392 / FP16-AC & 28 & 0.9995 & 313.59\\
+DAv2 518 / FP16-AC & 28 & 1.0000 & 408.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Full-box, 20\% rectangular-trim, and elliptical-core extraction share a mean reference inlier ratio of 0.7993 on the compared maps. The grouped close-up segmentation test has median mask IoU 0.6906, in addition to mean IoU 0.5977 and mean Dice 0.6763. These results do not establish dashcam mask transfer.
+
+\subsection{Replay Freshness and Temporal Detail}
+Frozen detector/depth means are 13.996/63.272 ms, and the recorded peak allocation is 287.46 MB. Fixed-interval scheduling reduces depth calls by 68.00\%, but has seven starved tracks and 39 expired observations. Always-on and budget-aware policies each have five starved tracks. Budget-aware valid reads have mean age 0.0366 s, with effective availability 4.32 percentage points above always-on. Availability includes reuse of earlier evidence and must not be interpreted as fresh correctness.
+
+The 25-step constructed temporal trace includes three invalid steps and a five-step expiry gap; two output positions are expired. Figure~\ref{fig:temporal_secondary} retains the smoothness/step-response comparison. Legacy zero-clamp EMA masks the expired slots numerically; validity-aware variants retain null outputs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{figures/fig8_temporal_tradeoff.pdf}
+\caption{Saved synthetic temporal ablation. Lower step variation trades against slower response to a constructed target change. Relative signal values are not field depth measurements.}
+\label{fig:temporal_secondary}
+\end{figure}
+
+\subsection{Quality, GPS, and Workflow Detail}
+The 784 depth-enabled quality observations come from archived job \texttt{0f286074}; the 784 depth-disabled observations come from \texttt{2932b2b3}. The recorded maximum $Q_D-Q_C$ is 0.0 across the depth-enabled observations, consistent with the intended conservative cap. Without independently rated labels, category shifts do not establish calibration.
+
+All eight archived negative controls passed, including the eight-frame blank-video control, flat/raised reference fixtures, insufficient support, expiry, invalid GPS inputs, and incompatible-depth comparison handling. The broader failure registry also retains unsupported claims and implementation limitations; passing these controls does not imply that every component is validated.
+
+GPS fixtures merge one duplicate timestamp, interpolate at 0.5 s, reject the unsupported 3.0 s gap, and yield 9.969 m in the nominal 10 m Haversine fixture. Three synthetic clusters have maximum diameter 13.343 m; unknown provenance requires review. Maintenance fixtures exercise creation (HTTP 201), duplicate rejection (409), and update history. Two contract assertions remain false as detailed in the source review. No field GPS error, multi-trip matching accuracy, or maintenance-outcome accuracy follows from these mechanics checks.

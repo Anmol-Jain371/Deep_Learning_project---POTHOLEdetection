@@ -1,0 +1,100 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    >=Stealth,
+    node distance=6mm and 7mm,
+    block/.style={
+        rectangle,
+        draw=black!80,
+        fill=blue!4,
+        rounded corners=2.5pt,
+        line width=0.65pt,
+        align=center,
+        minimum height=10.5mm,
+        inner xsep=6pt,
+        inner ysep=4pt
+    },
+    gateblock/.style={
+        block,
+        fill=teal!6,
+        draw=teal!70!black
+    },
+    cacheblock/.style={
+        block,
+        fill=orange!6,
+        draw=orange!65!black
+    },
+    outblock/.style={
+        block,
+        fill=gray!8,
+        draw=black!80
+    },
+    conn/.style={
+        ->,
+        line width=0.75pt,
+        draw=black!85,
+        shorten >=0.5pt,
+        shorten <=0.5pt
+    },
+    dashedconn/.style={
+        ->,
+        dashed,
+        line width=0.7pt,
+        draw=black!65,
+        shorten >=0.5pt,
+        shorten <=0.5pt
+    },
+    lbl/.style={
+        font=\sffamily\footnotesize,
+        fill=white,
+        inner sep=1.5pt,
+        outer sep=0pt
+    }
+]
+
+% Top row: Main frame-level flow
+\node[block, minimum width=24mm] (vid) {Road video\\+ timestamp $\tau_t$};
+\node[block, right=8mm of vid, minimum width=26mm] (det) {YOLOv8n +\\ByteTrack};
+\node[gateblock, right=8mm of det, minimum width=28mm] (sched) {Budget-aware\\scheduler ($u_t$)};
+\node[block, right=20mm of sched, minimum width=25mm] (depth) {Depth map\\$D_t = f_d(I_t)$};
+\node[block, right=8mm of depth, minimum width=28mm] (surf) {Local surface\\+ cavity gates};
+
+% Middle row: Cache lookup & Temporal Measurement State
+\node[cacheblock, below=14mm of sched, minimum width=28mm] (cache) {Cache lookup\\(generation-matched)};
+\node[block, below=14mm of surf, minimum width=34mm] (state) {Validity + temporal\\measurement state};
+
+% Bottom row: Quality & Outputs (aligned cleanly with clear gaps)
+\node[outblock, below=12mm of $(cache.south)!0.5!(state.south)$, xshift=-22mm, minimum width=28mm] (qual) {Quality evidence\\index $Q \in [0,1]$};
+\node[outblock, right=14mm of qual, minimum width=30mm] (out) {Inspection outputs\\\& relative 2.5D grid};
+
+% Orthogonal clean arrows (top chain)
+\draw[conn] (vid.east) -- (det.west);
+\draw[conn] (det.east) -- (sched.west);
+\draw[conn] (sched.east) -- node[lbl, above=2pt] {run ($u_t=1$)} (depth.west);
+\draw[conn] (depth.east) -- (surf.west);
+
+% Skip branch down to cache
+\draw[conn] (sched.south) -- node[lbl, midway] {skip ($u_t=0$)} (cache.north);
+
+% Active surface measurement down to temporal measurement state
+\draw[conn] (surf.south) -- (state.north);
+
+% Cache lookup across to temporal state cleanly
+\draw[conn] (cache.east) -- node[lbl, above=2pt] {age-bounded read} (state.west);
+
+% Dashed feedback from state back to scheduler via clean waypoint above cache
+\draw[dashedconn] (state.north west) -- ++(-8mm, 7mm) -| node[lbl, pos=0.23] {track state feedback} ($(sched.south east)+(-4mm,0)$);
+
+% State down to Quality evidence (routed orthogonally without touching boxes)
+\draw[conn] (state.south) -- ++(0,-4.5mm) -| (qual.north);
+
+% Quality evidence cleanly to Inspection outputs with generous gap
+\draw[conn] (qual.east) -- (out.west);
+
+\end{tikzpicture}
+\end{document}

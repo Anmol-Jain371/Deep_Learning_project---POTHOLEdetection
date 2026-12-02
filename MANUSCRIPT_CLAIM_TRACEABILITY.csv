@@ -1,0 +1,155 @@
+manuscript_location,claim_description,manuscript_value,canonical_run,source_artifact,json_key_or_csv_lookup,raw_observed_value,verification_status
+Table II / Train,Unified train images,1294,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/train].image_count,1294,VERIFIED_EXACT
+Table II / Train,Unified train nonempty labels,1292,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/train].annotated_files_nonempty,1292,VERIFIED_EXACT
+Table II / Train,Unified train boxes,2798,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/train].total_annotation_instances,2798,VERIFIED_EXACT
+Table II / Validation,Unified val images,153,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/val].image_count,153,VERIFIED_EXACT
+Table II / Validation,Unified val nonempty labels,153,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/val].annotated_files_nonempty,153,VERIFIED_EXACT
+Table II / Validation,Unified val boxes,311,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/val].total_annotation_instances,311,VERIFIED_EXACT
+Table II / Exploratory test,Unified test images,153,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/test].image_count,153,VERIFIED_EXACT
+Table II / Exploratory test,Unified test nonempty labels,153,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/test].annotated_files_nonempty,153,VERIFIED_EXACT
+Table II / Exploratory test,Unified test boxes,322,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/test].total_annotation_instances,322,VERIFIED_EXACT
+Table II / External clip,Unified external_rangoon images,35,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/external_rangoon].image_count,35,VERIFIED_EXACT
+Table II / External clip,Unified external_rangoon nonempty labels,35,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/external_rangoon].annotated_files_nonempty,35,VERIFIED_EXACT
+Table II / External clip,Unified external_rangoon boxes,76,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_split_summaries[dataset_unified/external_rangoon].total_annotation_instances,76,VERIFIED_EXACT
+Sec. III-A / VI-G,dHash Hamming<=6 near-duplicate pairs,328,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_unified_cross_split_audit.dhash_hamming_le_6_cross_split_pairs,328,VERIFIED_EXACT
+Sec. III-A / VI-G,dHash Hamming<=2 near-duplicate pairs,15,phase13b_full_20261127_141045_379088,result_dataset_audit.json,dataset_unified_cross_split_audit.dhash_hamming_le_2_cross_split_pairs,15,VERIFIED_EXACT
+Sec. III-A / VI-G,Empty evaluation label templates,40,phase13b_full_20261127_141045_379088,result_dataset_audit.json,evaluation_ground_truth_status.frames_found,40,VERIFIED_EXACT
+Sec. III-A,YOLOv8n parameter count,3138003,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8n_100e_sgd.parameters,3138003,VERIFIED_EXACT
+Sec. III-A,YOLOv8s parameter count,11135987,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8s_100e.parameters,11135987,VERIFIED_EXACT
+Table IV (YOLOv8n Val),AP50 (%),39.33,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_val.map50",39.33,VERIFIED_EXACT
+Table IV (YOLOv8n Val),AP50-95 (%),12.56,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_val.map50_95",12.56,VERIFIED_EXACT
+Table IV (YOLOv8n Test),AP50 (%),50.02,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_test.map50",50.02,VERIFIED_EXACT
+Table IV (YOLOv8n Test),AP50-95 (%),18.82,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_test.map50_95",18.82,VERIFIED_EXACT
+Table IV (YOLOv8n ExtClip),AP50 (%),25.73,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_external_rangoon.map50",25.73,VERIFIED_EXACT
+Table IV (YOLOv8n ExtClip),AP50-95 (%),7.67,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8n_100e_sgd,split=dataset_unified_external_rangoon.map50_95",7.67,VERIFIED_EXACT
+Table IV (YOLOv8n),Mean latency (ms),13.487,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8n_100e_sgd.runtime_benchmark.mean_ms,13.487,VERIFIED_EXACT
+Table IV (YOLOv8n),Detector FPS,74.14,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8n_100e_sgd.runtime_benchmark.throughput_fps,74.14,VERIFIED_EXACT
+Table IV (YOLOv8n),Peak allocated VRAM (MB),92.21,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8n_100e_sgd.runtime_benchmark.peak_allocated_mb,92.21,VERIFIED_EXACT
+Table IV (YOLOv8s Val),AP50 (%),36.92,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_val.map50",36.92,VERIFIED_EXACT
+Table IV (YOLOv8s Val),AP50-95 (%),12.94,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_val.map50_95",12.94,VERIFIED_EXACT
+Table IV (YOLOv8s Test),AP50 (%),46.62,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_test.map50",46.62,VERIFIED_EXACT
+Table IV (YOLOv8s Test),AP50-95 (%),17.47,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_test.map50_95",17.47,VERIFIED_EXACT
+Table IV (YOLOv8s ExtClip),AP50 (%),30.38,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_external_rangoon.map50",30.38,VERIFIED_EXACT
+Table IV (YOLOv8s ExtClip),AP50-95 (%),8.44,phase13b_full_20261127_141045_379088,tables/detection_comparison.csv,"model=yolov8s_100e,split=dataset_unified_external_rangoon.map50_95",8.44,VERIFIED_EXACT
+Table IV (YOLOv8s),Mean latency (ms),20.459,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8s_100e.runtime_benchmark.mean_ms,20.459,VERIFIED_EXACT
+Table IV (YOLOv8s),Detector FPS,48.88,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8s_100e.runtime_benchmark.throughput_fps,48.88,VERIFIED_EXACT
+Table IV (YOLOv8s),Peak allocated VRAM (MB),352.98,phase13b_full_20261127_141045_379088,result_detection.json,models.yolov8s_100e.runtime_benchmark.peak_allocated_mb,352.98,VERIFIED_EXACT
+Table V (A_legacy_annular),Gate concordance (%),77.78,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=A_legacy_annular.gate_concordance_pct,77.78,VERIFIED_EXACT
+Table V (A_legacy_annular),Mean latency (ms),0.500,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=A_legacy_annular.mean_latency_ms,0.5,VERIFIED_ROUNDED
+Table V (A_legacy_annular),P95 latency (ms),0.849,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=A_legacy_annular.p95_latency_ms,0.849,VERIFIED_EXACT
+Table V (B_ols_plane),Gate concordance (%),100.0,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=B_ols_plane.gate_concordance_pct,100.0,VERIFIED_EXACT
+Table V (B_ols_plane),Mean latency (ms),2.279,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=B_ols_plane.mean_latency_ms,2.279,VERIFIED_EXACT
+Table V (B_ols_plane),P95 latency (ms),4.117,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=B_ols_plane.p95_latency_ms,4.117,VERIFIED_EXACT
+Table V (B_ols_plane),Mean plane RMSE,0.000630,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=B_ols_plane.mean_plane_rmse,0.00063,VERIFIED_ROUNDED
+Sec. VI-C (B_ols_plane),Outlier plane RMSE,0.001065,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=B_ols_plane.outlier_mean_plane_rmse,0.001065,VERIFIED_EXACT
+Table V (C_ransac_baseline),Gate concordance (%),100.0,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=C_ransac_baseline.gate_concordance_pct,100.0,VERIFIED_EXACT
+Table V (C_ransac_baseline),Mean latency (ms),8.397,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=C_ransac_baseline.mean_latency_ms,8.397,VERIFIED_EXACT
+Table V (C_ransac_baseline),P95 latency (ms),14.025,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=C_ransac_baseline.p95_latency_ms,14.025,VERIFIED_EXACT
+Table V (C_ransac_baseline),Mean plane RMSE,0.000285,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=C_ransac_baseline.mean_plane_rmse,0.000285,VERIFIED_EXACT
+Sec. VI-C (C_ransac_baseline),Outlier plane RMSE,0.000029,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=C_ransac_baseline.outlier_mean_plane_rmse,2.9e-05,VERIFIED_ROUNDED
+Table V (D_optimized_msac_ransac),Gate concordance (%),100.0,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=D_optimized_msac_ransac.gate_concordance_pct,100.0,VERIFIED_EXACT
+Table V (D_optimized_msac_ransac),Mean latency (ms),2.407,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=D_optimized_msac_ransac.mean_latency_ms,2.407,VERIFIED_EXACT
+Table V (D_optimized_msac_ransac),P95 latency (ms),4.433,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=D_optimized_msac_ransac.p95_latency_ms,4.433,VERIFIED_EXACT
+Table V (D_optimized_msac_ransac),Mean plane RMSE,0.000396,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=D_optimized_msac_ransac.mean_plane_rmse,0.000396,VERIFIED_EXACT
+Sec. VI-C (D_optimized_msac_ransac),Outlier plane RMSE,0.000131,phase13b_full_20261127_141045_379088,tables/reference_plane_ablation.csv,method=D_optimized_msac_ransac.outlier_mean_plane_rmse,0.000131,VERIFIED_EXACT
+Abstract / Sec. VI-C / VII,Optimized vs RANSAC mean speedup,3.49,phase13b_full_20261127_141045_379088,result_geometry.json,latency_speedup_summary.speedup_D_vs_C_mean,3.489,VERIFIED_ROUNDED
+Sec. VI-C,Optimized vs RANSAC median speedup,3.59,phase13b_full_20261127_141045_379088,result_geometry.json,latency_speedup_summary.speedup_D_vs_C_median,3.586,VERIFIED_ROUNDED
+Sec. VI-C,Substage region_construction_mean_ms,0.437,phase13b_full_20261127_141045_379088,result_geometry.json,latency_speedup_summary.d_substage_breakdown_ms.region_construction_mean_ms,0.437,VERIFIED_EXACT
+Sec. VI-C,Substage plane_fitting_mean_ms,0.994,phase13b_full_20261127_141045_379088,result_geometry.json,latency_speedup_summary.d_substage_breakdown_ms.plane_fitting_mean_ms,0.994,VERIFIED_EXACT
+Sec. VI-C,Substage cavity_extraction_remainder_mean_ms,0.977,phase13b_full_20261127_141045_379088,result_geometry.json,latency_speedup_summary.d_substage_breakdown_ms.cavity_extraction_remainder_mean_ms,0.977,VERIFIED_EXACT
+Table VI (midas_256_fp32),Fresh valid count,12,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp32.fresh_valid_count,12,VERIFIED_EXACT
+Table VI (midas_256_fp32),Coverage (%),28.57,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp32.fresh_valid_coverage_pct,28.57,VERIFIED_EXACT
+Table VI (midas_256_fp32),Inference latency mean (ms),26.946,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp32.inference_ms_mean,26.946,VERIFIED_EXACT
+Table VI (midas_256_fp32),Spearman vs DAv2 518,0.9794,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp32.mean_spearman_vs_dav2_518,0.9794,VERIFIED_EXACT
+Table VI (midas_256_fp32),Peak VRAM (MB),127.43,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp32.peak_allocated_mb,127.43,VERIFIED_EXACT
+Table VI (midas_256_fp16),Fresh valid count,12,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp16.fresh_valid_count,12,VERIFIED_EXACT
+Table VI (midas_256_fp16),Coverage (%),28.57,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp16.fresh_valid_coverage_pct,28.57,VERIFIED_EXACT
+Table VI (midas_256_fp16),Inference latency mean (ms),20.661,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp16.inference_ms_mean,20.661,VERIFIED_EXACT
+Table VI (midas_256_fp16),Spearman vs DAv2 518,0.9795,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp16.mean_spearman_vs_dav2_518,0.9795,VERIFIED_EXACT
+Table VI (midas_256_fp16),Peak VRAM (MB),163.49,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=midas_256_fp16.peak_allocated_mb,163.49,VERIFIED_EXACT
+Table VI (dav2_266_fp16),Fresh valid count,21,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_266_fp16.fresh_valid_count,21,VERIFIED_EXACT
+Table VI (dav2_266_fp16),Coverage (%),50.00,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_266_fp16.fresh_valid_coverage_pct,50.0,VERIFIED_ROUNDED
+Table VI (dav2_266_fp16),Inference latency mean (ms),25.642,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_266_fp16.inference_ms_mean,25.642,VERIFIED_EXACT
+Table VI (dav2_266_fp16),Spearman vs DAv2 518,0.9987,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_266_fp16.mean_spearman_vs_dav2_518,0.9987,VERIFIED_EXACT
+Table VI (dav2_266_fp16),Peak VRAM (MB),243.42,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_266_fp16.peak_allocated_mb,243.42,VERIFIED_EXACT
+Table VI (dav2_336_fp16),Fresh valid count,25,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp16.fresh_valid_count,25,VERIFIED_EXACT
+Table VI (dav2_336_fp16),Coverage (%),59.52,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp16.fresh_valid_coverage_pct,59.52,VERIFIED_EXACT
+Table VI (dav2_336_fp16),Inference latency mean (ms),47.954,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp16.inference_ms_mean,47.954,VERIFIED_EXACT
+Table VI (dav2_336_fp16),Spearman vs DAv2 518,0.9992,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp16.mean_spearman_vs_dav2_518,0.9992,VERIFIED_EXACT
+Table VI (dav2_336_fp16),Peak VRAM (MB),274.69,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp16.peak_allocated_mb,274.69,VERIFIED_EXACT
+Table VI (dav2_336_fp32),Fresh valid count,26,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp32.fresh_valid_count,26,VERIFIED_EXACT
+Table VI (dav2_336_fp32),Coverage (%),61.90,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp32.fresh_valid_coverage_pct,61.9,VERIFIED_ROUNDED
+Table VI (dav2_336_fp32),Inference latency mean (ms),60.181,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp32.inference_ms_mean,60.181,VERIFIED_EXACT
+Table VI (dav2_336_fp32),Spearman vs DAv2 518,0.9992,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp32.mean_spearman_vs_dav2_518,0.9992,VERIFIED_EXACT
+Table VI (dav2_336_fp32),Peak VRAM (MB),218.41,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_336_fp32.peak_allocated_mb,218.41,VERIFIED_EXACT
+Table VI (dav2_392_fp16),Fresh valid count,28,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_392_fp16.fresh_valid_count,28,VERIFIED_EXACT
+Table VI (dav2_392_fp16),Coverage (%),66.67,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_392_fp16.fresh_valid_coverage_pct,66.67,VERIFIED_EXACT
+Table VI (dav2_392_fp16),Inference latency mean (ms),68.457,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_392_fp16.inference_ms_mean,68.457,VERIFIED_EXACT
+Table VI (dav2_392_fp16),Spearman vs DAv2 518,0.9995,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_392_fp16.mean_spearman_vs_dav2_518,0.9995,VERIFIED_EXACT
+Table VI (dav2_392_fp16),Peak VRAM (MB),313.59,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_392_fp16.peak_allocated_mb,313.59,VERIFIED_EXACT
+Table VI (dav2_518_fp16),Fresh valid count,28,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_518_fp16.fresh_valid_count,28,VERIFIED_EXACT
+Table VI (dav2_518_fp16),Coverage (%),66.67,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_518_fp16.fresh_valid_coverage_pct,66.67,VERIFIED_EXACT
+Table VI (dav2_518_fp16),Inference latency mean (ms),147.015,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_518_fp16.inference_ms_mean,147.015,VERIFIED_EXACT
+Table VI (dav2_518_fp16),Spearman vs DAv2 518,1.0000,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_518_fp16.mean_spearman_vs_dav2_518,1.0,VERIFIED_ROUNDED
+Table VI (dav2_518_fp16),Peak VRAM (MB),408.98,phase13b_full_20261127_141045_379088,tables/depth_resolution_ablation.csv,arm=dav2_518_fp16.peak_allocated_mb,408.98,VERIFIED_EXACT
+Sec. VI-D (full_box),Valid count,26,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.full_box.valid_count,26,VERIFIED_EXACT
+Sec. VI-D (full_box),Mean extraction ms,5.146,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.full_box.mean_extraction_ms,5.146,VERIFIED_EXACT
+Sec. VI-D (rect_trim_20),Valid count,26,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.rect_trim_20.valid_count,26,VERIFIED_EXACT
+Sec. VI-D (rect_trim_20),Mean extraction ms,4.668,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.rect_trim_20.mean_extraction_ms,4.668,VERIFIED_EXACT
+Sec. VI-D (elliptical_core),Valid count,25,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.elliptical_core.valid_count,25,VERIFIED_EXACT
+Sec. VI-D (elliptical_core),Mean extraction ms,8.102,phase13b_full_20261127_141045_379088,result_depth_cavity.json,cavity_extraction_ablation.elliptical_core.mean_extraction_ms,8.102,VERIFIED_EXACT
+Sec. VI-D,Pothole440 N=15 mean IoU,0.5977,phase13b_full_20261127_141045_379088,result_depth_cavity.json,segmentation_grouped_test_evaluation.mean_mask_iou,0.5977,VERIFIED_EXACT
+Sec. VI-D,Pothole440 N=15 median IoU,0.6906,phase13b_full_20261127_141045_379088,result_depth_cavity.json,segmentation_grouped_test_evaluation.median_mask_iou,0.6906,VERIFIED_EXACT
+Sec. VI-D,Pothole440 N=15 mean Dice,0.6763,phase13b_full_20261127_141045_379088,result_depth_cavity.json,segmentation_grouped_test_evaluation.mean_dice,0.6763,VERIFIED_EXACT
+Table VII (A_always_on),Depth calls,150,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.actual_depth_calls,150,VERIFIED_EXACT
+Table VII (A_always_on),Fresh valid (%),66.59,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.fresh_valid_coverage_pct,66.59,VERIFIED_EXACT
+Table VII (A_always_on),Effective availability (%),66.59,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.effective_availability_pct,66.59,VERIFIED_EXACT
+Table VII (A_always_on),Expired count,0,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.expired_count,0,VERIFIED_EXACT
+Table VII (A_always_on),Simulated mean ms,83.52,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.simulated_frame_ms_mean,83.52,VERIFIED_EXACT
+Table VII (A_always_on),Simulated sustained FPS,11.97,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=A_always_on.simulated_sustained_fps,11.97,VERIFIED_EXACT
+Table VII (B_candidate_gated),Depth calls,144,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.actual_depth_calls,144,VERIFIED_EXACT
+Table VII (B_candidate_gated),Fresh valid (%),66.59,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.fresh_valid_coverage_pct,66.59,VERIFIED_EXACT
+Table VII (B_candidate_gated),Effective availability (%),66.59,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.effective_availability_pct,66.59,VERIFIED_EXACT
+Table VII (B_candidate_gated),Expired count,0,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.expired_count,0,VERIFIED_EXACT
+Table VII (B_candidate_gated),Simulated mean ms,80.49,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.simulated_frame_ms_mean,80.49,VERIFIED_EXACT
+Table VII (B_candidate_gated),Simulated sustained FPS,12.42,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=B_candidate_gated.simulated_sustained_fps,12.42,VERIFIED_EXACT
+Table VII (C_fixed_interval),Depth calls,48,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.actual_depth_calls,48,VERIFIED_EXACT
+Table VII (C_fixed_interval),Fresh valid (%),22.20,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.fresh_valid_coverage_pct,22.2,VERIFIED_ROUNDED
+Table VII (C_fixed_interval),Effective availability (%),68.32,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.effective_availability_pct,68.32,VERIFIED_EXACT
+Table VII (C_fixed_interval),Expired count,39,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.expired_count,39,VERIFIED_EXACT
+Table VII (C_fixed_interval),Simulated mean ms,36.85,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.simulated_frame_ms_mean,36.85,VERIFIED_EXACT
+Table VII (C_fixed_interval),Simulated sustained FPS,27.13,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=C_fixed_interval.simulated_sustained_fps,27.13,VERIFIED_EXACT
+Table VII (D_track_aware),Depth calls,95,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.actual_depth_calls,95,VERIFIED_EXACT
+Table VII (D_track_aware),Fresh valid (%),45.91,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.fresh_valid_coverage_pct,45.91,VERIFIED_EXACT
+Table VII (D_track_aware),Effective availability (%),69.61,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.effective_availability_pct,69.61,VERIFIED_EXACT
+Table VII (D_track_aware),Expired count,0,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.expired_count,0,VERIFIED_EXACT
+Table VII (D_track_aware),Simulated mean ms,58.61,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.simulated_frame_ms_mean,58.61,VERIFIED_EXACT
+Table VII (D_track_aware),Simulated sustained FPS,17.06,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=D_track_aware.simulated_sustained_fps,17.06,VERIFIED_EXACT
+Table VII (E_budget_aware),Depth calls,82,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.actual_depth_calls,82,VERIFIED_EXACT
+Table VII (E_budget_aware),Fresh valid (%),37.28,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.fresh_valid_coverage_pct,37.28,VERIFIED_EXACT
+Table VII (E_budget_aware),Effective availability (%),70.91,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.effective_availability_pct,70.91,VERIFIED_EXACT
+Table VII (E_budget_aware),Expired count,0,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.expired_count,0,VERIFIED_EXACT
+Table VII (E_budget_aware),Simulated mean ms,52.08,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.simulated_frame_ms_mean,52.08,VERIFIED_EXACT
+Table VII (E_budget_aware),Simulated sustained FPS,19.20,phase13b_full_20261127_141045_379088,tables/scheduler_ablation.csv,strategy=E_budget_aware.simulated_sustained_fps,19.2,VERIFIED_ROUNDED
+Abstract / Sec. VI-E / VII,E_budget_aware depth call reduction (%),45.33,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,scheduling_ablation.E_budget_aware.depth_call_reduction_vs_always_on_pct,45.33,VERIFIED_EXACT
+Sec. VI-E,E_budget_aware mean valid age (s),0.0366,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,scheduling_ablation.E_budget_aware.mean_age_sec,0.0366,VERIFIED_EXACT
+Sec. VI-E,E_budget_aware P95 simulated ms,89.64,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,scheduling_ablation.E_budget_aware.simulated_frame_ms_p95,89.64,VERIFIED_EXACT
+Sec. VI-F (raw),Mean step-to-step diff,0.03500,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.raw.mean_step_to_step_diff,0.035,VERIFIED_ROUNDED
+Sec. VI-F (legacy_ema_zero_clamp),Mean step-to-step diff,0.02563,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.legacy_ema_zero_clamp.mean_step_to_step_diff,0.02563,VERIFIED_EXACT
+Sec. VI-F (validity_aware_ema),Mean step-to-step diff,0.00862,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.validity_aware_ema.mean_step_to_step_diff,0.00862,VERIFIED_EXACT
+Sec. VI-F (rolling_median_validity_ema),Mean step-to-step diff,0.00574,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.rolling_median_validity_ema.mean_step_to_step_diff,0.00574,VERIFIED_EXACT
+Sec. VI-F,Validity-aware EMA step 12,0.18572,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.validity_aware_ema.step_response_at_f12_target_0_22,0.18572,VERIFIED_EXACT
+Sec. VI-F,Rolling median step 12,0.13294,phase13b_full_20261127_141045_379088,result_scheduler_temporal.json,temporal_filtering_ablation.rolling_median_validity_ema.step_response_at_f12_target_0_22,0.13294,VERIFIED_EXACT
+Table VIII (Deployed),HIGH_QUALITY,408,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.C_deployed.HIGH_QUALITY,408,VERIFIED_EXACT
+Table VIII (Deployed),MODERATE_QUALITY,164,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.C_deployed.MODERATE_QUALITY,164,VERIFIED_EXACT
+Table VIII (Deployed),INVALID,177,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.C_deployed.INVALID,177,VERIFIED_EXACT
+Table VIII (Deployed),INSUFFICIENT_EVIDENCE,35,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.C_deployed.INSUFFICIENT_EVIDENCE,35,VERIFIED_EXACT
+Table VIII (Missing penalty),HIGH_QUALITY,361,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.D_missing_penalized.HIGH_QUALITY,361,VERIFIED_EXACT
+Table VIII (Missing penalty),MODERATE_QUALITY,211,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.D_missing_penalized.MODERATE_QUALITY,211,VERIFIED_EXACT
+Table VIII (Missing penalty),INVALID,177,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.D_missing_penalized.INVALID,177,VERIFIED_EXACT
+Table VIII (Missing penalty),INSUFFICIENT_EVIDENCE,35,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.D_missing_penalized.INSUFFICIENT_EVIDENCE,35,VERIFIED_EXACT
+Table VIII (Conservative),HIGH_QUALITY,249,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.E_conservative_gated.HIGH_QUALITY,249,VERIFIED_EXACT
+Table VIII (Conservative),MODERATE_QUALITY,323,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.E_conservative_gated.MODERATE_QUALITY,323,VERIFIED_EXACT
+Table VIII (Conservative),INVALID,177,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.E_conservative_gated.INVALID,177,VERIFIED_EXACT
+Table VIII (Conservative),INSUFFICIENT_EVIDENCE,35,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.distributions.E_conservative_gated.INSUFFICIENT_EVIDENCE,35,VERIFIED_EXACT
+Sec. VI-F,Max D minus C index,0.0,phase13b_full_20261127_141045_379088,result_quality_geo_maint.json,phase9_quality_ablation.exploratory_0f286074_full.max_d_minus_c_index,0.0,VERIFIED_EXACT

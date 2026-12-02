@@ -1,0 +1,10 @@
+\section{Future Work}
+\label{sec:future_work}
+
+Future work will address the explicit scientific and engineering boundaries identified during the Phase~13B repository audit:
+\begin{enumerate}
+    \item \textbf{Independent Held-Out Detection Annotation:} Completing manual bounding-box annotations across the 40 unlabelled evaluation frames in \texttt{evaluation/ground\_truth\_labels/} and curating trip-disjoint dashcam corridors to eliminate \texttt{dHash} near-duplicate leakage.
+    \item \textbf{Physical Depth Calibration Trials:} Collecting straightedge ruler and LiDAR/stereo ground-truth depression measurements across multiple vehicle-to-pothole ranges to populate \texttt{depth\_ground\_truth\_manifest.csv} and validate optional metric calibration extensions.
+    \item \textbf{Multi-Trip Field GPS & Civil-Engineering PCI Alignment:} Evaluating Phase~11 Haversine deduplication on synchronized multi-pass field RTK-GPS logs and benchmarking Phase~12 review triage against expert Pavement Condition Index (PCI) ratings.
+    \item \textbf{ROI-Guided Depth & Harness Maintenance:} Investigating region-of-interest depth cropping to cut per-keyframe inference cost below $20$~ms, alongside fixing the trivial test-client import in \texttt{tests/test\_phase13b\_corrections.py} and relative YAML path handling in \texttt{detection\_evaluation.py}.
+\end{enumerate}

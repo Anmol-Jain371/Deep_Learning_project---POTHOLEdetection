@@ -1,0 +1,75 @@
+\appendices
+\section{Notation and Effective Parameters}
+\label{app:notation}
+
+\begin{table*}[t]
+\centering\small
+\caption{Notation Used in the Relative Assessment Pipeline}
+\label{tab:notation}
+\begin{tabular}{@{}p{2.4cm}p{5.4cm}p{2.2cm}p{5.8cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$I_t,\tau_t$ & Video frame and source timestamp & $B_{t,k},c_{t,k}$ & Candidate box and detector confidence \\
+$\mathcal{T}_t$ & Active associated candidate tracks & $u_t$ & Frame-level depth invocation decision \\
+$D_t$ & Uncalibrated inverse-depth map & $O,J,U,V$ & Outer, interior, neighbour, and eligible regions \\
+$\Omega,N$ & Annular reference set and sample count & $\tilde{x},\tilde{y}$ & Patch-normalized image coordinates \\
+$\mathbf{a}_j,z_j$ & Design row and reference inverse depth & $\mathbf{p},\hat d$ & Affine coefficients and fitted reference \\
+$\theta,\hat\sigma_{\rm loc}$ & Consensus threshold and local noise proxy & $e_{kj}$ & Absolute residual for hypothesis $k$, sample $j$ \\
+$C_k,L_k$ & Inlier count and truncated absolute loss & $H,p$ & Hypothesis budget and target confidence \\
+$\mathcal{I},q$ & Inlier indices and inlier fraction & $\mathcal{C}$ & Elliptical candidate core \\
+$c_x,c_y,r_x,r_y$ & Ellipse centre and radii in local pixels & $r(x,y)$ & Signed reference-minus-depth residual \\
+$s,\tilde s$ & Raw and reference-noise-normalized cavity scores & $\bar s,\alpha,\tau_{\rm EMA}$ & Smoothed score, update weight, time constant \\
+$a_t,A_{\max}$ & Source-time measurement age and maximum age & $Q,E$ & Heuristic quality index and evidence coverage \\
+$q_i,w_i,m_i$ & Quality component, weight, availability & $P_{\rm review}$ & Heuristic inspection-review priority \\
+$\phi,\lambda,d_g$ & Latitude, longitude, great-circle separation & $N_o,C_f,A_e$ & Observation count, fresh coverage, availability \\
+$R_d,FPS_{\rm sim}$ & Call reduction and simulated replay rate & $g$ & Internal track-cache generation identifier \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The reference fit uses at most 512 points, a 16-hypothesis batch, 16--128 adaptive hypotheses, and target confidence 0.99. Reference support includes at least 40 available samples, at least two populated dominant-axis sectors, at least five points per populated sector, maximum 80\% concentration in one sector, and at least 25\% retained annular support. Core extraction defaults include an inlier-ratio gate of 0.45, a 0.90 ellipse shrink factor, at least 16 interior pixels, and a 0.22 minimum strong-positive fraction. These effective core-extraction defaults are distinguished from similarly named top-level configuration fields that are not all forwarded by the pipeline.
+
+The runtime cache allows at most 0.45~s of reuse, 0.25~s of stale hold after invalid attempts, and 0.60~s of absence before reset. Its time-aware EMA constant is 0.16~s. The balanced scheduler uses a nominal 38~ms soft budget, 0.08~s minimum depth-call gap under pressure, a 0.40~s starvation override, and a 0.16~s periodic refresh. Geometry displacement thresholds include 30\% area change, normalized centroid shift 0.35, and minimum box IoU 0.48. Invalid-attempt retry intervals start from 0.12~s and cap at 0.36~s. These are tunable engineering settings, not optimized population-wide constants.
+
+ByteTrack configuration uses \path{track_high_thresh=0.14}, \path{track_low_thresh=0.05}, \path{new_track_thresh=0.16}, a 75-frame buffer, matching cost threshold 0.55, and \path{fuse_score=False}. These tracker thresholds operate after the pipeline's detector confidence filter of 0.25; lower tracker thresholds cannot recover predictions that were already removed upstream. The scheduler replay uses its own explicitly recorded association setup. Thus, tracker configuration, detector threshold, and source frame rate must accompany any continuity claim.
+
+\section{Artifact Traceability and Reproduction}
+\label{app:traceability}
+Table~\ref{tab:artifact_map} maps reported quantities to the frozen evidence. All result filenames below are relative to the canonical run directory identified in Section~\ref{sec:results}. The accompanying source package includes these result snapshots and the data-driven figures, without redistributing the full datasets or model weights. A local checkout and the matching checkpoints are required to execute model inference; compiling the paper does not require them.
+
+\begin{table*}[t]
+\centering\small
+\caption{Canonical Evidence Map and Independent Engineering Review}
+\label{tab:artifact_map}
+\begin{tabular}{@{}p{3.0cm}p{5.9cm}p{7.1cm}@{}}
+\toprule
+\textbf{Claim family} & \textbf{Evidence file} & \textbf{Fields / interpretation} \\
+\midrule
+Dataset composition & \path{result_dataset_audit.json} & Split summaries; empty-label status; exact and perceptual cross-split audit \\
+Detector AP and cost & \path{result_detection.json} & Model/split AP integrations; runtime benchmark; zero-image operating-point block excluded \\
+Surface fit and timing & \path{result_geometry.json} & Reference-plane ablation; speedup summary; 45 cases and 135 timed trials per method \\
+Relative grid fidelity & \path{result_geometry.json} & Phase 10 resampling, missing cells, reference support, and extra-inference count \\
+Depth, core, masks & \path{result_depth_cavity.json} & Model/scale/precision arms; cavity masks; grouped close-up segmentation \\
+Scheduling and filtering & \path{result_scheduler_temporal.json} & 150-frame frozen replay; 464 observations; synthetic temporal trace \\
+Quality, GPS, review & \path{result_quality_geo_maint.json} & Category ablation; synthetic GPS fixtures; unresolved maintenance flags \\
+Configuration and identity & \path{config_snapshot.yaml}, \path{environment.json} & Seed, software/hardware, checkpoint SHA-256 and selected modes \\
+Failure registry & \path{failure_cases.csv} & Negative controls, unsupported comparisons, and observed limitations \\
+Illustrative inspection & Archived job \texttt{0f286074}, snapshot identified in the figure manifest & Saved crop, relative grid, annotated frame; excluded from new quantitative comparisons \\
+Source review & Accompanying \path{SOFTWARE_REVIEW.md} and reproduction script & Dated software observations; separate from the canonical scientific benchmark \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The source package provides a build script for \texttt{pdflatex}, \texttt{bibtex}, and two final \texttt{pdflatex} passes. Figures are vector PDFs except for embedded source imagery. Plot scripts read saved JSON/CSV values rather than executing models. Checkpoint identities are retained in \path{environment.json}. No earlier timing run is averaged into the displayed means. Determinism is scoped to the saved configuration and available implementation; complete bitwise equivalence across future libraries, devices, or externally fetched model revisions is not claimed.
+
+\section{Legacy Metric Heuristic and Validation Requirements}
+\label{app:legacy}
+The historical engine applies a camera-profile heuristic of the form
+\begin{equation}
+\widehat{z}_{\rm legacy,cm}=0.082\,\Delta d\,[Z_{\rm road}(y)]^{1.35},
+\label{eq:legacy_heuristic}
+\end{equation}
+with a nominal 1.25~m camera height, $60^\circ$ vertical field of view, and profile-specific horizon. This expression combines a relative inverse-depth difference with empirically specified scale factors; its centimetre label is not justified by the available independent ground truth. The V2 detector horizon cutoff of $0.15H$ is a separate image eligibility setting and must not be confused with a calibrated optical horizon. Historical depth, volume, asphalt-mass, and repair-order outputs are excluded from the reported physical claims.
+
+A confirmatory study should collect synchronized images, calibrated pose/intrinsics, and independent straightedge, stereo, or LiDAR cavity measurements over trip-disjoint roads. It should predefine train/selection/test partitions, calibration fitting, weather strata, occlusion rules, and rejection treatment before testing. Physical MAE/RMSE, detection precision/recall, valid-measurement coverage, and error conditional on acceptance should all be reported. A model that rejects difficult cavities must not be compared solely on accepted-sample error. Geospatial confirmation requires independent candidate matches across repeated trips; maintenance validation requires engineer-rated outcomes. These are proposed validation requirements rather than completed experiments.
